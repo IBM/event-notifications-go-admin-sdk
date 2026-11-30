@@ -132,32 +132,35 @@ var _ = Describe(`EventNotificationsV1 Integration Tests`, func() {
 		slackTemplateBody         string
 		cosInstanceCRN            string
 		cosIntegrationID          string
-		smtpConfigID              string
-		smtpUserID                string
-		notificationID            string
-		slackDMToken              string
-		slackChannelID            string
-		webhookTemplateID         string
-		webhookTemplateBody       string
-		pdTemplateID              string
-		pdTemplateBody            string
-		eventstreamscrn           string
-		eventstreamsendpoint      string
-		estopicName               string
-		esTemplateID              string
-		esTemplateBody            string
-		cejobTemplateID           string
-		cejobTemplateBody         string
-		ceappTemplateID           string
-		ceappTemplateBody         string
-		testNotificationID        string
-		appConfigCRN              string
-		appConfigEnvID            string
-		appConfigFeatureID        string
-		appConfigTemplateBody     string
-		acTemplateID              string
-		smtpUserToClone           string
-		clonesmtpUserID           string
+		domainID                  string
+		domain                    string
+
+		smtpConfigID          string
+		smtpUserID            string
+		notificationID        string
+		slackDMToken          string
+		slackChannelID        string
+		webhookTemplateID     string
+		webhookTemplateBody   string
+		pdTemplateID          string
+		pdTemplateBody        string
+		eventstreamscrn       string
+		eventstreamsendpoint  string
+		estopicName           string
+		esTemplateID          string
+		esTemplateBody        string
+		cejobTemplateID       string
+		cejobTemplateBody     string
+		ceappTemplateID       string
+		ceappTemplateBody     string
+		testNotificationID    string
+		appConfigCRN          string
+		appConfigEnvID        string
+		appConfigFeatureID    string
+		appConfigTemplateBody string
+		acTemplateID          string
+		smtpUserToClone       string
+		clonesmtpUserID       string
 	)
 
 	var shouldSkipTest = func() {
@@ -351,11 +354,11 @@ var _ = Describe(`EventNotificationsV1 Integration Tests`, func() {
 			}
 			fmt.Printf("SLACK_CHANNEL_ID: %s\n", slackChannelID)
 
-			schedulersourceID = config["SCHEDULER_SOURCE_ID"]
-			if schedulersourceID == "" {
-				Skip("Unable to load SCHEDULER_SOURCE_ID configuration property, skipping tests")
-			}
-			fmt.Printf("SCHEDULER_SOURCE_ID: %s\n", schedulersourceID)
+			// schedulersourceID = config["SCHEDULER_SOURCE_ID"]
+			// if schedulersourceID == "" {
+			// 	Skip("Unable to load SCHEDULER_SOURCE_ID configuration property, skipping tests")
+			// }
+			// fmt.Printf("SCHEDULER_SOURCE_ID: %s\n", schedulersourceID)
 
 			pdTemplateBody = config["PAGERDUTY_TEMPLATE_BODY"]
 			if pdTemplateBody == "" {
@@ -423,11 +426,16 @@ var _ = Describe(`EventNotificationsV1 Integration Tests`, func() {
 			}
 			fmt.Printf("APP_CONFIGURATION_TEMPLATE_BODY: %s\n", appConfigTemplateBody)
 
-			smtpUserToClone = config["SMTP_USER_TO_CLONE"]
-			if smtpUserToClone == "" {
-				Skip("Unable to load smtpUserToClone configuration property, skipping tests")
+			// smtpUserToClone = config["SMTP_USER_TO_CLONE"]
+			// if smtpUserToClone == "" {
+			// 	Skip("Unable to load smtpUserToClone configuration property, skipping tests")
+			// }
+			// fmt.Printf("smtpUserToClone: %s\n", smtpUserToClone)
+			domain = config["DOMAIN"]
+			if domain == "" {
+				Skip("Unable to load  configuration property, skipping tests")
 			}
-			fmt.Printf("SMTP_USER_TO_CLONE: %s\n", smtpUserToClone)
+			fmt.Printf("DOMAIN: %s\n", domain)
 
 			shouldSkipTest = func() {}
 		})
@@ -4154,9 +4162,9 @@ var _ = Describe(`EventNotificationsV1 Integration Tests`, func() {
 				Gte:             core.StringPtr(gteTime),
 				Lte:             core.StringPtr(lteTime),
 				EmailTo:         core.StringPtr("mobileb@us.ibm.com"),
-				DestinationID:   core.StringPtr(destinationID16),
+				DestinationID:   []string{destinationID16},
 				SubscriptionID:  core.StringPtr(subscriptionID16),
-				SourceID:        core.StringPtr(sourceID),
+				SourceID:        []string{sourceID},
 				NotificationID:  core.StringPtr(notificationID),
 				Subject:         core.StringPtr("Test Metrics Subject"),
 			}
@@ -4186,12 +4194,12 @@ var _ = Describe(`EventNotificationsV1 Integration Tests`, func() {
 
 			getMetricsOptions := &eventnotificationsv1.GetMetricsOptions{
 				InstanceID:     core.StringPtr(instanceID),
-				SMTPConfigID:   core.StringPtr(smtpConfigID),
+				SMTPConfigID:   []string{smtpConfigID},
 				Gte:            core.StringPtr(gteTime),
 				Lte:            core.StringPtr(lteTime),
 				EmailTo:        core.StringPtr("mobileb@us.ibm.com"),
 				SubscriptionID: core.StringPtr(subscriptionID16),
-				SourceID:       core.StringPtr(sourceID),
+				SourceID:       []string{sourceID},
 				NotificationID: core.StringPtr(notificationID),
 				Subject:        core.StringPtr("Test Metrics Subject"),
 			}
@@ -4225,9 +4233,9 @@ var _ = Describe(`EventNotificationsV1 Integration Tests`, func() {
 				Gte:             core.StringPtr(gteTime),
 				Lte:             core.StringPtr(lteTime),
 				EmailTo:         core.StringPtr("mobileb@us.ibm.com"),
-				DestinationID:   core.StringPtr(destinationID16),
+				DestinationID:   []string{destinationID16},
 				SubscriptionID:  core.StringPtr(subscriptionID16),
-				SourceID:        core.StringPtr(sourceID),
+				SourceID:        []string{sourceID},
 				NotificationID:  core.StringPtr(notificationID),
 				Subject:         core.StringPtr("Test Metrics Subject"),
 			}
@@ -4256,12 +4264,12 @@ var _ = Describe(`EventNotificationsV1 Integration Tests`, func() {
 
 			getBounceMetricsOptions := &eventnotificationsv1.GetBounceMetricsOptions{
 				InstanceID:     core.StringPtr(instanceID),
-				SMTPConfigID:   core.StringPtr(smtpConfigID),
+				SMTPConfigID:   []string{smtpConfigID},
 				Gte:            core.StringPtr(gteTime),
 				Lte:            core.StringPtr(lteTime),
 				EmailTo:        core.StringPtr("mobileb@us.ibm.com"),
 				SubscriptionID: core.StringPtr(subscriptionID16),
-				SourceID:       core.StringPtr(sourceID),
+				SourceID:       []string{sourceID},
 				NotificationID: core.StringPtr(notificationID),
 				Subject:        core.StringPtr("Test Metrics Subject"),
 			}
@@ -4271,6 +4279,207 @@ var _ = Describe(`EventNotificationsV1 Integration Tests`, func() {
 			Expect(err).To(BeNil())
 			Expect(response.StatusCode).To(Equal(200))
 			Expect(bouncemetrics).ToNot(BeNil())
+		})
+	})
+	Describe(`GetMetricsReports - Get Metrics Reports with destination type`, func() {
+		BeforeEach(func() {
+			shouldSkipTest()
+		})
+
+		It(`GetMetricsReports(getMetricsReportsOptions *GetMetricsReportsOptions)`, func() {
+
+			currentTime := time.Now().UTC()
+
+			ltime := currentTime.AddDate(0, 0, -1)
+			lteTime := ltime.Format("2006-01-02T15:04:05.000Z")
+
+			gTime := currentTime.AddDate(0, 0, -2)
+			gteTime := gTime.Format("2006-01-02T15:04:05.000Z")
+
+			getMetricsReportsOptions := &eventnotificationsv1.GetMetricsReportsOptions{
+				InstanceID:      core.StringPtr(instanceID),
+				DestinationType: core.StringPtr("smtp_custom"),
+				Gte:             core.StringPtr(gteTime),
+				Lte:             core.StringPtr(lteTime),
+				EmailTo:         core.StringPtr("mobileb@us.ibm.com"),
+				DestinationID:   []string{destinationID16},
+				SubscriptionID:  core.StringPtr(subscriptionID16),
+				SourceID:        []string{sourceID},
+				NotificationID:  core.StringPtr(notificationID),
+				Subject:         core.StringPtr("Test Metrics Subject"),
+				Limit:           core.Int64Ptr(10),
+				Offset:          core.Int64Ptr(0),
+			}
+
+			metricsReports, response, err := eventNotificationsService.GetMetricsReports(getMetricsReportsOptions)
+
+			Expect(err).To(BeNil())
+			Expect(response.StatusCode).To(Equal(200))
+			Expect(metricsReports).ToNot(BeNil())
+			Expect(metricsReports.Metrics).ToNot(BeNil())
+			Expect(metricsReports.TotalCount).ToNot(BeNil())
+			Expect(metricsReports.Offset).ToNot(BeNil())
+			Expect(metricsReports.Limit).ToNot(BeNil())
+		})
+	})
+
+	Describe(`GetMetricsReports - Get Metrics Reports with smtp config id`, func() {
+		BeforeEach(func() {
+			shouldSkipTest()
+		})
+
+		It(`GetMetricsReports(getMetricsReportsOptions *GetMetricsReportsOptions)`, func() {
+
+			currentTime := time.Now().UTC()
+
+			ltime := currentTime.AddDate(0, 0, -1)
+			lteTime := ltime.Format("2006-01-02T15:04:05.000Z")
+
+			gTime := currentTime.AddDate(0, 0, -2)
+			gteTime := gTime.Format("2006-01-02T15:04:05.000Z")
+
+			getMetricsReportsOptions := &eventnotificationsv1.GetMetricsReportsOptions{
+				InstanceID:     core.StringPtr(instanceID),
+				SMTPConfigID:   []string{smtpConfigID},
+				Gte:            core.StringPtr(gteTime),
+				Lte:            core.StringPtr(lteTime),
+				EmailTo:        core.StringPtr("mobileb@us.ibm.com"),
+				SubscriptionID: core.StringPtr(subscriptionID16),
+				SourceID:       []string{sourceID},
+				NotificationID: core.StringPtr(notificationID),
+				Subject:        core.StringPtr("Test Metrics Subject"),
+				Limit:          core.Int64Ptr(10),
+				Offset:         core.Int64Ptr(0),
+			}
+
+			metricsReports, response, err := eventNotificationsService.GetMetricsReports(getMetricsReportsOptions)
+
+			Expect(err).To(BeNil())
+			Expect(response.StatusCode).To(Equal(200))
+			Expect(metricsReports).ToNot(BeNil())
+			Expect(metricsReports.Metrics).ToNot(BeNil())
+			Expect(metricsReports.TotalCount).ToNot(BeNil())
+			Expect(metricsReports.Offset).ToNot(BeNil())
+			Expect(metricsReports.Limit).ToNot(BeNil())
+		})
+	})
+
+	Describe(`CreateDomain - Create Domain`, func() {
+		BeforeEach(func() {
+			shouldSkipTest()
+		})
+		It(`CreateDomain(createDomainOptions *CreateDomainOptions)`, func() {
+
+			description := "Domain description"
+
+			createDomainOptions := &eventnotificationsv1.CreateDomainOptions{
+				InstanceID:  core.StringPtr(instanceID),
+				Domain:      core.StringPtr(domain),
+				Description: core.StringPtr(description),
+			}
+
+			domainResponse, response, err := eventNotificationsService.CreateDomain(createDomainOptions)
+
+			Expect(err).To(BeNil())
+			Expect(response.StatusCode).To(Equal(201))
+			Expect(domainResponse).ToNot(BeNil())
+			Expect(domainResponse.Domain).To(Equal(core.StringPtr(domain)))
+			Expect(domainResponse.Description).To(Equal(core.StringPtr(description)))
+			Expect(domainResponse.DkimConfig).ToNot(BeNil())
+			Expect(domainResponse.SpfConfig).ToNot(BeNil())
+			Expect(domainResponse.EnAuthVerification).ToNot(BeNil())
+			domainID = *domainResponse.ID
+		})
+	})
+
+	Describe(`VerifyDomain - Verify Domain`, func() {
+		BeforeEach(func() {
+			shouldSkipTest()
+		})
+		It(`VerifyDomain(verifyDomainOptions *VerifyDomainOptions)`, func() {
+
+			verifyDomainOptions := &eventnotificationsv1.VerifyDomainOptions{
+				InstanceID: core.StringPtr(instanceID),
+				ID:         core.StringPtr(domainID),
+			}
+
+			verifyDomain, response, err := eventNotificationsService.VerifyDomain(verifyDomainOptions)
+
+			Expect(err).To(BeNil())
+			Expect(response.StatusCode).To(Equal(200))
+			Expect(verifyDomain).ToNot(BeNil())
+			Expect(verifyDomain.DkimVerification).ToNot(BeNil())
+			Expect(verifyDomain.SpfVerification).ToNot(BeNil())
+			Expect(verifyDomain.EnAuthVerification).ToNot(BeNil())
+		})
+	})
+
+	Describe(`ListDomains - List Domains`, func() {
+		BeforeEach(func() {
+			shouldSkipTest()
+		})
+		It(`ListDomains(listDomainsOptions *ListDomainsOptions)`, func() {
+
+			listDomainsOptions := &eventnotificationsv1.ListDomainsOptions{
+				InstanceID: core.StringPtr(instanceID),
+				Limit:      core.Int64Ptr(int64(10)),
+				Offset:     core.Int64Ptr(int64(0)),
+				Search:     core.StringPtr("domaintest"),
+			}
+
+			domainsList, response, err := eventNotificationsService.ListDomains(listDomainsOptions)
+
+			Expect(err).To(BeNil())
+			Expect(response.StatusCode).To(Equal(200))
+			Expect(domainsList).ToNot(BeNil())
+			Expect(domainsList.TotalCount).ToNot(BeNil())
+			Expect(domainsList.Domains).ToNot(BeNil())
+		})
+	})
+
+	Describe(`GetDomain - Get Domain`, func() {
+		BeforeEach(func() {
+			shouldSkipTest()
+		})
+		It(`GetDomain(getDomainOptions *GetDomainOptions)`, func() {
+
+			getDomainOptions := &eventnotificationsv1.GetDomainOptions{
+				InstanceID: core.StringPtr(instanceID),
+				ID:         core.StringPtr(domainID),
+			}
+
+			domainResponse, response, err := eventNotificationsService.GetDomain(getDomainOptions)
+
+			Expect(err).To(BeNil())
+			Expect(response.StatusCode).To(Equal(200))
+			Expect(domainResponse).ToNot(BeNil())
+			Expect(domainResponse.ID).To(Equal(core.StringPtr(domainID)))
+			Expect(domainResponse.Domain).ToNot(BeNil())
+			Expect(domainResponse.DkimConfig).ToNot(BeNil())
+			Expect(domainResponse.SpfConfig).ToNot(BeNil())
+		})
+	})
+
+	Describe(`UpdateDomain - Update Domain`, func() {
+		BeforeEach(func() {
+			shouldSkipTest()
+		})
+		It(`UpdateDomain(updateDomainOptions *UpdateDomainOptions)`, func() {
+
+			description := "Domain description updated"
+
+			updateDomainOptions := &eventnotificationsv1.UpdateDomainOptions{
+				InstanceID:  core.StringPtr(instanceID),
+				ID:          core.StringPtr(domainID),
+				Description: core.StringPtr(description),
+			}
+
+			domainResponse, response, err := eventNotificationsService.UpdateDomain(updateDomainOptions)
+
+			Expect(err).To(BeNil())
+			Expect(response.StatusCode).To(Equal(200))
+			Expect(domainResponse).ToNot(BeNil())
+			Expect(domainResponse.Description).To(Equal(core.StringPtr(description)))
 		})
 	})
 
@@ -4563,6 +4772,23 @@ var _ = Describe(`EventNotificationsV1 Integration Tests`, func() {
 				Expect(err).To(BeNil())
 				Expect(response.StatusCode).To(Equal(204))
 			}
+		})
+	})
+	Describe(`DeleteDomain - Delete Domain`, func() {
+		BeforeEach(func() {
+			shouldSkipTest()
+		})
+		It(`DeleteDomain(deleteDomainOptions *DeleteDomainOptions)`, func() {
+
+			deleteDomainOptions := &eventnotificationsv1.DeleteDomainOptions{
+				InstanceID: core.StringPtr(instanceID),
+				ID:         core.StringPtr(domainID),
+			}
+
+			response, err := eventNotificationsService.DeleteDomain(deleteDomainOptions)
+
+			Expect(err).To(BeNil())
+			Expect(response.StatusCode).To(Equal(204))
 		})
 	})
 

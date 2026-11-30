@@ -173,14 +173,12 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					Expect(req.Method).To(Equal("GET"))
 					Expect(req.URL.Query()["gte"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["lte"]).To(Equal([]string{"testString"}))
-					Expect(req.URL.Query()["smtp_config_id"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["destination_type"]).To(Equal([]string{"smtp_custom"}))
-					Expect(req.URL.Query()["destination_id"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["subscription_id"]).To(Equal([]string{"testString"}))
-					Expect(req.URL.Query()["source_id"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["email_to"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["notification_id"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["subject"]).To(Equal([]string{"testString"}))
+					Expect(req.URL.Query()["email_from"]).To(Equal([]string{"testString"}))
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
 					fmt.Fprint(res, `} this is not valid json {`)
@@ -199,14 +197,19 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				getMetricsOptionsModel.InstanceID = core.StringPtr("testString")
 				getMetricsOptionsModel.Gte = core.StringPtr("testString")
 				getMetricsOptionsModel.Lte = core.StringPtr("testString")
-				getMetricsOptionsModel.SMTPConfigID = core.StringPtr("testString")
+				getMetricsOptionsModel.SMTPConfigID = []string{"testString"}
 				getMetricsOptionsModel.DestinationType = core.StringPtr("smtp_custom")
-				getMetricsOptionsModel.DestinationID = core.StringPtr("testString")
+				getMetricsOptionsModel.DestinationID = []string{"testString"}
 				getMetricsOptionsModel.SubscriptionID = core.StringPtr("testString")
-				getMetricsOptionsModel.SourceID = core.StringPtr("testString")
+				getMetricsOptionsModel.SourceID = []string{"testString"}
 				getMetricsOptionsModel.EmailTo = core.StringPtr("testString")
 				getMetricsOptionsModel.NotificationID = core.StringPtr("testString")
 				getMetricsOptionsModel.Subject = core.StringPtr("testString")
+				getMetricsOptionsModel.EmailFrom = core.StringPtr("testString")
+				getMetricsOptionsModel.Username = []string{"testString"}
+				getMetricsOptionsModel.Domain = []string{"testString"}
+				getMetricsOptionsModel.TopicID = []string{"testString"}
+				getMetricsOptionsModel.TemplateID = []string{"testString"}
 				getMetricsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 				// Expect response parsing to fail since we are receiving a text/plain response
 				result, response, operationErr := eventNotificationsService.GetMetrics(getMetricsOptionsModel)
@@ -239,21 +242,19 @@ var _ = Describe(`EventNotificationsV1`, func() {
 
 					Expect(req.URL.Query()["gte"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["lte"]).To(Equal([]string{"testString"}))
-					Expect(req.URL.Query()["smtp_config_id"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["destination_type"]).To(Equal([]string{"smtp_custom"}))
-					Expect(req.URL.Query()["destination_id"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["subscription_id"]).To(Equal([]string{"testString"}))
-					Expect(req.URL.Query()["source_id"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["email_to"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["notification_id"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["subject"]).To(Equal([]string{"testString"}))
+					Expect(req.URL.Query()["email_from"]).To(Equal([]string{"testString"}))
 					// Sleep a short time to support a timeout test
 					time.Sleep(100 * time.Millisecond)
 
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"metrics": [{"key": "bounced", "doc_count": 8, "histogram": {"buckets": [{"doc_count": 8, "key_as_string": "2019-01-01T12:00:00.000Z"}]}}]}`)
+					fmt.Fprintf(res, "%s", `{"metrics": [{"key": "submitted", "doc_count": 8, "histogram": {"buckets": [{"doc_count": 8, "key_as_string": "2019-01-01T12:00:00.000Z"}]}}]}`)
 				}))
 			})
 			It(`Invoke GetMetrics successfully with retries`, func() {
@@ -270,14 +271,19 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				getMetricsOptionsModel.InstanceID = core.StringPtr("testString")
 				getMetricsOptionsModel.Gte = core.StringPtr("testString")
 				getMetricsOptionsModel.Lte = core.StringPtr("testString")
-				getMetricsOptionsModel.SMTPConfigID = core.StringPtr("testString")
+				getMetricsOptionsModel.SMTPConfigID = []string{"testString"}
 				getMetricsOptionsModel.DestinationType = core.StringPtr("smtp_custom")
-				getMetricsOptionsModel.DestinationID = core.StringPtr("testString")
+				getMetricsOptionsModel.DestinationID = []string{"testString"}
 				getMetricsOptionsModel.SubscriptionID = core.StringPtr("testString")
-				getMetricsOptionsModel.SourceID = core.StringPtr("testString")
+				getMetricsOptionsModel.SourceID = []string{"testString"}
 				getMetricsOptionsModel.EmailTo = core.StringPtr("testString")
 				getMetricsOptionsModel.NotificationID = core.StringPtr("testString")
 				getMetricsOptionsModel.Subject = core.StringPtr("testString")
+				getMetricsOptionsModel.EmailFrom = core.StringPtr("testString")
+				getMetricsOptionsModel.Username = []string{"testString"}
+				getMetricsOptionsModel.Domain = []string{"testString"}
+				getMetricsOptionsModel.TopicID = []string{"testString"}
+				getMetricsOptionsModel.TemplateID = []string{"testString"}
 				getMetricsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation with a Context to test a timeout error
@@ -316,18 +322,16 @@ var _ = Describe(`EventNotificationsV1`, func() {
 
 					Expect(req.URL.Query()["gte"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["lte"]).To(Equal([]string{"testString"}))
-					Expect(req.URL.Query()["smtp_config_id"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["destination_type"]).To(Equal([]string{"smtp_custom"}))
-					Expect(req.URL.Query()["destination_id"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["subscription_id"]).To(Equal([]string{"testString"}))
-					Expect(req.URL.Query()["source_id"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["email_to"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["notification_id"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["subject"]).To(Equal([]string{"testString"}))
+					Expect(req.URL.Query()["email_from"]).To(Equal([]string{"testString"}))
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"metrics": [{"key": "bounced", "doc_count": 8, "histogram": {"buckets": [{"doc_count": 8, "key_as_string": "2019-01-01T12:00:00.000Z"}]}}]}`)
+					fmt.Fprintf(res, "%s", `{"metrics": [{"key": "submitted", "doc_count": 8, "histogram": {"buckets": [{"doc_count": 8, "key_as_string": "2019-01-01T12:00:00.000Z"}]}}]}`)
 				}))
 			})
 			It(`Invoke GetMetrics successfully`, func() {
@@ -349,14 +353,19 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				getMetricsOptionsModel.InstanceID = core.StringPtr("testString")
 				getMetricsOptionsModel.Gte = core.StringPtr("testString")
 				getMetricsOptionsModel.Lte = core.StringPtr("testString")
-				getMetricsOptionsModel.SMTPConfigID = core.StringPtr("testString")
+				getMetricsOptionsModel.SMTPConfigID = []string{"testString"}
 				getMetricsOptionsModel.DestinationType = core.StringPtr("smtp_custom")
-				getMetricsOptionsModel.DestinationID = core.StringPtr("testString")
+				getMetricsOptionsModel.DestinationID = []string{"testString"}
 				getMetricsOptionsModel.SubscriptionID = core.StringPtr("testString")
-				getMetricsOptionsModel.SourceID = core.StringPtr("testString")
+				getMetricsOptionsModel.SourceID = []string{"testString"}
 				getMetricsOptionsModel.EmailTo = core.StringPtr("testString")
 				getMetricsOptionsModel.NotificationID = core.StringPtr("testString")
 				getMetricsOptionsModel.Subject = core.StringPtr("testString")
+				getMetricsOptionsModel.EmailFrom = core.StringPtr("testString")
+				getMetricsOptionsModel.Username = []string{"testString"}
+				getMetricsOptionsModel.Domain = []string{"testString"}
+				getMetricsOptionsModel.TopicID = []string{"testString"}
+				getMetricsOptionsModel.TemplateID = []string{"testString"}
 				getMetricsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation with valid options model (positive test)
@@ -379,14 +388,19 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				getMetricsOptionsModel.InstanceID = core.StringPtr("testString")
 				getMetricsOptionsModel.Gte = core.StringPtr("testString")
 				getMetricsOptionsModel.Lte = core.StringPtr("testString")
-				getMetricsOptionsModel.SMTPConfigID = core.StringPtr("testString")
+				getMetricsOptionsModel.SMTPConfigID = []string{"testString"}
 				getMetricsOptionsModel.DestinationType = core.StringPtr("smtp_custom")
-				getMetricsOptionsModel.DestinationID = core.StringPtr("testString")
+				getMetricsOptionsModel.DestinationID = []string{"testString"}
 				getMetricsOptionsModel.SubscriptionID = core.StringPtr("testString")
-				getMetricsOptionsModel.SourceID = core.StringPtr("testString")
+				getMetricsOptionsModel.SourceID = []string{"testString"}
 				getMetricsOptionsModel.EmailTo = core.StringPtr("testString")
 				getMetricsOptionsModel.NotificationID = core.StringPtr("testString")
 				getMetricsOptionsModel.Subject = core.StringPtr("testString")
+				getMetricsOptionsModel.EmailFrom = core.StringPtr("testString")
+				getMetricsOptionsModel.Username = []string{"testString"}
+				getMetricsOptionsModel.Domain = []string{"testString"}
+				getMetricsOptionsModel.TopicID = []string{"testString"}
+				getMetricsOptionsModel.TemplateID = []string{"testString"}
 				getMetricsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 				// Invoke operation with empty URL (negative test)
 				err := eventNotificationsService.SetServiceURL("")
@@ -430,14 +444,19 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				getMetricsOptionsModel.InstanceID = core.StringPtr("testString")
 				getMetricsOptionsModel.Gte = core.StringPtr("testString")
 				getMetricsOptionsModel.Lte = core.StringPtr("testString")
-				getMetricsOptionsModel.SMTPConfigID = core.StringPtr("testString")
+				getMetricsOptionsModel.SMTPConfigID = []string{"testString"}
 				getMetricsOptionsModel.DestinationType = core.StringPtr("smtp_custom")
-				getMetricsOptionsModel.DestinationID = core.StringPtr("testString")
+				getMetricsOptionsModel.DestinationID = []string{"testString"}
 				getMetricsOptionsModel.SubscriptionID = core.StringPtr("testString")
-				getMetricsOptionsModel.SourceID = core.StringPtr("testString")
+				getMetricsOptionsModel.SourceID = []string{"testString"}
 				getMetricsOptionsModel.EmailTo = core.StringPtr("testString")
 				getMetricsOptionsModel.NotificationID = core.StringPtr("testString")
 				getMetricsOptionsModel.Subject = core.StringPtr("testString")
+				getMetricsOptionsModel.EmailFrom = core.StringPtr("testString")
+				getMetricsOptionsModel.Username = []string{"testString"}
+				getMetricsOptionsModel.Domain = []string{"testString"}
+				getMetricsOptionsModel.TopicID = []string{"testString"}
+				getMetricsOptionsModel.TemplateID = []string{"testString"}
 				getMetricsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation
@@ -465,11 +484,8 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					Expect(req.Method).To(Equal("GET"))
 					Expect(req.URL.Query()["gte"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["lte"]).To(Equal([]string{"testString"}))
-					Expect(req.URL.Query()["smtp_config_id"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["destination_type"]).To(Equal([]string{"smtp_custom"}))
-					Expect(req.URL.Query()["destination_id"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["subscription_id"]).To(Equal([]string{"testString"}))
-					Expect(req.URL.Query()["source_id"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["email_to"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["notification_id"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["subject"]).To(Equal([]string{"testString"}))
@@ -493,11 +509,11 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				getBounceMetricsOptionsModel.InstanceID = core.StringPtr("testString")
 				getBounceMetricsOptionsModel.Gte = core.StringPtr("testString")
 				getBounceMetricsOptionsModel.Lte = core.StringPtr("testString")
-				getBounceMetricsOptionsModel.SMTPConfigID = core.StringPtr("testString")
+				getBounceMetricsOptionsModel.SMTPConfigID = []string{"testString"}
 				getBounceMetricsOptionsModel.DestinationType = core.StringPtr("smtp_custom")
-				getBounceMetricsOptionsModel.DestinationID = core.StringPtr("testString")
+				getBounceMetricsOptionsModel.DestinationID = []string{"testString"}
 				getBounceMetricsOptionsModel.SubscriptionID = core.StringPtr("testString")
-				getBounceMetricsOptionsModel.SourceID = core.StringPtr("testString")
+				getBounceMetricsOptionsModel.SourceID = []string{"testString"}
 				getBounceMetricsOptionsModel.EmailTo = core.StringPtr("testString")
 				getBounceMetricsOptionsModel.NotificationID = core.StringPtr("testString")
 				getBounceMetricsOptionsModel.Subject = core.StringPtr("testString")
@@ -535,11 +551,8 @@ var _ = Describe(`EventNotificationsV1`, func() {
 
 					Expect(req.URL.Query()["gte"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["lte"]).To(Equal([]string{"testString"}))
-					Expect(req.URL.Query()["smtp_config_id"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["destination_type"]).To(Equal([]string{"smtp_custom"}))
-					Expect(req.URL.Query()["destination_id"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["subscription_id"]).To(Equal([]string{"testString"}))
-					Expect(req.URL.Query()["source_id"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["email_to"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["notification_id"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["subject"]).To(Equal([]string{"testString"}))
@@ -568,11 +581,11 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				getBounceMetricsOptionsModel.InstanceID = core.StringPtr("testString")
 				getBounceMetricsOptionsModel.Gte = core.StringPtr("testString")
 				getBounceMetricsOptionsModel.Lte = core.StringPtr("testString")
-				getBounceMetricsOptionsModel.SMTPConfigID = core.StringPtr("testString")
+				getBounceMetricsOptionsModel.SMTPConfigID = []string{"testString"}
 				getBounceMetricsOptionsModel.DestinationType = core.StringPtr("smtp_custom")
-				getBounceMetricsOptionsModel.DestinationID = core.StringPtr("testString")
+				getBounceMetricsOptionsModel.DestinationID = []string{"testString"}
 				getBounceMetricsOptionsModel.SubscriptionID = core.StringPtr("testString")
-				getBounceMetricsOptionsModel.SourceID = core.StringPtr("testString")
+				getBounceMetricsOptionsModel.SourceID = []string{"testString"}
 				getBounceMetricsOptionsModel.EmailTo = core.StringPtr("testString")
 				getBounceMetricsOptionsModel.NotificationID = core.StringPtr("testString")
 				getBounceMetricsOptionsModel.Subject = core.StringPtr("testString")
@@ -616,11 +629,8 @@ var _ = Describe(`EventNotificationsV1`, func() {
 
 					Expect(req.URL.Query()["gte"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["lte"]).To(Equal([]string{"testString"}))
-					Expect(req.URL.Query()["smtp_config_id"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["destination_type"]).To(Equal([]string{"smtp_custom"}))
-					Expect(req.URL.Query()["destination_id"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["subscription_id"]).To(Equal([]string{"testString"}))
-					Expect(req.URL.Query()["source_id"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["email_to"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["notification_id"]).To(Equal([]string{"testString"}))
 					Expect(req.URL.Query()["subject"]).To(Equal([]string{"testString"}))
@@ -651,11 +661,11 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				getBounceMetricsOptionsModel.InstanceID = core.StringPtr("testString")
 				getBounceMetricsOptionsModel.Gte = core.StringPtr("testString")
 				getBounceMetricsOptionsModel.Lte = core.StringPtr("testString")
-				getBounceMetricsOptionsModel.SMTPConfigID = core.StringPtr("testString")
+				getBounceMetricsOptionsModel.SMTPConfigID = []string{"testString"}
 				getBounceMetricsOptionsModel.DestinationType = core.StringPtr("smtp_custom")
-				getBounceMetricsOptionsModel.DestinationID = core.StringPtr("testString")
+				getBounceMetricsOptionsModel.DestinationID = []string{"testString"}
 				getBounceMetricsOptionsModel.SubscriptionID = core.StringPtr("testString")
-				getBounceMetricsOptionsModel.SourceID = core.StringPtr("testString")
+				getBounceMetricsOptionsModel.SourceID = []string{"testString"}
 				getBounceMetricsOptionsModel.EmailTo = core.StringPtr("testString")
 				getBounceMetricsOptionsModel.NotificationID = core.StringPtr("testString")
 				getBounceMetricsOptionsModel.Subject = core.StringPtr("testString")
@@ -683,11 +693,11 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				getBounceMetricsOptionsModel.InstanceID = core.StringPtr("testString")
 				getBounceMetricsOptionsModel.Gte = core.StringPtr("testString")
 				getBounceMetricsOptionsModel.Lte = core.StringPtr("testString")
-				getBounceMetricsOptionsModel.SMTPConfigID = core.StringPtr("testString")
+				getBounceMetricsOptionsModel.SMTPConfigID = []string{"testString"}
 				getBounceMetricsOptionsModel.DestinationType = core.StringPtr("smtp_custom")
-				getBounceMetricsOptionsModel.DestinationID = core.StringPtr("testString")
+				getBounceMetricsOptionsModel.DestinationID = []string{"testString"}
 				getBounceMetricsOptionsModel.SubscriptionID = core.StringPtr("testString")
-				getBounceMetricsOptionsModel.SourceID = core.StringPtr("testString")
+				getBounceMetricsOptionsModel.SourceID = []string{"testString"}
 				getBounceMetricsOptionsModel.EmailTo = core.StringPtr("testString")
 				getBounceMetricsOptionsModel.NotificationID = core.StringPtr("testString")
 				getBounceMetricsOptionsModel.Subject = core.StringPtr("testString")
@@ -736,11 +746,11 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				getBounceMetricsOptionsModel.InstanceID = core.StringPtr("testString")
 				getBounceMetricsOptionsModel.Gte = core.StringPtr("testString")
 				getBounceMetricsOptionsModel.Lte = core.StringPtr("testString")
-				getBounceMetricsOptionsModel.SMTPConfigID = core.StringPtr("testString")
+				getBounceMetricsOptionsModel.SMTPConfigID = []string{"testString"}
 				getBounceMetricsOptionsModel.DestinationType = core.StringPtr("smtp_custom")
-				getBounceMetricsOptionsModel.DestinationID = core.StringPtr("testString")
+				getBounceMetricsOptionsModel.DestinationID = []string{"testString"}
 				getBounceMetricsOptionsModel.SubscriptionID = core.StringPtr("testString")
-				getBounceMetricsOptionsModel.SourceID = core.StringPtr("testString")
+				getBounceMetricsOptionsModel.SourceID = []string{"testString"}
 				getBounceMetricsOptionsModel.EmailTo = core.StringPtr("testString")
 				getBounceMetricsOptionsModel.NotificationID = core.StringPtr("testString")
 				getBounceMetricsOptionsModel.Subject = core.StringPtr("testString")
@@ -750,6 +760,341 @@ var _ = Describe(`EventNotificationsV1`, func() {
 
 				// Invoke operation
 				result, response, operationErr := eventNotificationsService.GetBounceMetrics(getBounceMetricsOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+
+				// Verify a nil result
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
+	Describe(`GetMetricsReports(getMetricsReportsOptions *GetMetricsReportsOptions) - Operation response error`, func() {
+		getMetricsReportsPath := "/v1/instances/testString/metrics/reports"
+		Context(`Using mock server endpoint with invalid JSON response`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(getMetricsReportsPath))
+					Expect(req.Method).To(Equal("GET"))
+					Expect(req.URL.Query()["gte"]).To(Equal([]string{"testString"}))
+					Expect(req.URL.Query()["lte"]).To(Equal([]string{"testString"}))
+					Expect(req.URL.Query()["destination_type"]).To(Equal([]string{"smtp_custom"}))
+					Expect(req.URL.Query()["subscription_id"]).To(Equal([]string{"testString"}))
+					Expect(req.URL.Query()["notification_id"]).To(Equal([]string{"testString"}))
+					Expect(req.URL.Query()["email_to"]).To(Equal([]string{"testString"}))
+					Expect(req.URL.Query()["email_from"]).To(Equal([]string{"testString"}))
+					Expect(req.URL.Query()["subject"]).To(Equal([]string{"testString"}))
+					Expect(req.URL.Query()["status"]).To(Equal([]string{"submitted"}))
+					// TODO: Add check for limit query parameter
+					// TODO: Add check for offset query parameter
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprint(res, `} this is not valid json {`)
+				}))
+			})
+			It(`Invoke GetMetricsReports with error: Operation response processing error`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the GetMetricsReportsOptions model
+				getMetricsReportsOptionsModel := new(eventnotificationsv1.GetMetricsReportsOptions)
+				getMetricsReportsOptionsModel.InstanceID = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.Gte = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.Lte = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.DestinationType = core.StringPtr("smtp_custom")
+				getMetricsReportsOptionsModel.DestinationID = []string{"testString"}
+				getMetricsReportsOptionsModel.SubscriptionID = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.NotificationID = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.SourceID = []string{"testString"}
+				getMetricsReportsOptionsModel.TopicID = []string{"testString"}
+				getMetricsReportsOptionsModel.TemplateID = []string{"testString"}
+				getMetricsReportsOptionsModel.SMTPConfigID = []string{"testString"}
+				getMetricsReportsOptionsModel.Domain = []string{"testString"}
+				getMetricsReportsOptionsModel.Username = []string{"testString"}
+				getMetricsReportsOptionsModel.EmailTo = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.EmailFrom = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.Subject = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.Status = core.StringPtr("submitted")
+				getMetricsReportsOptionsModel.Limit = core.Int64Ptr(int64(10))
+				getMetricsReportsOptionsModel.Offset = core.Int64Ptr(int64(0))
+				getMetricsReportsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Expect response parsing to fail since we are receiving a text/plain response
+				result, response, operationErr := eventNotificationsService.GetMetricsReports(getMetricsReportsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).To(BeNil())
+
+				// Enable retries and test again
+				eventNotificationsService.EnableRetries(0, 0)
+				result, response, operationErr = eventNotificationsService.GetMetricsReports(getMetricsReportsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
+	Describe(`GetMetricsReports(getMetricsReportsOptions *GetMetricsReportsOptions)`, func() {
+		getMetricsReportsPath := "/v1/instances/testString/metrics/reports"
+		Context(`Using mock server endpoint with timeout`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(getMetricsReportsPath))
+					Expect(req.Method).To(Equal("GET"))
+
+					Expect(req.URL.Query()["gte"]).To(Equal([]string{"testString"}))
+					Expect(req.URL.Query()["lte"]).To(Equal([]string{"testString"}))
+					Expect(req.URL.Query()["destination_type"]).To(Equal([]string{"smtp_custom"}))
+					Expect(req.URL.Query()["subscription_id"]).To(Equal([]string{"testString"}))
+					Expect(req.URL.Query()["notification_id"]).To(Equal([]string{"testString"}))
+					Expect(req.URL.Query()["email_to"]).To(Equal([]string{"testString"}))
+					Expect(req.URL.Query()["email_from"]).To(Equal([]string{"testString"}))
+					Expect(req.URL.Query()["subject"]).To(Equal([]string{"testString"}))
+					Expect(req.URL.Query()["status"]).To(Equal([]string{"submitted"}))
+					// TODO: Add check for limit query parameter
+					// TODO: Add check for offset query parameter
+					// Sleep a short time to support a timeout test
+					time.Sleep(100 * time.Millisecond)
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprintf(res, "%s", `{"metrics": [{"timestamp": "2019-01-01T12:00:00.000Z", "status": "submitted", "notification_type": "smtp_custom", "subscription_id": "SubscriptionID", "notification_id": "NotificationID", "destination_id": "DestinationID", "topic_id": "TopicID", "source_id": "SourceID", "template_id": "TemplateID", "email_address": "EmailAddress", "email_from": "EmailFrom", "sender_name": "SenderName", "subject": "Subject", "error_message": "ErrorMessage", "ip_address": "IPAddress", "domain": "Domain", "username": "Username", "smtp_config_id": "SMTPConfigID", "sent": "2019-01-01T12:00:00.000Z", "delivered": "2019-01-01T12:00:00.000Z", "opened": "2019-01-01T12:00:00.000Z", "bounced": "2019-01-01T12:00:00.000Z", "deferred": "2019-01-01T12:00:00.000Z", "clicks": [{"url": "URL", "clicked_at": "2019-01-01T12:00:00.000Z"}]}], "total_count": 0, "offset": 6, "limit": 5}`)
+				}))
+			})
+			It(`Invoke GetMetricsReports successfully with retries`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+				eventNotificationsService.EnableRetries(0, 0)
+
+				// Construct an instance of the GetMetricsReportsOptions model
+				getMetricsReportsOptionsModel := new(eventnotificationsv1.GetMetricsReportsOptions)
+				getMetricsReportsOptionsModel.InstanceID = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.Gte = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.Lte = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.DestinationType = core.StringPtr("smtp_custom")
+				getMetricsReportsOptionsModel.DestinationID = []string{"testString"}
+				getMetricsReportsOptionsModel.SubscriptionID = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.NotificationID = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.SourceID = []string{"testString"}
+				getMetricsReportsOptionsModel.TopicID = []string{"testString"}
+				getMetricsReportsOptionsModel.TemplateID = []string{"testString"}
+				getMetricsReportsOptionsModel.SMTPConfigID = []string{"testString"}
+				getMetricsReportsOptionsModel.Domain = []string{"testString"}
+				getMetricsReportsOptionsModel.Username = []string{"testString"}
+				getMetricsReportsOptionsModel.EmailTo = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.EmailFrom = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.Subject = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.Status = core.StringPtr("submitted")
+				getMetricsReportsOptionsModel.Limit = core.Int64Ptr(int64(10))
+				getMetricsReportsOptionsModel.Offset = core.Int64Ptr(int64(0))
+				getMetricsReportsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with a Context to test a timeout error
+				ctx, cancelFunc := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc()
+				_, _, operationErr := eventNotificationsService.GetMetricsReportsWithContext(ctx, getMetricsReportsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+
+				// Disable retries and test again
+				eventNotificationsService.DisableRetries()
+				result, response, operationErr := eventNotificationsService.GetMetricsReports(getMetricsReportsOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+				// Re-test the timeout error with retries disabled
+				ctx, cancelFunc2 := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc2()
+				_, _, operationErr = eventNotificationsService.GetMetricsReportsWithContext(ctx, getMetricsReportsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(getMetricsReportsPath))
+					Expect(req.Method).To(Equal("GET"))
+
+					Expect(req.URL.Query()["gte"]).To(Equal([]string{"testString"}))
+					Expect(req.URL.Query()["lte"]).To(Equal([]string{"testString"}))
+					Expect(req.URL.Query()["destination_type"]).To(Equal([]string{"smtp_custom"}))
+					Expect(req.URL.Query()["subscription_id"]).To(Equal([]string{"testString"}))
+					Expect(req.URL.Query()["notification_id"]).To(Equal([]string{"testString"}))
+					Expect(req.URL.Query()["email_to"]).To(Equal([]string{"testString"}))
+					Expect(req.URL.Query()["email_from"]).To(Equal([]string{"testString"}))
+					Expect(req.URL.Query()["subject"]).To(Equal([]string{"testString"}))
+					Expect(req.URL.Query()["status"]).To(Equal([]string{"submitted"}))
+					// TODO: Add check for limit query parameter
+					// TODO: Add check for offset query parameter
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprintf(res, "%s", `{"metrics": [{"timestamp": "2019-01-01T12:00:00.000Z", "status": "submitted", "notification_type": "smtp_custom", "subscription_id": "SubscriptionID", "notification_id": "NotificationID", "destination_id": "DestinationID", "topic_id": "TopicID", "source_id": "SourceID", "template_id": "TemplateID", "email_address": "EmailAddress", "email_from": "EmailFrom", "sender_name": "SenderName", "subject": "Subject", "error_message": "ErrorMessage", "ip_address": "IPAddress", "domain": "Domain", "username": "Username", "smtp_config_id": "SMTPConfigID", "sent": "2019-01-01T12:00:00.000Z", "delivered": "2019-01-01T12:00:00.000Z", "opened": "2019-01-01T12:00:00.000Z", "bounced": "2019-01-01T12:00:00.000Z", "deferred": "2019-01-01T12:00:00.000Z", "clicks": [{"url": "URL", "clicked_at": "2019-01-01T12:00:00.000Z"}]}], "total_count": 0, "offset": 6, "limit": 5}`)
+				}))
+			})
+			It(`Invoke GetMetricsReports successfully`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Invoke operation with nil options model (negative test)
+				result, response, operationErr := eventNotificationsService.GetMetricsReports(nil)
+				Expect(operationErr).NotTo(BeNil())
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+
+				// Construct an instance of the GetMetricsReportsOptions model
+				getMetricsReportsOptionsModel := new(eventnotificationsv1.GetMetricsReportsOptions)
+				getMetricsReportsOptionsModel.InstanceID = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.Gte = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.Lte = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.DestinationType = core.StringPtr("smtp_custom")
+				getMetricsReportsOptionsModel.DestinationID = []string{"testString"}
+				getMetricsReportsOptionsModel.SubscriptionID = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.NotificationID = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.SourceID = []string{"testString"}
+				getMetricsReportsOptionsModel.TopicID = []string{"testString"}
+				getMetricsReportsOptionsModel.TemplateID = []string{"testString"}
+				getMetricsReportsOptionsModel.SMTPConfigID = []string{"testString"}
+				getMetricsReportsOptionsModel.Domain = []string{"testString"}
+				getMetricsReportsOptionsModel.Username = []string{"testString"}
+				getMetricsReportsOptionsModel.EmailTo = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.EmailFrom = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.Subject = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.Status = core.StringPtr("submitted")
+				getMetricsReportsOptionsModel.Limit = core.Int64Ptr(int64(10))
+				getMetricsReportsOptionsModel.Offset = core.Int64Ptr(int64(0))
+				getMetricsReportsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with valid options model (positive test)
+				result, response, operationErr = eventNotificationsService.GetMetricsReports(getMetricsReportsOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+			})
+			It(`Invoke GetMetricsReports with error: Operation validation and request error`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the GetMetricsReportsOptions model
+				getMetricsReportsOptionsModel := new(eventnotificationsv1.GetMetricsReportsOptions)
+				getMetricsReportsOptionsModel.InstanceID = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.Gte = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.Lte = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.DestinationType = core.StringPtr("smtp_custom")
+				getMetricsReportsOptionsModel.DestinationID = []string{"testString"}
+				getMetricsReportsOptionsModel.SubscriptionID = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.NotificationID = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.SourceID = []string{"testString"}
+				getMetricsReportsOptionsModel.TopicID = []string{"testString"}
+				getMetricsReportsOptionsModel.TemplateID = []string{"testString"}
+				getMetricsReportsOptionsModel.SMTPConfigID = []string{"testString"}
+				getMetricsReportsOptionsModel.Domain = []string{"testString"}
+				getMetricsReportsOptionsModel.Username = []string{"testString"}
+				getMetricsReportsOptionsModel.EmailTo = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.EmailFrom = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.Subject = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.Status = core.StringPtr("submitted")
+				getMetricsReportsOptionsModel.Limit = core.Int64Ptr(int64(10))
+				getMetricsReportsOptionsModel.Offset = core.Int64Ptr(int64(0))
+				getMetricsReportsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Invoke operation with empty URL (negative test)
+				err := eventNotificationsService.SetServiceURL("")
+				Expect(err).To(BeNil())
+				result, response, operationErr := eventNotificationsService.GetMetricsReports(getMetricsReportsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring(core.ERRORMSG_SERVICE_URL_MISSING))
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+				// Construct a second instance of the GetMetricsReportsOptions model with no property values
+				getMetricsReportsOptionsModelNew := new(eventnotificationsv1.GetMetricsReportsOptions)
+				// Invoke operation with invalid model (negative test)
+				result, response, operationErr = eventNotificationsService.GetMetricsReports(getMetricsReportsOptionsModelNew)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint with missing response body`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Set success status code with no respoonse body
+					res.WriteHeader(200)
+				}))
+			})
+			It(`Invoke GetMetricsReports successfully`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the GetMetricsReportsOptions model
+				getMetricsReportsOptionsModel := new(eventnotificationsv1.GetMetricsReportsOptions)
+				getMetricsReportsOptionsModel.InstanceID = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.Gte = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.Lte = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.DestinationType = core.StringPtr("smtp_custom")
+				getMetricsReportsOptionsModel.DestinationID = []string{"testString"}
+				getMetricsReportsOptionsModel.SubscriptionID = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.NotificationID = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.SourceID = []string{"testString"}
+				getMetricsReportsOptionsModel.TopicID = []string{"testString"}
+				getMetricsReportsOptionsModel.TemplateID = []string{"testString"}
+				getMetricsReportsOptionsModel.SMTPConfigID = []string{"testString"}
+				getMetricsReportsOptionsModel.Domain = []string{"testString"}
+				getMetricsReportsOptionsModel.Username = []string{"testString"}
+				getMetricsReportsOptionsModel.EmailTo = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.EmailFrom = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.Subject = core.StringPtr("testString")
+				getMetricsReportsOptionsModel.Status = core.StringPtr("submitted")
+				getMetricsReportsOptionsModel.Limit = core.Int64Ptr(int64(10))
+				getMetricsReportsOptionsModel.Offset = core.Int64Ptr(int64(0))
+				getMetricsReportsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation
+				result, response, operationErr := eventNotificationsService.GetMetricsReports(getMetricsReportsOptionsModel)
 				Expect(operationErr).To(BeNil())
 				Expect(response).ToNot(BeNil())
 
@@ -5574,6 +5919,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				// Construct an instance of the DestinationConfigOneOfCustomDomainEmailDestinationConfig model
 				destinationConfigOneOfModel := new(eventnotificationsv1.DestinationConfigOneOfCustomDomainEmailDestinationConfig)
 				destinationConfigOneOfModel.Domain = core.StringPtr("testString")
+				destinationConfigOneOfModel.DomainID = core.StringPtr("testString")
 				destinationConfigOneOfModel.Dkim = dkimAttributesModel
 				destinationConfigOneOfModel.Spf = spfAttributesModel
 
@@ -5666,6 +6012,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				// Construct an instance of the DestinationConfigOneOfCustomDomainEmailDestinationConfig model
 				destinationConfigOneOfModel := new(eventnotificationsv1.DestinationConfigOneOfCustomDomainEmailDestinationConfig)
 				destinationConfigOneOfModel.Domain = core.StringPtr("testString")
+				destinationConfigOneOfModel.DomainID = core.StringPtr("testString")
 				destinationConfigOneOfModel.Dkim = dkimAttributesModel
 				destinationConfigOneOfModel.Spf = spfAttributesModel
 
@@ -5734,7 +6081,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(201)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "created_at": "2019-01-01T12:00:00.000Z"}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "domain_id": "DomainID", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}`)
 				}))
 			})
 			It(`Invoke CreateDestination successfully`, func() {
@@ -5766,6 +6113,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				// Construct an instance of the DestinationConfigOneOfCustomDomainEmailDestinationConfig model
 				destinationConfigOneOfModel := new(eventnotificationsv1.DestinationConfigOneOfCustomDomainEmailDestinationConfig)
 				destinationConfigOneOfModel.Domain = core.StringPtr("testString")
+				destinationConfigOneOfModel.DomainID = core.StringPtr("testString")
 				destinationConfigOneOfModel.Dkim = dkimAttributesModel
 				destinationConfigOneOfModel.Spf = spfAttributesModel
 
@@ -5827,6 +6175,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				// Construct an instance of the DestinationConfigOneOfCustomDomainEmailDestinationConfig model
 				destinationConfigOneOfModel := new(eventnotificationsv1.DestinationConfigOneOfCustomDomainEmailDestinationConfig)
 				destinationConfigOneOfModel.Domain = core.StringPtr("testString")
+				destinationConfigOneOfModel.DomainID = core.StringPtr("testString")
 				destinationConfigOneOfModel.Dkim = dkimAttributesModel
 				destinationConfigOneOfModel.Spf = spfAttributesModel
 
@@ -5909,6 +6258,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				// Construct an instance of the DestinationConfigOneOfCustomDomainEmailDestinationConfig model
 				destinationConfigOneOfModel := new(eventnotificationsv1.DestinationConfigOneOfCustomDomainEmailDestinationConfig)
 				destinationConfigOneOfModel.Domain = core.StringPtr("testString")
+				destinationConfigOneOfModel.DomainID = core.StringPtr("testString")
 				destinationConfigOneOfModel.Dkim = dkimAttributesModel
 				destinationConfigOneOfModel.Spf = spfAttributesModel
 
@@ -6365,7 +6715,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["SubscriptionNames"]}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "domain_id": "DomainID", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["SubscriptionNames"]}`)
 				}))
 			})
 			It(`Invoke GetDestination successfully with retries`, func() {
@@ -6420,7 +6770,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["SubscriptionNames"]}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "domain_id": "DomainID", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["SubscriptionNames"]}`)
 				}))
 			})
 			It(`Invoke GetDestination successfully`, func() {
@@ -6557,6 +6907,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				// Construct an instance of the DestinationConfigOneOfCustomDomainEmailDestinationConfig model
 				destinationConfigOneOfModel := new(eventnotificationsv1.DestinationConfigOneOfCustomDomainEmailDestinationConfig)
 				destinationConfigOneOfModel.Domain = core.StringPtr("testString")
+				destinationConfigOneOfModel.DomainID = core.StringPtr("testString")
 				destinationConfigOneOfModel.Dkim = dkimAttributesModel
 				destinationConfigOneOfModel.Spf = spfAttributesModel
 
@@ -6622,7 +6973,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["SubscriptionNames"]}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "domain_id": "DomainID", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["SubscriptionNames"]}`)
 				}))
 			})
 			It(`Invoke UpdateDestination successfully with retries`, func() {
@@ -6649,6 +7000,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				// Construct an instance of the DestinationConfigOneOfCustomDomainEmailDestinationConfig model
 				destinationConfigOneOfModel := new(eventnotificationsv1.DestinationConfigOneOfCustomDomainEmailDestinationConfig)
 				destinationConfigOneOfModel.Domain = core.StringPtr("testString")
+				destinationConfigOneOfModel.DomainID = core.StringPtr("testString")
 				destinationConfigOneOfModel.Dkim = dkimAttributesModel
 				destinationConfigOneOfModel.Spf = spfAttributesModel
 
@@ -6717,7 +7069,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["SubscriptionNames"]}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "domain_id": "DomainID", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["SubscriptionNames"]}`)
 				}))
 			})
 			It(`Invoke UpdateDestination successfully`, func() {
@@ -6749,6 +7101,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				// Construct an instance of the DestinationConfigOneOfCustomDomainEmailDestinationConfig model
 				destinationConfigOneOfModel := new(eventnotificationsv1.DestinationConfigOneOfCustomDomainEmailDestinationConfig)
 				destinationConfigOneOfModel.Domain = core.StringPtr("testString")
+				destinationConfigOneOfModel.DomainID = core.StringPtr("testString")
 				destinationConfigOneOfModel.Dkim = dkimAttributesModel
 				destinationConfigOneOfModel.Spf = spfAttributesModel
 
@@ -6826,6 +7179,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				// Construct an instance of the DestinationConfigOneOfCustomDomainEmailDestinationConfig model
 				destinationConfigOneOfModel := new(eventnotificationsv1.DestinationConfigOneOfCustomDomainEmailDestinationConfig)
 				destinationConfigOneOfModel.Domain = core.StringPtr("testString")
+				destinationConfigOneOfModel.DomainID = core.StringPtr("testString")
 				destinationConfigOneOfModel.Dkim = dkimAttributesModel
 				destinationConfigOneOfModel.Spf = spfAttributesModel
 
@@ -6908,6 +7262,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				// Construct an instance of the DestinationConfigOneOfCustomDomainEmailDestinationConfig model
 				destinationConfigOneOfModel := new(eventnotificationsv1.DestinationConfigOneOfCustomDomainEmailDestinationConfig)
 				destinationConfigOneOfModel.Domain = core.StringPtr("testString")
+				destinationConfigOneOfModel.DomainID = core.StringPtr("testString")
 				destinationConfigOneOfModel.Dkim = dkimAttributesModel
 				destinationConfigOneOfModel.Spf = spfAttributesModel
 
@@ -7456,15 +7811,15 @@ var _ = Describe(`EventNotificationsV1`, func() {
 			})
 		})
 	})
-	Describe(`UpdateSandboxDestination(updateSandboxDestinationOptions *UpdateSandboxDestinationOptions) - Operation response error`, func() {
-		updateSandboxDestinationPath := "/v1/instances/testString/destinations/testString/upgrade"
+	Describe(`UpdateEmailSandboxDestination(updateEmailSandboxDestinationOptions *UpdateEmailSandboxDestinationOptions) - Operation response error`, func() {
+		updateEmailSandboxDestinationPath := "/v1/instances/testString/destinations/testString/upgrade"
 		Context(`Using mock server endpoint with invalid JSON response`, func() {
 			BeforeEach(func() {
 				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
 					defer GinkgoRecover()
 
 					// Verify the contents of the request
-					Expect(req.URL.EscapedPath()).To(Equal(updateSandboxDestinationPath))
+					Expect(req.URL.EscapedPath()).To(Equal(updateEmailSandboxDestinationPath))
 					Expect(req.Method).To(Equal("PATCH"))
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
@@ -7536,7 +7891,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "created_at": "2019-01-01T12:00:00.000Z"}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "domain_id": "DomainID", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}`)
 				}))
 			})
 			It(`Invoke UpdateEmailSandboxDestination successfully with retries`, func() {
@@ -7608,7 +7963,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "created_at": "2019-01-01T12:00:00.000Z"}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "domain_id": "DomainID", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}`)
 				}))
 			})
 			It(`Invoke UpdateEmailSandboxDestination successfully`, func() {
@@ -11282,8 +11637,9 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				createSMTPConfigurationOptionsModel := new(eventnotificationsv1.CreateSMTPConfigurationOptions)
 				createSMTPConfigurationOptionsModel.InstanceID = core.StringPtr("testString")
 				createSMTPConfigurationOptionsModel.Name = core.StringPtr("testString")
-				createSMTPConfigurationOptionsModel.Domain = core.StringPtr("testString")
 				createSMTPConfigurationOptionsModel.Description = core.StringPtr("testString")
+				createSMTPConfigurationOptionsModel.Domain = core.StringPtr("testString")
+				createSMTPConfigurationOptionsModel.DomainID = core.StringPtr("testString")
 				createSMTPConfigurationOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 				// Invoke operation with empty URL (negative test)
 				err := eventNotificationsService.SetServiceURL("")
@@ -12428,7 +12784,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "domain": "Domain", "config": {"dkim": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}, "en_authorization": {"verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}, "updated_at": "2019-01-01T12:00:00.000Z"}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "domain": "Domain", "domain_id": "DomainID", "config": {"dkim": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}, "en_authorization": {"verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}, "updated_at": "2019-01-01T12:00:00.000Z"}`)
 				}))
 			})
 			It(`Invoke GetSMTPConfiguration successfully`, func() {
@@ -12608,7 +12964,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "domain": "Domain", "config": {"dkim": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}, "en_authorization": {"verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}, "updated_at": "2019-01-01T12:00:00.000Z"}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "domain": "Domain", "domain_id": "DomainID", "config": {"dkim": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}, "en_authorization": {"verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}, "updated_at": "2019-01-01T12:00:00.000Z"}`)
 				}))
 			})
 			It(`Invoke UpdateSMTPConfiguration successfully with retries`, func() {
@@ -12681,7 +13037,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "domain": "Domain", "config": {"dkim": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}, "en_authorization": {"verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}, "updated_at": "2019-01-01T12:00:00.000Z"}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "domain": "Domain", "domain_id": "DomainID", "config": {"dkim": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}, "en_authorization": {"verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}, "updated_at": "2019-01-01T12:00:00.000Z"}`)
 				}))
 			})
 			It(`Invoke UpdateSMTPConfiguration successfully`, func() {
@@ -14068,6 +14424,1254 @@ var _ = Describe(`EventNotificationsV1`, func() {
 			})
 		})
 	})
+	Describe(`CreateDomain(createDomainOptions *CreateDomainOptions) - Operation response error`, func() {
+		createDomainPath := "/v1/instances/testString/domains"
+		Context(`Using mock server endpoint with invalid JSON response`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(createDomainPath))
+					Expect(req.Method).To(Equal("POST"))
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(201)
+					fmt.Fprint(res, `} this is not valid json {`)
+				}))
+			})
+			It(`Invoke CreateDomain with error: Operation response processing error`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the CreateDomainOptions model
+				createDomainOptionsModel := new(eventnotificationsv1.CreateDomainOptions)
+				createDomainOptionsModel.InstanceID = core.StringPtr("testString")
+				createDomainOptionsModel.Domain = core.StringPtr("testString")
+				createDomainOptionsModel.Description = core.StringPtr("testString")
+				createDomainOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Expect response parsing to fail since we are receiving a text/plain response
+				result, response, operationErr := eventNotificationsService.CreateDomain(createDomainOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).To(BeNil())
+
+				// Enable retries and test again
+				eventNotificationsService.EnableRetries(0, 0)
+				result, response, operationErr = eventNotificationsService.CreateDomain(createDomainOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
+	Describe(`CreateDomain(createDomainOptions *CreateDomainOptions)`, func() {
+		createDomainPath := "/v1/instances/testString/domains"
+		Context(`Using mock server endpoint with timeout`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(createDomainPath))
+					Expect(req.Method).To(Equal("POST"))
+
+					// For gzip-disabled operation, verify Content-Encoding is not set.
+					Expect(req.Header.Get("Content-Encoding")).To(BeEmpty())
+
+					// If there is a body, then make sure we can read it
+					bodyBuf := new(bytes.Buffer)
+					if req.Header.Get("Content-Encoding") == "gzip" {
+						body, err := core.NewGzipDecompressionReader(req.Body)
+						Expect(err).To(BeNil())
+						_, err = bodyBuf.ReadFrom(body)
+						Expect(err).To(BeNil())
+					} else {
+						_, err := bodyBuf.ReadFrom(req.Body)
+						Expect(err).To(BeNil())
+					}
+					fmt.Fprintf(GinkgoWriter, "  Request body: %s", bodyBuf.String())
+
+					// Sleep a short time to support a timeout test
+					time.Sleep(100 * time.Millisecond)
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(201)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "domain": "Domain", "description": "Description", "dkim_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "dkim_verification": "DkimVerification", "spf_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "spf_verification": "SpfVerification", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}`)
+				}))
+			})
+			It(`Invoke CreateDomain successfully with retries`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+				eventNotificationsService.EnableRetries(0, 0)
+
+				// Construct an instance of the CreateDomainOptions model
+				createDomainOptionsModel := new(eventnotificationsv1.CreateDomainOptions)
+				createDomainOptionsModel.InstanceID = core.StringPtr("testString")
+				createDomainOptionsModel.Domain = core.StringPtr("testString")
+				createDomainOptionsModel.Description = core.StringPtr("testString")
+				createDomainOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with a Context to test a timeout error
+				ctx, cancelFunc := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc()
+				_, _, operationErr := eventNotificationsService.CreateDomainWithContext(ctx, createDomainOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+
+				// Disable retries and test again
+				eventNotificationsService.DisableRetries()
+				result, response, operationErr := eventNotificationsService.CreateDomain(createDomainOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+				// Re-test the timeout error with retries disabled
+				ctx, cancelFunc2 := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc2()
+				_, _, operationErr = eventNotificationsService.CreateDomainWithContext(ctx, createDomainOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(createDomainPath))
+					Expect(req.Method).To(Equal("POST"))
+
+					// For gzip-disabled operation, verify Content-Encoding is not set.
+					Expect(req.Header.Get("Content-Encoding")).To(BeEmpty())
+
+					// If there is a body, then make sure we can read it
+					bodyBuf := new(bytes.Buffer)
+					if req.Header.Get("Content-Encoding") == "gzip" {
+						body, err := core.NewGzipDecompressionReader(req.Body)
+						Expect(err).To(BeNil())
+						_, err = bodyBuf.ReadFrom(body)
+						Expect(err).To(BeNil())
+					} else {
+						_, err := bodyBuf.ReadFrom(req.Body)
+						Expect(err).To(BeNil())
+					}
+					fmt.Fprintf(GinkgoWriter, "  Request body: %s", bodyBuf.String())
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(201)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "domain": "Domain", "description": "Description", "dkim_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "dkim_verification": "DkimVerification", "spf_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "spf_verification": "SpfVerification", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}`)
+				}))
+			})
+			It(`Invoke CreateDomain successfully`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Invoke operation with nil options model (negative test)
+				result, response, operationErr := eventNotificationsService.CreateDomain(nil)
+				Expect(operationErr).NotTo(BeNil())
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+
+				// Construct an instance of the CreateDomainOptions model
+				createDomainOptionsModel := new(eventnotificationsv1.CreateDomainOptions)
+				createDomainOptionsModel.InstanceID = core.StringPtr("testString")
+				createDomainOptionsModel.Domain = core.StringPtr("testString")
+				createDomainOptionsModel.Description = core.StringPtr("testString")
+				createDomainOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with valid options model (positive test)
+				result, response, operationErr = eventNotificationsService.CreateDomain(createDomainOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+			})
+			It(`Invoke CreateDomain with error: Operation validation and request error`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the CreateDomainOptions model
+				createDomainOptionsModel := new(eventnotificationsv1.CreateDomainOptions)
+				createDomainOptionsModel.InstanceID = core.StringPtr("testString")
+				createDomainOptionsModel.Domain = core.StringPtr("testString")
+				createDomainOptionsModel.Description = core.StringPtr("testString")
+				createDomainOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Invoke operation with empty URL (negative test)
+				err := eventNotificationsService.SetServiceURL("")
+				Expect(err).To(BeNil())
+				result, response, operationErr := eventNotificationsService.CreateDomain(createDomainOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring(core.ERRORMSG_SERVICE_URL_MISSING))
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+				// Construct a second instance of the CreateDomainOptions model with no property values
+				createDomainOptionsModelNew := new(eventnotificationsv1.CreateDomainOptions)
+				// Invoke operation with invalid model (negative test)
+				result, response, operationErr = eventNotificationsService.CreateDomain(createDomainOptionsModelNew)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint with missing response body`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Set success status code with no respoonse body
+					res.WriteHeader(201)
+				}))
+			})
+			It(`Invoke CreateDomain successfully`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the CreateDomainOptions model
+				createDomainOptionsModel := new(eventnotificationsv1.CreateDomainOptions)
+				createDomainOptionsModel.InstanceID = core.StringPtr("testString")
+				createDomainOptionsModel.Domain = core.StringPtr("testString")
+				createDomainOptionsModel.Description = core.StringPtr("testString")
+				createDomainOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation
+				result, response, operationErr := eventNotificationsService.CreateDomain(createDomainOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+
+				// Verify a nil result
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
+	Describe(`ListDomains(listDomainsOptions *ListDomainsOptions) - Operation response error`, func() {
+		listDomainsPath := "/v1/instances/testString/domains"
+		Context(`Using mock server endpoint with invalid JSON response`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(listDomainsPath))
+					Expect(req.Method).To(Equal("GET"))
+					// TODO: Add check for limit query parameter
+					// TODO: Add check for offset query parameter
+					Expect(req.URL.Query()["search"]).To(Equal([]string{"testString"}))
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprint(res, `} this is not valid json {`)
+				}))
+			})
+			It(`Invoke ListDomains with error: Operation response processing error`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the ListDomainsOptions model
+				listDomainsOptionsModel := new(eventnotificationsv1.ListDomainsOptions)
+				listDomainsOptionsModel.InstanceID = core.StringPtr("testString")
+				listDomainsOptionsModel.Limit = core.Int64Ptr(int64(10))
+				listDomainsOptionsModel.Offset = core.Int64Ptr(int64(0))
+				listDomainsOptionsModel.Search = core.StringPtr("testString")
+				listDomainsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Expect response parsing to fail since we are receiving a text/plain response
+				result, response, operationErr := eventNotificationsService.ListDomains(listDomainsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).To(BeNil())
+
+				// Enable retries and test again
+				eventNotificationsService.EnableRetries(0, 0)
+				result, response, operationErr = eventNotificationsService.ListDomains(listDomainsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
+	Describe(`ListDomains(listDomainsOptions *ListDomainsOptions)`, func() {
+		listDomainsPath := "/v1/instances/testString/domains"
+		Context(`Using mock server endpoint with timeout`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(listDomainsPath))
+					Expect(req.Method).To(Equal("GET"))
+
+					// TODO: Add check for limit query parameter
+					// TODO: Add check for offset query parameter
+					Expect(req.URL.Query()["search"]).To(Equal([]string{"testString"}))
+					// Sleep a short time to support a timeout test
+					time.Sleep(100 * time.Millisecond)
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprintf(res, "%s", `{"total_count": 10, "offset": 6, "limit": 5, "domains": [{"id": "ID", "domain": "Domain", "description": "Description", "dkim_verification": "DkimVerification", "spf_verification": "SpfVerification", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}]}`)
+				}))
+			})
+			It(`Invoke ListDomains successfully with retries`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+				eventNotificationsService.EnableRetries(0, 0)
+
+				// Construct an instance of the ListDomainsOptions model
+				listDomainsOptionsModel := new(eventnotificationsv1.ListDomainsOptions)
+				listDomainsOptionsModel.InstanceID = core.StringPtr("testString")
+				listDomainsOptionsModel.Limit = core.Int64Ptr(int64(10))
+				listDomainsOptionsModel.Offset = core.Int64Ptr(int64(0))
+				listDomainsOptionsModel.Search = core.StringPtr("testString")
+				listDomainsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with a Context to test a timeout error
+				ctx, cancelFunc := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc()
+				_, _, operationErr := eventNotificationsService.ListDomainsWithContext(ctx, listDomainsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+
+				// Disable retries and test again
+				eventNotificationsService.DisableRetries()
+				result, response, operationErr := eventNotificationsService.ListDomains(listDomainsOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+				// Re-test the timeout error with retries disabled
+				ctx, cancelFunc2 := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc2()
+				_, _, operationErr = eventNotificationsService.ListDomainsWithContext(ctx, listDomainsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(listDomainsPath))
+					Expect(req.Method).To(Equal("GET"))
+
+					// TODO: Add check for limit query parameter
+					// TODO: Add check for offset query parameter
+					Expect(req.URL.Query()["search"]).To(Equal([]string{"testString"}))
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprintf(res, "%s", `{"total_count": 10, "offset": 6, "limit": 5, "domains": [{"id": "ID", "domain": "Domain", "description": "Description", "dkim_verification": "DkimVerification", "spf_verification": "SpfVerification", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}]}`)
+				}))
+			})
+			It(`Invoke ListDomains successfully`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Invoke operation with nil options model (negative test)
+				result, response, operationErr := eventNotificationsService.ListDomains(nil)
+				Expect(operationErr).NotTo(BeNil())
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+
+				// Construct an instance of the ListDomainsOptions model
+				listDomainsOptionsModel := new(eventnotificationsv1.ListDomainsOptions)
+				listDomainsOptionsModel.InstanceID = core.StringPtr("testString")
+				listDomainsOptionsModel.Limit = core.Int64Ptr(int64(10))
+				listDomainsOptionsModel.Offset = core.Int64Ptr(int64(0))
+				listDomainsOptionsModel.Search = core.StringPtr("testString")
+				listDomainsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with valid options model (positive test)
+				result, response, operationErr = eventNotificationsService.ListDomains(listDomainsOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+			})
+			It(`Invoke ListDomains with error: Operation validation and request error`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the ListDomainsOptions model
+				listDomainsOptionsModel := new(eventnotificationsv1.ListDomainsOptions)
+				listDomainsOptionsModel.InstanceID = core.StringPtr("testString")
+				listDomainsOptionsModel.Limit = core.Int64Ptr(int64(10))
+				listDomainsOptionsModel.Offset = core.Int64Ptr(int64(0))
+				listDomainsOptionsModel.Search = core.StringPtr("testString")
+				listDomainsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Invoke operation with empty URL (negative test)
+				err := eventNotificationsService.SetServiceURL("")
+				Expect(err).To(BeNil())
+				result, response, operationErr := eventNotificationsService.ListDomains(listDomainsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring(core.ERRORMSG_SERVICE_URL_MISSING))
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+				// Construct a second instance of the ListDomainsOptions model with no property values
+				listDomainsOptionsModelNew := new(eventnotificationsv1.ListDomainsOptions)
+				// Invoke operation with invalid model (negative test)
+				result, response, operationErr = eventNotificationsService.ListDomains(listDomainsOptionsModelNew)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint with missing response body`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Set success status code with no respoonse body
+					res.WriteHeader(200)
+				}))
+			})
+			It(`Invoke ListDomains successfully`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the ListDomainsOptions model
+				listDomainsOptionsModel := new(eventnotificationsv1.ListDomainsOptions)
+				listDomainsOptionsModel.InstanceID = core.StringPtr("testString")
+				listDomainsOptionsModel.Limit = core.Int64Ptr(int64(10))
+				listDomainsOptionsModel.Offset = core.Int64Ptr(int64(0))
+				listDomainsOptionsModel.Search = core.StringPtr("testString")
+				listDomainsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation
+				result, response, operationErr := eventNotificationsService.ListDomains(listDomainsOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+
+				// Verify a nil result
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
+	Describe(`GetDomain(getDomainOptions *GetDomainOptions) - Operation response error`, func() {
+		getDomainPath := "/v1/instances/testString/domains/testString"
+		Context(`Using mock server endpoint with invalid JSON response`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(getDomainPath))
+					Expect(req.Method).To(Equal("GET"))
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprint(res, `} this is not valid json {`)
+				}))
+			})
+			It(`Invoke GetDomain with error: Operation response processing error`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the GetDomainOptions model
+				getDomainOptionsModel := new(eventnotificationsv1.GetDomainOptions)
+				getDomainOptionsModel.InstanceID = core.StringPtr("testString")
+				getDomainOptionsModel.ID = core.StringPtr("testString")
+				getDomainOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Expect response parsing to fail since we are receiving a text/plain response
+				result, response, operationErr := eventNotificationsService.GetDomain(getDomainOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).To(BeNil())
+
+				// Enable retries and test again
+				eventNotificationsService.EnableRetries(0, 0)
+				result, response, operationErr = eventNotificationsService.GetDomain(getDomainOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
+	Describe(`GetDomain(getDomainOptions *GetDomainOptions)`, func() {
+		getDomainPath := "/v1/instances/testString/domains/testString"
+		Context(`Using mock server endpoint with timeout`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(getDomainPath))
+					Expect(req.Method).To(Equal("GET"))
+
+					// Sleep a short time to support a timeout test
+					time.Sleep(100 * time.Millisecond)
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "domain": "Domain", "description": "Description", "dkim_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "dkim_verification": "DkimVerification", "spf_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "spf_verification": "SpfVerification", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}`)
+				}))
+			})
+			It(`Invoke GetDomain successfully with retries`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+				eventNotificationsService.EnableRetries(0, 0)
+
+				// Construct an instance of the GetDomainOptions model
+				getDomainOptionsModel := new(eventnotificationsv1.GetDomainOptions)
+				getDomainOptionsModel.InstanceID = core.StringPtr("testString")
+				getDomainOptionsModel.ID = core.StringPtr("testString")
+				getDomainOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with a Context to test a timeout error
+				ctx, cancelFunc := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc()
+				_, _, operationErr := eventNotificationsService.GetDomainWithContext(ctx, getDomainOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+
+				// Disable retries and test again
+				eventNotificationsService.DisableRetries()
+				result, response, operationErr := eventNotificationsService.GetDomain(getDomainOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+				// Re-test the timeout error with retries disabled
+				ctx, cancelFunc2 := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc2()
+				_, _, operationErr = eventNotificationsService.GetDomainWithContext(ctx, getDomainOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(getDomainPath))
+					Expect(req.Method).To(Equal("GET"))
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "domain": "Domain", "description": "Description", "dkim_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "dkim_verification": "DkimVerification", "spf_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "spf_verification": "SpfVerification", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}`)
+				}))
+			})
+			It(`Invoke GetDomain successfully`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Invoke operation with nil options model (negative test)
+				result, response, operationErr := eventNotificationsService.GetDomain(nil)
+				Expect(operationErr).NotTo(BeNil())
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+
+				// Construct an instance of the GetDomainOptions model
+				getDomainOptionsModel := new(eventnotificationsv1.GetDomainOptions)
+				getDomainOptionsModel.InstanceID = core.StringPtr("testString")
+				getDomainOptionsModel.ID = core.StringPtr("testString")
+				getDomainOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with valid options model (positive test)
+				result, response, operationErr = eventNotificationsService.GetDomain(getDomainOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+			})
+			It(`Invoke GetDomain with error: Operation validation and request error`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the GetDomainOptions model
+				getDomainOptionsModel := new(eventnotificationsv1.GetDomainOptions)
+				getDomainOptionsModel.InstanceID = core.StringPtr("testString")
+				getDomainOptionsModel.ID = core.StringPtr("testString")
+				getDomainOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Invoke operation with empty URL (negative test)
+				err := eventNotificationsService.SetServiceURL("")
+				Expect(err).To(BeNil())
+				result, response, operationErr := eventNotificationsService.GetDomain(getDomainOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring(core.ERRORMSG_SERVICE_URL_MISSING))
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+				// Construct a second instance of the GetDomainOptions model with no property values
+				getDomainOptionsModelNew := new(eventnotificationsv1.GetDomainOptions)
+				// Invoke operation with invalid model (negative test)
+				result, response, operationErr = eventNotificationsService.GetDomain(getDomainOptionsModelNew)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint with missing response body`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Set success status code with no respoonse body
+					res.WriteHeader(200)
+				}))
+			})
+			It(`Invoke GetDomain successfully`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the GetDomainOptions model
+				getDomainOptionsModel := new(eventnotificationsv1.GetDomainOptions)
+				getDomainOptionsModel.InstanceID = core.StringPtr("testString")
+				getDomainOptionsModel.ID = core.StringPtr("testString")
+				getDomainOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation
+				result, response, operationErr := eventNotificationsService.GetDomain(getDomainOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+
+				// Verify a nil result
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
+	Describe(`DeleteDomain(deleteDomainOptions *DeleteDomainOptions)`, func() {
+		deleteDomainPath := "/v1/instances/testString/domains/testString"
+		Context(`Using mock server endpoint`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(deleteDomainPath))
+					Expect(req.Method).To(Equal("DELETE"))
+
+					res.WriteHeader(204)
+				}))
+			})
+			It(`Invoke DeleteDomain successfully`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Invoke operation with nil options model (negative test)
+				response, operationErr := eventNotificationsService.DeleteDomain(nil)
+				Expect(operationErr).NotTo(BeNil())
+				Expect(response).To(BeNil())
+
+				// Construct an instance of the DeleteDomainOptions model
+				deleteDomainOptionsModel := new(eventnotificationsv1.DeleteDomainOptions)
+				deleteDomainOptionsModel.InstanceID = core.StringPtr("testString")
+				deleteDomainOptionsModel.ID = core.StringPtr("testString")
+				deleteDomainOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with valid options model (positive test)
+				response, operationErr = eventNotificationsService.DeleteDomain(deleteDomainOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+			})
+			It(`Invoke DeleteDomain with error: Operation validation and request error`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the DeleteDomainOptions model
+				deleteDomainOptionsModel := new(eventnotificationsv1.DeleteDomainOptions)
+				deleteDomainOptionsModel.InstanceID = core.StringPtr("testString")
+				deleteDomainOptionsModel.ID = core.StringPtr("testString")
+				deleteDomainOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Invoke operation with empty URL (negative test)
+				err := eventNotificationsService.SetServiceURL("")
+				Expect(err).To(BeNil())
+				response, operationErr := eventNotificationsService.DeleteDomain(deleteDomainOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring(core.ERRORMSG_SERVICE_URL_MISSING))
+				Expect(response).To(BeNil())
+				// Construct a second instance of the DeleteDomainOptions model with no property values
+				deleteDomainOptionsModelNew := new(eventnotificationsv1.DeleteDomainOptions)
+				// Invoke operation with invalid model (negative test)
+				response, operationErr = eventNotificationsService.DeleteDomain(deleteDomainOptionsModelNew)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
+	Describe(`UpdateDomain(updateDomainOptions *UpdateDomainOptions) - Operation response error`, func() {
+		updateDomainPath := "/v1/instances/testString/domains/testString"
+		Context(`Using mock server endpoint with invalid JSON response`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(updateDomainPath))
+					Expect(req.Method).To(Equal("PATCH"))
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprint(res, `} this is not valid json {`)
+				}))
+			})
+			It(`Invoke UpdateDomain with error: Operation response processing error`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the UpdateDomainOptions model
+				updateDomainOptionsModel := new(eventnotificationsv1.UpdateDomainOptions)
+				updateDomainOptionsModel.InstanceID = core.StringPtr("testString")
+				updateDomainOptionsModel.ID = core.StringPtr("testString")
+				updateDomainOptionsModel.Description = core.StringPtr("testString")
+				updateDomainOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Expect response parsing to fail since we are receiving a text/plain response
+				result, response, operationErr := eventNotificationsService.UpdateDomain(updateDomainOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).To(BeNil())
+
+				// Enable retries and test again
+				eventNotificationsService.EnableRetries(0, 0)
+				result, response, operationErr = eventNotificationsService.UpdateDomain(updateDomainOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
+	Describe(`UpdateDomain(updateDomainOptions *UpdateDomainOptions)`, func() {
+		updateDomainPath := "/v1/instances/testString/domains/testString"
+		Context(`Using mock server endpoint with timeout`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(updateDomainPath))
+					Expect(req.Method).To(Equal("PATCH"))
+
+					// For gzip-disabled operation, verify Content-Encoding is not set.
+					Expect(req.Header.Get("Content-Encoding")).To(BeEmpty())
+
+					// If there is a body, then make sure we can read it
+					bodyBuf := new(bytes.Buffer)
+					if req.Header.Get("Content-Encoding") == "gzip" {
+						body, err := core.NewGzipDecompressionReader(req.Body)
+						Expect(err).To(BeNil())
+						_, err = bodyBuf.ReadFrom(body)
+						Expect(err).To(BeNil())
+					} else {
+						_, err := bodyBuf.ReadFrom(req.Body)
+						Expect(err).To(BeNil())
+					}
+					fmt.Fprintf(GinkgoWriter, "  Request body: %s", bodyBuf.String())
+
+					// Sleep a short time to support a timeout test
+					time.Sleep(100 * time.Millisecond)
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "domain": "Domain", "description": "Description", "dkim_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "dkim_verification": "DkimVerification", "spf_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "spf_verification": "SpfVerification", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}`)
+				}))
+			})
+			It(`Invoke UpdateDomain successfully with retries`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+				eventNotificationsService.EnableRetries(0, 0)
+
+				// Construct an instance of the UpdateDomainOptions model
+				updateDomainOptionsModel := new(eventnotificationsv1.UpdateDomainOptions)
+				updateDomainOptionsModel.InstanceID = core.StringPtr("testString")
+				updateDomainOptionsModel.ID = core.StringPtr("testString")
+				updateDomainOptionsModel.Description = core.StringPtr("testString")
+				updateDomainOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with a Context to test a timeout error
+				ctx, cancelFunc := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc()
+				_, _, operationErr := eventNotificationsService.UpdateDomainWithContext(ctx, updateDomainOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+
+				// Disable retries and test again
+				eventNotificationsService.DisableRetries()
+				result, response, operationErr := eventNotificationsService.UpdateDomain(updateDomainOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+				// Re-test the timeout error with retries disabled
+				ctx, cancelFunc2 := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc2()
+				_, _, operationErr = eventNotificationsService.UpdateDomainWithContext(ctx, updateDomainOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(updateDomainPath))
+					Expect(req.Method).To(Equal("PATCH"))
+
+					// For gzip-disabled operation, verify Content-Encoding is not set.
+					Expect(req.Header.Get("Content-Encoding")).To(BeEmpty())
+
+					// If there is a body, then make sure we can read it
+					bodyBuf := new(bytes.Buffer)
+					if req.Header.Get("Content-Encoding") == "gzip" {
+						body, err := core.NewGzipDecompressionReader(req.Body)
+						Expect(err).To(BeNil())
+						_, err = bodyBuf.ReadFrom(body)
+						Expect(err).To(BeNil())
+					} else {
+						_, err := bodyBuf.ReadFrom(req.Body)
+						Expect(err).To(BeNil())
+					}
+					fmt.Fprintf(GinkgoWriter, "  Request body: %s", bodyBuf.String())
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "domain": "Domain", "description": "Description", "dkim_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "dkim_verification": "DkimVerification", "spf_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "spf_verification": "SpfVerification", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}`)
+				}))
+			})
+			It(`Invoke UpdateDomain successfully`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Invoke operation with nil options model (negative test)
+				result, response, operationErr := eventNotificationsService.UpdateDomain(nil)
+				Expect(operationErr).NotTo(BeNil())
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+
+				// Construct an instance of the UpdateDomainOptions model
+				updateDomainOptionsModel := new(eventnotificationsv1.UpdateDomainOptions)
+				updateDomainOptionsModel.InstanceID = core.StringPtr("testString")
+				updateDomainOptionsModel.ID = core.StringPtr("testString")
+				updateDomainOptionsModel.Description = core.StringPtr("testString")
+				updateDomainOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with valid options model (positive test)
+				result, response, operationErr = eventNotificationsService.UpdateDomain(updateDomainOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+			})
+			It(`Invoke UpdateDomain with error: Operation validation and request error`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the UpdateDomainOptions model
+				updateDomainOptionsModel := new(eventnotificationsv1.UpdateDomainOptions)
+				updateDomainOptionsModel.InstanceID = core.StringPtr("testString")
+				updateDomainOptionsModel.ID = core.StringPtr("testString")
+				updateDomainOptionsModel.Description = core.StringPtr("testString")
+				updateDomainOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Invoke operation with empty URL (negative test)
+				err := eventNotificationsService.SetServiceURL("")
+				Expect(err).To(BeNil())
+				result, response, operationErr := eventNotificationsService.UpdateDomain(updateDomainOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring(core.ERRORMSG_SERVICE_URL_MISSING))
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+				// Construct a second instance of the UpdateDomainOptions model with no property values
+				updateDomainOptionsModelNew := new(eventnotificationsv1.UpdateDomainOptions)
+				// Invoke operation with invalid model (negative test)
+				result, response, operationErr = eventNotificationsService.UpdateDomain(updateDomainOptionsModelNew)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint with missing response body`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Set success status code with no respoonse body
+					res.WriteHeader(200)
+				}))
+			})
+			It(`Invoke UpdateDomain successfully`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the UpdateDomainOptions model
+				updateDomainOptionsModel := new(eventnotificationsv1.UpdateDomainOptions)
+				updateDomainOptionsModel.InstanceID = core.StringPtr("testString")
+				updateDomainOptionsModel.ID = core.StringPtr("testString")
+				updateDomainOptionsModel.Description = core.StringPtr("testString")
+				updateDomainOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation
+				result, response, operationErr := eventNotificationsService.UpdateDomain(updateDomainOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+
+				// Verify a nil result
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
+	Describe(`VerifyDomain(verifyDomainOptions *VerifyDomainOptions) - Operation response error`, func() {
+		verifyDomainPath := "/v1/instances/testString/domains/testString/verify"
+		Context(`Using mock server endpoint with invalid JSON response`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(verifyDomainPath))
+					Expect(req.Method).To(Equal("PATCH"))
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprint(res, `} this is not valid json {`)
+				}))
+			})
+			It(`Invoke VerifyDomain with error: Operation response processing error`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the VerifyDomainOptions model
+				verifyDomainOptionsModel := new(eventnotificationsv1.VerifyDomainOptions)
+				verifyDomainOptionsModel.InstanceID = core.StringPtr("testString")
+				verifyDomainOptionsModel.ID = core.StringPtr("testString")
+				verifyDomainOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Expect response parsing to fail since we are receiving a text/plain response
+				result, response, operationErr := eventNotificationsService.VerifyDomain(verifyDomainOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).To(BeNil())
+
+				// Enable retries and test again
+				eventNotificationsService.EnableRetries(0, 0)
+				result, response, operationErr = eventNotificationsService.VerifyDomain(verifyDomainOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
+	Describe(`VerifyDomain(verifyDomainOptions *VerifyDomainOptions)`, func() {
+		verifyDomainPath := "/v1/instances/testString/domains/testString/verify"
+		Context(`Using mock server endpoint with timeout`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(verifyDomainPath))
+					Expect(req.Method).To(Equal("PATCH"))
+
+					// Sleep a short time to support a timeout test
+					time.Sleep(100 * time.Millisecond)
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprintf(res, "%s", `{"dkim_verification": "DkimVerification", "spf_verification": "SpfVerification", "en_auth_verification": true}`)
+				}))
+			})
+			It(`Invoke VerifyDomain successfully with retries`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+				eventNotificationsService.EnableRetries(0, 0)
+
+				// Construct an instance of the VerifyDomainOptions model
+				verifyDomainOptionsModel := new(eventnotificationsv1.VerifyDomainOptions)
+				verifyDomainOptionsModel.InstanceID = core.StringPtr("testString")
+				verifyDomainOptionsModel.ID = core.StringPtr("testString")
+				verifyDomainOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with a Context to test a timeout error
+				ctx, cancelFunc := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc()
+				_, _, operationErr := eventNotificationsService.VerifyDomainWithContext(ctx, verifyDomainOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+
+				// Disable retries and test again
+				eventNotificationsService.DisableRetries()
+				result, response, operationErr := eventNotificationsService.VerifyDomain(verifyDomainOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+				// Re-test the timeout error with retries disabled
+				ctx, cancelFunc2 := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc2()
+				_, _, operationErr = eventNotificationsService.VerifyDomainWithContext(ctx, verifyDomainOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(verifyDomainPath))
+					Expect(req.Method).To(Equal("PATCH"))
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprintf(res, "%s", `{"dkim_verification": "DkimVerification", "spf_verification": "SpfVerification", "en_auth_verification": true}`)
+				}))
+			})
+			It(`Invoke VerifyDomain successfully`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Invoke operation with nil options model (negative test)
+				result, response, operationErr := eventNotificationsService.VerifyDomain(nil)
+				Expect(operationErr).NotTo(BeNil())
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+
+				// Construct an instance of the VerifyDomainOptions model
+				verifyDomainOptionsModel := new(eventnotificationsv1.VerifyDomainOptions)
+				verifyDomainOptionsModel.InstanceID = core.StringPtr("testString")
+				verifyDomainOptionsModel.ID = core.StringPtr("testString")
+				verifyDomainOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with valid options model (positive test)
+				result, response, operationErr = eventNotificationsService.VerifyDomain(verifyDomainOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+			})
+			It(`Invoke VerifyDomain with error: Operation validation and request error`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the VerifyDomainOptions model
+				verifyDomainOptionsModel := new(eventnotificationsv1.VerifyDomainOptions)
+				verifyDomainOptionsModel.InstanceID = core.StringPtr("testString")
+				verifyDomainOptionsModel.ID = core.StringPtr("testString")
+				verifyDomainOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Invoke operation with empty URL (negative test)
+				err := eventNotificationsService.SetServiceURL("")
+				Expect(err).To(BeNil())
+				result, response, operationErr := eventNotificationsService.VerifyDomain(verifyDomainOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring(core.ERRORMSG_SERVICE_URL_MISSING))
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+				// Construct a second instance of the VerifyDomainOptions model with no property values
+				verifyDomainOptionsModelNew := new(eventnotificationsv1.VerifyDomainOptions)
+				// Invoke operation with invalid model (negative test)
+				result, response, operationErr = eventNotificationsService.VerifyDomain(verifyDomainOptionsModelNew)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint with missing response body`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Set success status code with no respoonse body
+					res.WriteHeader(200)
+				}))
+			})
+			It(`Invoke VerifyDomain successfully`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the VerifyDomainOptions model
+				verifyDomainOptionsModel := new(eventnotificationsv1.VerifyDomainOptions)
+				verifyDomainOptionsModel.InstanceID = core.StringPtr("testString")
+				verifyDomainOptionsModel.ID = core.StringPtr("testString")
+				verifyDomainOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation
+				result, response, operationErr := eventNotificationsService.VerifyDomain(verifyDomainOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+
+				// Verify a nil result
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
 	Describe(`Model constructor tests`, func() {
 		Context(`Using a service client instance`, func() {
 			eventNotificationsService, _ := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
@@ -14112,9 +15716,11 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				destinationConfigOneOfModel := new(eventnotificationsv1.DestinationConfigOneOfCustomDomainEmailDestinationConfig)
 				Expect(destinationConfigOneOfModel).ToNot(BeNil())
 				destinationConfigOneOfModel.Domain = core.StringPtr("testString")
+				destinationConfigOneOfModel.DomainID = core.StringPtr("testString")
 				destinationConfigOneOfModel.Dkim = dkimAttributesModel
 				destinationConfigOneOfModel.Spf = spfAttributesModel
 				Expect(destinationConfigOneOfModel.Domain).To(Equal(core.StringPtr("testString")))
+				Expect(destinationConfigOneOfModel.DomainID).To(Equal(core.StringPtr("testString")))
 				Expect(destinationConfigOneOfModel.Dkim).To(Equal(dkimAttributesModel))
 				Expect(destinationConfigOneOfModel.Spf).To(Equal(spfAttributesModel))
 
@@ -14173,6 +15779,21 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				Expect(createDestinationOptionsModel.Icon128x1282xContentType).To(Equal(core.StringPtr("testString")))
 				Expect(createDestinationOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
 			})
+			It(`Invoke NewCreateDomainOptions successfully`, func() {
+				// Construct an instance of the CreateDomainOptions model
+				instanceID := "testString"
+				createDomainOptionsDomain := "testString"
+				createDomainOptionsModel := eventNotificationsService.NewCreateDomainOptions(instanceID, createDomainOptionsDomain)
+				createDomainOptionsModel.SetInstanceID("testString")
+				createDomainOptionsModel.SetDomain("testString")
+				createDomainOptionsModel.SetDescription("testString")
+				createDomainOptionsModel.SetHeaders(map[string]string{"foo": "bar"})
+				Expect(createDomainOptionsModel).ToNot(BeNil())
+				Expect(createDomainOptionsModel.InstanceID).To(Equal(core.StringPtr("testString")))
+				Expect(createDomainOptionsModel.Domain).To(Equal(core.StringPtr("testString")))
+				Expect(createDomainOptionsModel.Description).To(Equal(core.StringPtr("testString")))
+				Expect(createDomainOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
+			})
 			It(`Invoke NewCreateIntegrationOptions successfully`, func() {
 				// Construct an instance of the IntegrationCreateMetadata model
 				integrationCreateMetadataModel := new(eventnotificationsv1.IntegrationCreateMetadata)
@@ -14203,18 +15824,19 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				// Construct an instance of the CreateSMTPConfigurationOptions model
 				instanceID := "testString"
 				createSMTPConfigurationOptionsName := "testString"
-				createSMTPConfigurationOptionsDomain := "testString"
-				createSMTPConfigurationOptionsModel := eventNotificationsService.NewCreateSMTPConfigurationOptions(instanceID, createSMTPConfigurationOptionsName, createSMTPConfigurationOptionsDomain)
+				createSMTPConfigurationOptionsModel := eventNotificationsService.NewCreateSMTPConfigurationOptions(instanceID, createSMTPConfigurationOptionsName)
 				createSMTPConfigurationOptionsModel.SetInstanceID("testString")
 				createSMTPConfigurationOptionsModel.SetName("testString")
-				createSMTPConfigurationOptionsModel.SetDomain("testString")
 				createSMTPConfigurationOptionsModel.SetDescription("testString")
+				createSMTPConfigurationOptionsModel.SetDomain("testString")
+				createSMTPConfigurationOptionsModel.SetDomainID("testString")
 				createSMTPConfigurationOptionsModel.SetHeaders(map[string]string{"foo": "bar"})
 				Expect(createSMTPConfigurationOptionsModel).ToNot(BeNil())
 				Expect(createSMTPConfigurationOptionsModel.InstanceID).To(Equal(core.StringPtr("testString")))
 				Expect(createSMTPConfigurationOptionsModel.Name).To(Equal(core.StringPtr("testString")))
-				Expect(createSMTPConfigurationOptionsModel.Domain).To(Equal(core.StringPtr("testString")))
 				Expect(createSMTPConfigurationOptionsModel.Description).To(Equal(core.StringPtr("testString")))
+				Expect(createSMTPConfigurationOptionsModel.Domain).To(Equal(core.StringPtr("testString")))
+				Expect(createSMTPConfigurationOptionsModel.DomainID).To(Equal(core.StringPtr("testString")))
 				Expect(createSMTPConfigurationOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
 			})
 			It(`Invoke NewCreateSMTPUserOptions successfully`, func() {
@@ -14391,6 +16013,19 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				Expect(deleteDestinationOptionsModel.ID).To(Equal(core.StringPtr("testString")))
 				Expect(deleteDestinationOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
 			})
+			It(`Invoke NewDeleteDomainOptions successfully`, func() {
+				// Construct an instance of the DeleteDomainOptions model
+				instanceID := "testString"
+				id := "testString"
+				deleteDomainOptionsModel := eventNotificationsService.NewDeleteDomainOptions(instanceID, id)
+				deleteDomainOptionsModel.SetInstanceID("testString")
+				deleteDomainOptionsModel.SetID("testString")
+				deleteDomainOptionsModel.SetHeaders(map[string]string{"foo": "bar"})
+				Expect(deleteDomainOptionsModel).ToNot(BeNil())
+				Expect(deleteDomainOptionsModel.InstanceID).To(Equal(core.StringPtr("testString")))
+				Expect(deleteDomainOptionsModel.ID).To(Equal(core.StringPtr("testString")))
+				Expect(deleteDomainOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
+			})
 			It(`Invoke NewDeleteSMTPConfigurationOptions successfully`, func() {
 				// Construct an instance of the DeleteSMTPConfigurationOptions model
 				instanceID := "testString"
@@ -14512,11 +16147,11 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				getBounceMetricsOptionsModel.SetInstanceID("testString")
 				getBounceMetricsOptionsModel.SetGte("testString")
 				getBounceMetricsOptionsModel.SetLte("testString")
-				getBounceMetricsOptionsModel.SetSMTPConfigID("testString")
+				getBounceMetricsOptionsModel.SetSMTPConfigID([]string{"testString"})
 				getBounceMetricsOptionsModel.SetDestinationType("smtp_custom")
-				getBounceMetricsOptionsModel.SetDestinationID("testString")
+				getBounceMetricsOptionsModel.SetDestinationID([]string{"testString"})
 				getBounceMetricsOptionsModel.SetSubscriptionID("testString")
-				getBounceMetricsOptionsModel.SetSourceID("testString")
+				getBounceMetricsOptionsModel.SetSourceID([]string{"testString"})
 				getBounceMetricsOptionsModel.SetEmailTo("testString")
 				getBounceMetricsOptionsModel.SetNotificationID("testString")
 				getBounceMetricsOptionsModel.SetSubject("testString")
@@ -14527,11 +16162,11 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				Expect(getBounceMetricsOptionsModel.InstanceID).To(Equal(core.StringPtr("testString")))
 				Expect(getBounceMetricsOptionsModel.Gte).To(Equal(core.StringPtr("testString")))
 				Expect(getBounceMetricsOptionsModel.Lte).To(Equal(core.StringPtr("testString")))
-				Expect(getBounceMetricsOptionsModel.SMTPConfigID).To(Equal(core.StringPtr("testString")))
+				Expect(getBounceMetricsOptionsModel.SMTPConfigID).To(Equal([]string{"testString"}))
 				Expect(getBounceMetricsOptionsModel.DestinationType).To(Equal(core.StringPtr("smtp_custom")))
-				Expect(getBounceMetricsOptionsModel.DestinationID).To(Equal(core.StringPtr("testString")))
+				Expect(getBounceMetricsOptionsModel.DestinationID).To(Equal([]string{"testString"}))
 				Expect(getBounceMetricsOptionsModel.SubscriptionID).To(Equal(core.StringPtr("testString")))
-				Expect(getBounceMetricsOptionsModel.SourceID).To(Equal(core.StringPtr("testString")))
+				Expect(getBounceMetricsOptionsModel.SourceID).To(Equal([]string{"testString"}))
 				Expect(getBounceMetricsOptionsModel.EmailTo).To(Equal(core.StringPtr("testString")))
 				Expect(getBounceMetricsOptionsModel.NotificationID).To(Equal(core.StringPtr("testString")))
 				Expect(getBounceMetricsOptionsModel.Subject).To(Equal(core.StringPtr("testString")))
@@ -14551,6 +16186,19 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				Expect(getDestinationOptionsModel.InstanceID).To(Equal(core.StringPtr("testString")))
 				Expect(getDestinationOptionsModel.ID).To(Equal(core.StringPtr("testString")))
 				Expect(getDestinationOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
+			})
+			It(`Invoke NewGetDomainOptions successfully`, func() {
+				// Construct an instance of the GetDomainOptions model
+				instanceID := "testString"
+				id := "testString"
+				getDomainOptionsModel := eventNotificationsService.NewGetDomainOptions(instanceID, id)
+				getDomainOptionsModel.SetInstanceID("testString")
+				getDomainOptionsModel.SetID("testString")
+				getDomainOptionsModel.SetHeaders(map[string]string{"foo": "bar"})
+				Expect(getDomainOptionsModel).ToNot(BeNil())
+				Expect(getDomainOptionsModel.InstanceID).To(Equal(core.StringPtr("testString")))
+				Expect(getDomainOptionsModel.ID).To(Equal(core.StringPtr("testString")))
+				Expect(getDomainOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
 			})
 			It(`Invoke NewGetEnabledCountriesOptions successfully`, func() {
 				// Construct an instance of the GetEnabledCountriesOptions model
@@ -14587,28 +16235,86 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				getMetricsOptionsModel.SetInstanceID("testString")
 				getMetricsOptionsModel.SetGte("testString")
 				getMetricsOptionsModel.SetLte("testString")
-				getMetricsOptionsModel.SetSMTPConfigID("testString")
+				getMetricsOptionsModel.SetSMTPConfigID([]string{"testString"})
 				getMetricsOptionsModel.SetDestinationType("smtp_custom")
-				getMetricsOptionsModel.SetDestinationID("testString")
+				getMetricsOptionsModel.SetDestinationID([]string{"testString"})
 				getMetricsOptionsModel.SetSubscriptionID("testString")
-				getMetricsOptionsModel.SetSourceID("testString")
+				getMetricsOptionsModel.SetSourceID([]string{"testString"})
 				getMetricsOptionsModel.SetEmailTo("testString")
 				getMetricsOptionsModel.SetNotificationID("testString")
 				getMetricsOptionsModel.SetSubject("testString")
+				getMetricsOptionsModel.SetEmailFrom("testString")
+				getMetricsOptionsModel.SetUsername([]string{"testString"})
+				getMetricsOptionsModel.SetDomain([]string{"testString"})
+				getMetricsOptionsModel.SetTopicID([]string{"testString"})
+				getMetricsOptionsModel.SetTemplateID([]string{"testString"})
 				getMetricsOptionsModel.SetHeaders(map[string]string{"foo": "bar"})
 				Expect(getMetricsOptionsModel).ToNot(BeNil())
 				Expect(getMetricsOptionsModel.InstanceID).To(Equal(core.StringPtr("testString")))
 				Expect(getMetricsOptionsModel.Gte).To(Equal(core.StringPtr("testString")))
 				Expect(getMetricsOptionsModel.Lte).To(Equal(core.StringPtr("testString")))
-				Expect(getMetricsOptionsModel.SMTPConfigID).To(Equal(core.StringPtr("testString")))
+				Expect(getMetricsOptionsModel.SMTPConfigID).To(Equal([]string{"testString"}))
 				Expect(getMetricsOptionsModel.DestinationType).To(Equal(core.StringPtr("smtp_custom")))
-				Expect(getMetricsOptionsModel.DestinationID).To(Equal(core.StringPtr("testString")))
+				Expect(getMetricsOptionsModel.DestinationID).To(Equal([]string{"testString"}))
 				Expect(getMetricsOptionsModel.SubscriptionID).To(Equal(core.StringPtr("testString")))
-				Expect(getMetricsOptionsModel.SourceID).To(Equal(core.StringPtr("testString")))
+				Expect(getMetricsOptionsModel.SourceID).To(Equal([]string{"testString"}))
 				Expect(getMetricsOptionsModel.EmailTo).To(Equal(core.StringPtr("testString")))
 				Expect(getMetricsOptionsModel.NotificationID).To(Equal(core.StringPtr("testString")))
 				Expect(getMetricsOptionsModel.Subject).To(Equal(core.StringPtr("testString")))
+				Expect(getMetricsOptionsModel.EmailFrom).To(Equal(core.StringPtr("testString")))
+				Expect(getMetricsOptionsModel.Username).To(Equal([]string{"testString"}))
+				Expect(getMetricsOptionsModel.Domain).To(Equal([]string{"testString"}))
+				Expect(getMetricsOptionsModel.TopicID).To(Equal([]string{"testString"}))
+				Expect(getMetricsOptionsModel.TemplateID).To(Equal([]string{"testString"}))
 				Expect(getMetricsOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
+			})
+			It(`Invoke NewGetMetricsReportsOptions successfully`, func() {
+				// Construct an instance of the GetMetricsReportsOptions model
+				instanceID := "testString"
+				gte := "testString"
+				lte := "testString"
+				getMetricsReportsOptionsModel := eventNotificationsService.NewGetMetricsReportsOptions(instanceID, gte, lte)
+				getMetricsReportsOptionsModel.SetInstanceID("testString")
+				getMetricsReportsOptionsModel.SetGte("testString")
+				getMetricsReportsOptionsModel.SetLte("testString")
+				getMetricsReportsOptionsModel.SetDestinationType("smtp_custom")
+				getMetricsReportsOptionsModel.SetDestinationID([]string{"testString"})
+				getMetricsReportsOptionsModel.SetSubscriptionID("testString")
+				getMetricsReportsOptionsModel.SetNotificationID("testString")
+				getMetricsReportsOptionsModel.SetSourceID([]string{"testString"})
+				getMetricsReportsOptionsModel.SetTopicID([]string{"testString"})
+				getMetricsReportsOptionsModel.SetTemplateID([]string{"testString"})
+				getMetricsReportsOptionsModel.SetSMTPConfigID([]string{"testString"})
+				getMetricsReportsOptionsModel.SetDomain([]string{"testString"})
+				getMetricsReportsOptionsModel.SetUsername([]string{"testString"})
+				getMetricsReportsOptionsModel.SetEmailTo("testString")
+				getMetricsReportsOptionsModel.SetEmailFrom("testString")
+				getMetricsReportsOptionsModel.SetSubject("testString")
+				getMetricsReportsOptionsModel.SetStatus("submitted")
+				getMetricsReportsOptionsModel.SetLimit(int64(10))
+				getMetricsReportsOptionsModel.SetOffset(int64(0))
+				getMetricsReportsOptionsModel.SetHeaders(map[string]string{"foo": "bar"})
+				Expect(getMetricsReportsOptionsModel).ToNot(BeNil())
+				Expect(getMetricsReportsOptionsModel.InstanceID).To(Equal(core.StringPtr("testString")))
+				Expect(getMetricsReportsOptionsModel.Gte).To(Equal(core.StringPtr("testString")))
+				Expect(getMetricsReportsOptionsModel.Lte).To(Equal(core.StringPtr("testString")))
+				Expect(getMetricsReportsOptionsModel.DestinationType).To(Equal(core.StringPtr("smtp_custom")))
+				Expect(getMetricsReportsOptionsModel.DestinationID).To(Equal([]string{"testString"}))
+				Expect(getMetricsReportsOptionsModel.SubscriptionID).To(Equal(core.StringPtr("testString")))
+				Expect(getMetricsReportsOptionsModel.NotificationID).To(Equal(core.StringPtr("testString")))
+				Expect(getMetricsReportsOptionsModel.SourceID).To(Equal([]string{"testString"}))
+				Expect(getMetricsReportsOptionsModel.TopicID).To(Equal([]string{"testString"}))
+				Expect(getMetricsReportsOptionsModel.TemplateID).To(Equal([]string{"testString"}))
+				Expect(getMetricsReportsOptionsModel.SMTPConfigID).To(Equal([]string{"testString"}))
+				Expect(getMetricsReportsOptionsModel.Domain).To(Equal([]string{"testString"}))
+				Expect(getMetricsReportsOptionsModel.Username).To(Equal([]string{"testString"}))
+				Expect(getMetricsReportsOptionsModel.EmailTo).To(Equal(core.StringPtr("testString")))
+				Expect(getMetricsReportsOptionsModel.EmailFrom).To(Equal(core.StringPtr("testString")))
+				Expect(getMetricsReportsOptionsModel.Subject).To(Equal(core.StringPtr("testString")))
+				Expect(getMetricsReportsOptionsModel.Status).To(Equal(core.StringPtr("submitted")))
+				Expect(getMetricsReportsOptionsModel.Limit).To(Equal(core.Int64Ptr(int64(10))))
+				Expect(getMetricsReportsOptionsModel.Offset).To(Equal(core.Int64Ptr(int64(0))))
+				Expect(getMetricsReportsOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
 			})
 			It(`Invoke NewGetNotificationsStatusOptions successfully`, func() {
 				// Construct an instance of the GetNotificationsStatusOptions model
@@ -14762,6 +16468,22 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				Expect(listDestinationsOptionsModel.Offset).To(Equal(core.Int64Ptr(int64(0))))
 				Expect(listDestinationsOptionsModel.Search).To(Equal(core.StringPtr("testString")))
 				Expect(listDestinationsOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
+			})
+			It(`Invoke NewListDomainsOptions successfully`, func() {
+				// Construct an instance of the ListDomainsOptions model
+				instanceID := "testString"
+				listDomainsOptionsModel := eventNotificationsService.NewListDomainsOptions(instanceID)
+				listDomainsOptionsModel.SetInstanceID("testString")
+				listDomainsOptionsModel.SetLimit(int64(10))
+				listDomainsOptionsModel.SetOffset(int64(0))
+				listDomainsOptionsModel.SetSearch("testString")
+				listDomainsOptionsModel.SetHeaders(map[string]string{"foo": "bar"})
+				Expect(listDomainsOptionsModel).ToNot(BeNil())
+				Expect(listDomainsOptionsModel.InstanceID).To(Equal(core.StringPtr("testString")))
+				Expect(listDomainsOptionsModel.Limit).To(Equal(core.Int64Ptr(int64(10))))
+				Expect(listDomainsOptionsModel.Offset).To(Equal(core.Int64Ptr(int64(0))))
+				Expect(listDomainsOptionsModel.Search).To(Equal(core.StringPtr("testString")))
+				Expect(listDomainsOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
 			})
 			It(`Invoke NewListIntegrationsOptions successfully`, func() {
 				// Construct an instance of the ListIntegrationsOptions model
@@ -15192,9 +16914,11 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				destinationConfigOneOfModel := new(eventnotificationsv1.DestinationConfigOneOfCustomDomainEmailDestinationConfig)
 				Expect(destinationConfigOneOfModel).ToNot(BeNil())
 				destinationConfigOneOfModel.Domain = core.StringPtr("testString")
+				destinationConfigOneOfModel.DomainID = core.StringPtr("testString")
 				destinationConfigOneOfModel.Dkim = dkimAttributesModel
 				destinationConfigOneOfModel.Spf = spfAttributesModel
 				Expect(destinationConfigOneOfModel.Domain).To(Equal(core.StringPtr("testString")))
+				Expect(destinationConfigOneOfModel.DomainID).To(Equal(core.StringPtr("testString")))
 				Expect(destinationConfigOneOfModel.Dkim).To(Equal(dkimAttributesModel))
 				Expect(destinationConfigOneOfModel.Spf).To(Equal(spfAttributesModel))
 
@@ -15251,6 +16975,22 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				Expect(updateDestinationOptionsModel.Icon128x1282x).To(Equal(CreateMockReader("This is a mock file.")))
 				Expect(updateDestinationOptionsModel.Icon128x1282xContentType).To(Equal(core.StringPtr("testString")))
 				Expect(updateDestinationOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
+			})
+			It(`Invoke NewUpdateDomainOptions successfully`, func() {
+				// Construct an instance of the UpdateDomainOptions model
+				instanceID := "testString"
+				id := "testString"
+				updateDomainOptionsDescription := "testString"
+				updateDomainOptionsModel := eventNotificationsService.NewUpdateDomainOptions(instanceID, id, updateDomainOptionsDescription)
+				updateDomainOptionsModel.SetInstanceID("testString")
+				updateDomainOptionsModel.SetID("testString")
+				updateDomainOptionsModel.SetDescription("testString")
+				updateDomainOptionsModel.SetHeaders(map[string]string{"foo": "bar"})
+				Expect(updateDomainOptionsModel).ToNot(BeNil())
+				Expect(updateDomainOptionsModel.InstanceID).To(Equal(core.StringPtr("testString")))
+				Expect(updateDomainOptionsModel.ID).To(Equal(core.StringPtr("testString")))
+				Expect(updateDomainOptionsModel.Description).To(Equal(core.StringPtr("testString")))
+				Expect(updateDomainOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
 			})
 			It(`Invoke NewUpdateEmailSandboxDestinationOptions successfully`, func() {
 				// Construct an instance of the UpdateEmailSandboxDestinationOptions model
@@ -15405,6 +17145,19 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				Expect(updateVerifySMTPOptionsModel.Type).To(Equal(core.StringPtr("testString")))
 				Expect(updateVerifySMTPOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
 			})
+			It(`Invoke NewVerifyDomainOptions successfully`, func() {
+				// Construct an instance of the VerifyDomainOptions model
+				instanceID := "testString"
+				id := "testString"
+				verifyDomainOptionsModel := eventNotificationsService.NewVerifyDomainOptions(instanceID, id)
+				verifyDomainOptionsModel.SetInstanceID("testString")
+				verifyDomainOptionsModel.SetID("testString")
+				verifyDomainOptionsModel.SetHeaders(map[string]string{"foo": "bar"})
+				Expect(verifyDomainOptionsModel).ToNot(BeNil())
+				Expect(verifyDomainOptionsModel.InstanceID).To(Equal(core.StringPtr("testString")))
+				Expect(verifyDomainOptionsModel.ID).To(Equal(core.StringPtr("testString")))
+				Expect(verifyDomainOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
+			})
 			It(`Invoke NewDestinationConfigOneOfAppConfigurationDestinationConfig successfully`, func() {
 				typeVar := "features"
 				crn := "testString"
@@ -15424,12 +17177,6 @@ var _ = Describe(`EventNotificationsV1`, func() {
 			It(`Invoke NewDestinationConfigOneOfCodeEngineDestinationConfig successfully`, func() {
 				typeVar := "job"
 				_model, err := eventNotificationsService.NewDestinationConfigOneOfCodeEngineDestinationConfig(typeVar)
-				Expect(_model).ToNot(BeNil())
-				Expect(err).To(BeNil())
-			})
-			It(`Invoke NewDestinationConfigOneOfCustomDomainEmailDestinationConfig successfully`, func() {
-				domain := "testString"
-				_model, err := eventNotificationsService.NewDestinationConfigOneOfCustomDomainEmailDestinationConfig(domain)
 				Expect(_model).ToNot(BeNil())
 				Expect(err).To(BeNil())
 			})
