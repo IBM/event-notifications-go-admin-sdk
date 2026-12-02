@@ -29,6 +29,7 @@ import (
 	"net/http"
 	"reflect"
 	"strconv"
+	"strings"
 	"time"
 
 	common "github.com/IBM/event-notifications-go-admin-sdk/common"
@@ -220,19 +221,19 @@ func (eventNotifications *EventNotificationsV1) GetMetricsWithContext(ctx contex
 	builder.AddQuery("gte", fmt.Sprint(*getMetricsOptions.Gte))
 	builder.AddQuery("lte", fmt.Sprint(*getMetricsOptions.Lte))
 	if getMetricsOptions.SMTPConfigID != nil {
-		builder.AddQuery("smtp_config_id", fmt.Sprint(*getMetricsOptions.SMTPConfigID))
+		builder.AddQuery("smtp_config_id", strings.Join(getMetricsOptions.SMTPConfigID, ","))
 	}
 	if getMetricsOptions.DestinationType != nil {
 		builder.AddQuery("destination_type", fmt.Sprint(*getMetricsOptions.DestinationType))
 	}
 	if getMetricsOptions.DestinationID != nil {
-		builder.AddQuery("destination_id", fmt.Sprint(*getMetricsOptions.DestinationID))
+		builder.AddQuery("destination_id", strings.Join(getMetricsOptions.DestinationID, ","))
 	}
 	if getMetricsOptions.SubscriptionID != nil {
 		builder.AddQuery("subscription_id", fmt.Sprint(*getMetricsOptions.SubscriptionID))
 	}
 	if getMetricsOptions.SourceID != nil {
-		builder.AddQuery("source_id", fmt.Sprint(*getMetricsOptions.SourceID))
+		builder.AddQuery("source_id", strings.Join(getMetricsOptions.SourceID, ","))
 	}
 	if getMetricsOptions.EmailTo != nil {
 		builder.AddQuery("email_to", fmt.Sprint(*getMetricsOptions.EmailTo))
@@ -242,6 +243,21 @@ func (eventNotifications *EventNotificationsV1) GetMetricsWithContext(ctx contex
 	}
 	if getMetricsOptions.Subject != nil {
 		builder.AddQuery("subject", fmt.Sprint(*getMetricsOptions.Subject))
+	}
+	if getMetricsOptions.EmailFrom != nil {
+		builder.AddQuery("email_from", fmt.Sprint(*getMetricsOptions.EmailFrom))
+	}
+	if getMetricsOptions.Username != nil {
+		builder.AddQuery("username", strings.Join(getMetricsOptions.Username, ","))
+	}
+	if getMetricsOptions.Domain != nil {
+		builder.AddQuery("domain", strings.Join(getMetricsOptions.Domain, ","))
+	}
+	if getMetricsOptions.TopicID != nil {
+		builder.AddQuery("topic_id", strings.Join(getMetricsOptions.TopicID, ","))
+	}
+	if getMetricsOptions.TemplateID != nil {
+		builder.AddQuery("template_id", strings.Join(getMetricsOptions.TemplateID, ","))
 	}
 
 	request, err := builder.Build()
@@ -316,19 +332,19 @@ func (eventNotifications *EventNotificationsV1) GetBounceMetricsWithContext(ctx 
 	builder.AddQuery("gte", fmt.Sprint(*getBounceMetricsOptions.Gte))
 	builder.AddQuery("lte", fmt.Sprint(*getBounceMetricsOptions.Lte))
 	if getBounceMetricsOptions.SMTPConfigID != nil {
-		builder.AddQuery("smtp_config_id", fmt.Sprint(*getBounceMetricsOptions.SMTPConfigID))
+		builder.AddQuery("smtp_config_id", strings.Join(getBounceMetricsOptions.SMTPConfigID, ","))
 	}
 	if getBounceMetricsOptions.DestinationType != nil {
 		builder.AddQuery("destination_type", fmt.Sprint(*getBounceMetricsOptions.DestinationType))
 	}
 	if getBounceMetricsOptions.DestinationID != nil {
-		builder.AddQuery("destination_id", fmt.Sprint(*getBounceMetricsOptions.DestinationID))
+		builder.AddQuery("destination_id", strings.Join(getBounceMetricsOptions.DestinationID, ","))
 	}
 	if getBounceMetricsOptions.SubscriptionID != nil {
 		builder.AddQuery("subscription_id", fmt.Sprint(*getBounceMetricsOptions.SubscriptionID))
 	}
 	if getBounceMetricsOptions.SourceID != nil {
-		builder.AddQuery("source_id", fmt.Sprint(*getBounceMetricsOptions.SourceID))
+		builder.AddQuery("source_id", strings.Join(getBounceMetricsOptions.SourceID, ","))
 	}
 	if getBounceMetricsOptions.EmailTo != nil {
 		builder.AddQuery("email_to", fmt.Sprint(*getBounceMetricsOptions.EmailTo))
@@ -361,6 +377,126 @@ func (eventNotifications *EventNotificationsV1) GetBounceMetricsWithContext(ctx 
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalBounceMetrics)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
+	}
+
+	return
+}
+
+// GetMetricsReports : Get deliverability report
+// Deliverability report with one record per notification and recipient, sorted by timestamp descending.
+func (eventNotifications *EventNotificationsV1) GetMetricsReports(getMetricsReportsOptions *GetMetricsReportsOptions) (result *MetricsReports, response *core.DetailedResponse, err error) {
+	result, response, err = eventNotifications.GetMetricsReportsWithContext(context.Background(), getMetricsReportsOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
+}
+
+// GetMetricsReportsWithContext is an alternate form of the GetMetricsReports method which supports a Context parameter
+func (eventNotifications *EventNotificationsV1) GetMetricsReportsWithContext(ctx context.Context, getMetricsReportsOptions *GetMetricsReportsOptions) (result *MetricsReports, response *core.DetailedResponse, err error) {
+	err = core.ValidateNotNil(getMetricsReportsOptions, "getMetricsReportsOptions cannot be nil")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
+		return
+	}
+	err = core.ValidateStruct(getMetricsReportsOptions, "getMetricsReportsOptions")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
+		return
+	}
+
+	pathParamsMap := map[string]string{
+		"instance_id": *getMetricsReportsOptions.InstanceID,
+	}
+
+	builder := core.NewRequestBuilder(core.GET)
+	builder = builder.WithContext(ctx)
+	builder.EnableGzipCompression = eventNotifications.GetEnableGzipCompression()
+	_, err = builder.ResolveRequestURL(eventNotifications.Service.Options.URL, `/v1/instances/{instance_id}/metrics/reports`, pathParamsMap)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
+		return
+	}
+
+	for headerName, headerValue := range getMetricsReportsOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	sdkHeaders := common.GetSdkHeaders("event_notifications", "V1", "GetMetricsReports")
+	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+	builder.AddHeader("Accept", "application/json")
+
+	builder.AddQuery("gte", fmt.Sprint(*getMetricsReportsOptions.Gte))
+	builder.AddQuery("lte", fmt.Sprint(*getMetricsReportsOptions.Lte))
+	if getMetricsReportsOptions.DestinationType != nil {
+		builder.AddQuery("destination_type", fmt.Sprint(*getMetricsReportsOptions.DestinationType))
+	}
+	if getMetricsReportsOptions.DestinationID != nil {
+		builder.AddQuery("destination_id", strings.Join(getMetricsReportsOptions.DestinationID, ","))
+	}
+	if getMetricsReportsOptions.SubscriptionID != nil {
+		builder.AddQuery("subscription_id", fmt.Sprint(*getMetricsReportsOptions.SubscriptionID))
+	}
+	if getMetricsReportsOptions.NotificationID != nil {
+		builder.AddQuery("notification_id", fmt.Sprint(*getMetricsReportsOptions.NotificationID))
+	}
+	if getMetricsReportsOptions.SourceID != nil {
+		builder.AddQuery("source_id", strings.Join(getMetricsReportsOptions.SourceID, ","))
+	}
+	if getMetricsReportsOptions.TopicID != nil {
+		builder.AddQuery("topic_id", strings.Join(getMetricsReportsOptions.TopicID, ","))
+	}
+	if getMetricsReportsOptions.TemplateID != nil {
+		builder.AddQuery("template_id", strings.Join(getMetricsReportsOptions.TemplateID, ","))
+	}
+	if getMetricsReportsOptions.SMTPConfigID != nil {
+		builder.AddQuery("smtp_config_id", strings.Join(getMetricsReportsOptions.SMTPConfigID, ","))
+	}
+	if getMetricsReportsOptions.Domain != nil {
+		builder.AddQuery("domain", strings.Join(getMetricsReportsOptions.Domain, ","))
+	}
+	if getMetricsReportsOptions.Username != nil {
+		builder.AddQuery("username", strings.Join(getMetricsReportsOptions.Username, ","))
+	}
+	if getMetricsReportsOptions.EmailTo != nil {
+		builder.AddQuery("email_to", fmt.Sprint(*getMetricsReportsOptions.EmailTo))
+	}
+	if getMetricsReportsOptions.EmailFrom != nil {
+		builder.AddQuery("email_from", fmt.Sprint(*getMetricsReportsOptions.EmailFrom))
+	}
+	if getMetricsReportsOptions.Subject != nil {
+		builder.AddQuery("subject", fmt.Sprint(*getMetricsReportsOptions.Subject))
+	}
+	if getMetricsReportsOptions.Status != nil {
+		builder.AddQuery("status", fmt.Sprint(*getMetricsReportsOptions.Status))
+	}
+	if getMetricsReportsOptions.Limit != nil {
+		builder.AddQuery("limit", fmt.Sprint(*getMetricsReportsOptions.Limit))
+	}
+	if getMetricsReportsOptions.Offset != nil {
+		builder.AddQuery("offset", fmt.Sprint(*getMetricsReportsOptions.Offset))
+	}
+
+	request, err := builder.Build()
+	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
+		return
+	}
+
+	var rawResponse map[string]json.RawMessage
+	response, err = eventNotifications.Service.Request(request, &rawResponse)
+	if err != nil {
+		core.EnrichHTTPProblem(err, "get_metrics_reports", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
+		return
+	}
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalMetricsReports)
 		if err != nil {
 			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
@@ -3486,11 +3622,14 @@ func (eventNotifications *EventNotificationsV1) CreateSMTPConfigurationWithConte
 	if createSMTPConfigurationOptions.Name != nil {
 		body["name"] = createSMTPConfigurationOptions.Name
 	}
+	if createSMTPConfigurationOptions.Description != nil {
+		body["description"] = createSMTPConfigurationOptions.Description
+	}
 	if createSMTPConfigurationOptions.Domain != nil {
 		body["domain"] = createSMTPConfigurationOptions.Domain
 	}
-	if createSMTPConfigurationOptions.Description != nil {
-		body["description"] = createSMTPConfigurationOptions.Description
+	if createSMTPConfigurationOptions.DomainID != nil {
+		body["domain_id"] = createSMTPConfigurationOptions.DomainID
 	}
 	_, err = builder.SetBodyContentJSON(body)
 	if err != nil {
@@ -4406,6 +4545,449 @@ func (eventNotifications *EventNotificationsV1) GetNotificationsStatusWithContex
 
 	return
 }
+
+// CreateDomain : Create a new Domain
+// Create a new domain.
+func (eventNotifications *EventNotificationsV1) CreateDomain(createDomainOptions *CreateDomainOptions) (result *DomainResponse, response *core.DetailedResponse, err error) {
+	result, response, err = eventNotifications.CreateDomainWithContext(context.Background(), createDomainOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
+}
+
+// CreateDomainWithContext is an alternate form of the CreateDomain method which supports a Context parameter
+func (eventNotifications *EventNotificationsV1) CreateDomainWithContext(ctx context.Context, createDomainOptions *CreateDomainOptions) (result *DomainResponse, response *core.DetailedResponse, err error) {
+	err = core.ValidateNotNil(createDomainOptions, "createDomainOptions cannot be nil")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
+		return
+	}
+	err = core.ValidateStruct(createDomainOptions, "createDomainOptions")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
+		return
+	}
+
+	pathParamsMap := map[string]string{
+		"instance_id": *createDomainOptions.InstanceID,
+	}
+
+	builder := core.NewRequestBuilder(core.POST)
+	builder = builder.WithContext(ctx)
+	builder.EnableGzipCompression = eventNotifications.GetEnableGzipCompression()
+	_, err = builder.ResolveRequestURL(eventNotifications.Service.Options.URL, `/v1/instances/{instance_id}/domains`, pathParamsMap)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
+		return
+	}
+
+	for headerName, headerValue := range createDomainOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	sdkHeaders := common.GetSdkHeaders("event_notifications", "V1", "CreateDomain")
+	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+	builder.AddHeader("Accept", "application/json")
+	builder.AddHeader("Content-Type", "application/json")
+
+	body := make(map[string]interface{})
+	if createDomainOptions.Domain != nil {
+		body["domain"] = createDomainOptions.Domain
+	}
+	if createDomainOptions.Description != nil {
+		body["description"] = createDomainOptions.Description
+	}
+	_, err = builder.SetBodyContentJSON(body)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "set-json-body-error", common.GetComponentInfo())
+		return
+	}
+
+	request, err := builder.Build()
+	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
+		return
+	}
+
+	var rawResponse map[string]json.RawMessage
+	response, err = eventNotifications.Service.Request(request, &rawResponse)
+	if err != nil {
+		core.EnrichHTTPProblem(err, "create_domain", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
+		return
+	}
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalDomainResponse)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
+	}
+
+	return
+}
+
+// ListDomains : List all Domains
+// List all Domains. The sandbox domain is not included in the list.
+func (eventNotifications *EventNotificationsV1) ListDomains(listDomainsOptions *ListDomainsOptions) (result *DomainsList, response *core.DetailedResponse, err error) {
+	result, response, err = eventNotifications.ListDomainsWithContext(context.Background(), listDomainsOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
+}
+
+// ListDomainsWithContext is an alternate form of the ListDomains method which supports a Context parameter
+func (eventNotifications *EventNotificationsV1) ListDomainsWithContext(ctx context.Context, listDomainsOptions *ListDomainsOptions) (result *DomainsList, response *core.DetailedResponse, err error) {
+	err = core.ValidateNotNil(listDomainsOptions, "listDomainsOptions cannot be nil")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
+		return
+	}
+	err = core.ValidateStruct(listDomainsOptions, "listDomainsOptions")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
+		return
+	}
+
+	pathParamsMap := map[string]string{
+		"instance_id": *listDomainsOptions.InstanceID,
+	}
+
+	builder := core.NewRequestBuilder(core.GET)
+	builder = builder.WithContext(ctx)
+	builder.EnableGzipCompression = eventNotifications.GetEnableGzipCompression()
+	_, err = builder.ResolveRequestURL(eventNotifications.Service.Options.URL, `/v1/instances/{instance_id}/domains`, pathParamsMap)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
+		return
+	}
+
+	for headerName, headerValue := range listDomainsOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	sdkHeaders := common.GetSdkHeaders("event_notifications", "V1", "ListDomains")
+	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+	builder.AddHeader("Accept", "application/json")
+
+	if listDomainsOptions.Limit != nil {
+		builder.AddQuery("limit", fmt.Sprint(*listDomainsOptions.Limit))
+	}
+	if listDomainsOptions.Offset != nil {
+		builder.AddQuery("offset", fmt.Sprint(*listDomainsOptions.Offset))
+	}
+	if listDomainsOptions.Search != nil {
+		builder.AddQuery("search", fmt.Sprint(*listDomainsOptions.Search))
+	}
+
+	request, err := builder.Build()
+	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
+		return
+	}
+
+	var rawResponse map[string]json.RawMessage
+	response, err = eventNotifications.Service.Request(request, &rawResponse)
+	if err != nil {
+		core.EnrichHTTPProblem(err, "list_domains", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
+		return
+	}
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalDomainsList)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
+	}
+
+	return
+}
+
+// GetDomain : Get a Domain
+// Get a Domain.
+func (eventNotifications *EventNotificationsV1) GetDomain(getDomainOptions *GetDomainOptions) (result *DomainResponse, response *core.DetailedResponse, err error) {
+	result, response, err = eventNotifications.GetDomainWithContext(context.Background(), getDomainOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
+}
+
+// GetDomainWithContext is an alternate form of the GetDomain method which supports a Context parameter
+func (eventNotifications *EventNotificationsV1) GetDomainWithContext(ctx context.Context, getDomainOptions *GetDomainOptions) (result *DomainResponse, response *core.DetailedResponse, err error) {
+	err = core.ValidateNotNil(getDomainOptions, "getDomainOptions cannot be nil")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
+		return
+	}
+	err = core.ValidateStruct(getDomainOptions, "getDomainOptions")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
+		return
+	}
+
+	pathParamsMap := map[string]string{
+		"instance_id": *getDomainOptions.InstanceID,
+		"id":          *getDomainOptions.ID,
+	}
+
+	builder := core.NewRequestBuilder(core.GET)
+	builder = builder.WithContext(ctx)
+	builder.EnableGzipCompression = eventNotifications.GetEnableGzipCompression()
+	_, err = builder.ResolveRequestURL(eventNotifications.Service.Options.URL, `/v1/instances/{instance_id}/domains/{id}`, pathParamsMap)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
+		return
+	}
+
+	for headerName, headerValue := range getDomainOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	sdkHeaders := common.GetSdkHeaders("event_notifications", "V1", "GetDomain")
+	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+	builder.AddHeader("Accept", "application/json")
+
+	request, err := builder.Build()
+	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
+		return
+	}
+
+	var rawResponse map[string]json.RawMessage
+	response, err = eventNotifications.Service.Request(request, &rawResponse)
+	if err != nil {
+		core.EnrichHTTPProblem(err, "get_domain", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
+		return
+	}
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalDomainResponse)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
+	}
+
+	return
+}
+
+// DeleteDomain : Delete a Domain
+// Delete a Domain.
+func (eventNotifications *EventNotificationsV1) DeleteDomain(deleteDomainOptions *DeleteDomainOptions) (response *core.DetailedResponse, err error) {
+	response, err = eventNotifications.DeleteDomainWithContext(context.Background(), deleteDomainOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
+}
+
+// DeleteDomainWithContext is an alternate form of the DeleteDomain method which supports a Context parameter
+func (eventNotifications *EventNotificationsV1) DeleteDomainWithContext(ctx context.Context, deleteDomainOptions *DeleteDomainOptions) (response *core.DetailedResponse, err error) {
+	err = core.ValidateNotNil(deleteDomainOptions, "deleteDomainOptions cannot be nil")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
+		return
+	}
+	err = core.ValidateStruct(deleteDomainOptions, "deleteDomainOptions")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
+		return
+	}
+
+	pathParamsMap := map[string]string{
+		"instance_id": *deleteDomainOptions.InstanceID,
+		"id":          *deleteDomainOptions.ID,
+	}
+
+	builder := core.NewRequestBuilder(core.DELETE)
+	builder = builder.WithContext(ctx)
+	builder.EnableGzipCompression = eventNotifications.GetEnableGzipCompression()
+	_, err = builder.ResolveRequestURL(eventNotifications.Service.Options.URL, `/v1/instances/{instance_id}/domains/{id}`, pathParamsMap)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
+		return
+	}
+
+	for headerName, headerValue := range deleteDomainOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	sdkHeaders := common.GetSdkHeaders("event_notifications", "V1", "DeleteDomain")
+	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	request, err := builder.Build()
+	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
+		return
+	}
+
+	response, err = eventNotifications.Service.Request(request, nil)
+	if err != nil {
+		core.EnrichHTTPProblem(err, "delete_domain", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
+		return
+	}
+
+	return
+}
+
+// UpdateDomain : Update details of a Domain
+// Update details of a Domain.
+func (eventNotifications *EventNotificationsV1) UpdateDomain(updateDomainOptions *UpdateDomainOptions) (result *DomainResponse, response *core.DetailedResponse, err error) {
+	result, response, err = eventNotifications.UpdateDomainWithContext(context.Background(), updateDomainOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
+}
+
+// UpdateDomainWithContext is an alternate form of the UpdateDomain method which supports a Context parameter
+func (eventNotifications *EventNotificationsV1) UpdateDomainWithContext(ctx context.Context, updateDomainOptions *UpdateDomainOptions) (result *DomainResponse, response *core.DetailedResponse, err error) {
+	err = core.ValidateNotNil(updateDomainOptions, "updateDomainOptions cannot be nil")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
+		return
+	}
+	err = core.ValidateStruct(updateDomainOptions, "updateDomainOptions")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
+		return
+	}
+
+	pathParamsMap := map[string]string{
+		"instance_id": *updateDomainOptions.InstanceID,
+		"id":          *updateDomainOptions.ID,
+	}
+
+	builder := core.NewRequestBuilder(core.PATCH)
+	builder = builder.WithContext(ctx)
+	builder.EnableGzipCompression = eventNotifications.GetEnableGzipCompression()
+	_, err = builder.ResolveRequestURL(eventNotifications.Service.Options.URL, `/v1/instances/{instance_id}/domains/{id}`, pathParamsMap)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
+		return
+	}
+
+	for headerName, headerValue := range updateDomainOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	sdkHeaders := common.GetSdkHeaders("event_notifications", "V1", "UpdateDomain")
+	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+	builder.AddHeader("Accept", "application/json")
+	builder.AddHeader("Content-Type", "application/json")
+
+	body := make(map[string]interface{})
+	if updateDomainOptions.Description != nil {
+		body["description"] = updateDomainOptions.Description
+	}
+	_, err = builder.SetBodyContentJSON(body)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "set-json-body-error", common.GetComponentInfo())
+		return
+	}
+
+	request, err := builder.Build()
+	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
+		return
+	}
+
+	var rawResponse map[string]json.RawMessage
+	response, err = eventNotifications.Service.Request(request, &rawResponse)
+	if err != nil {
+		core.EnrichHTTPProblem(err, "update_domain", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
+		return
+	}
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalDomainResponse)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
+	}
+
+	return
+}
+
+// VerifyDomain : Verify a Domain
+// Verify SPF, DKIM and EN authorization for a domain.
+func (eventNotifications *EventNotificationsV1) VerifyDomain(verifyDomainOptions *VerifyDomainOptions) (result *DomainVerificationResponse, response *core.DetailedResponse, err error) {
+	result, response, err = eventNotifications.VerifyDomainWithContext(context.Background(), verifyDomainOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
+}
+
+// VerifyDomainWithContext is an alternate form of the VerifyDomain method which supports a Context parameter
+func (eventNotifications *EventNotificationsV1) VerifyDomainWithContext(ctx context.Context, verifyDomainOptions *VerifyDomainOptions) (result *DomainVerificationResponse, response *core.DetailedResponse, err error) {
+	err = core.ValidateNotNil(verifyDomainOptions, "verifyDomainOptions cannot be nil")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
+		return
+	}
+	err = core.ValidateStruct(verifyDomainOptions, "verifyDomainOptions")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
+		return
+	}
+
+	pathParamsMap := map[string]string{
+		"instance_id": *verifyDomainOptions.InstanceID,
+		"id":          *verifyDomainOptions.ID,
+	}
+
+	builder := core.NewRequestBuilder(core.PATCH)
+	builder = builder.WithContext(ctx)
+	builder.EnableGzipCompression = eventNotifications.GetEnableGzipCompression()
+	_, err = builder.ResolveRequestURL(eventNotifications.Service.Options.URL, `/v1/instances/{instance_id}/domains/{id}/verify`, pathParamsMap)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
+		return
+	}
+
+	for headerName, headerValue := range verifyDomainOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	sdkHeaders := common.GetSdkHeaders("event_notifications", "V1", "VerifyDomain")
+	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+	builder.AddHeader("Accept", "application/json")
+
+	request, err := builder.Build()
+	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
+		return
+	}
+
+	var rawResponse map[string]json.RawMessage
+	response, err = eventNotifications.Service.Request(request, &rawResponse)
+	if err != nil {
+		core.EnrichHTTPProblem(err, "verify_domain", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
+		return
+	}
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalDomainVerificationResponse)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
+	}
+
+	return
+}
 func getServiceComponentInfo() *core.ProblemComponent {
 	return core.NewProblemComponent(DefaultServiceName, "1.0")
 }
@@ -4836,6 +5418,53 @@ func (options *CreateDestinationOptions) SetHeaders(param map[string]string) *Cr
 	return options
 }
 
+// CreateDomainOptions : The CreateDomain options.
+type CreateDomainOptions struct {
+	// Unique identifier for IBM Cloud Event Notifications instance.
+	InstanceID *string `json:"instance_id" validate:"required,ne="`
+
+	// Name of the Domain.
+	Domain *string `json:"domain" validate:"required"`
+
+	// Description of the source.
+	Description *string `json:"description,omitempty"`
+
+	// Allows users to set headers on API requests
+	Headers map[string]string
+}
+
+// NewCreateDomainOptions : Instantiate CreateDomainOptions
+func (*EventNotificationsV1) NewCreateDomainOptions(instanceID string, domain string) *CreateDomainOptions {
+	return &CreateDomainOptions{
+		InstanceID: core.StringPtr(instanceID),
+		Domain:     core.StringPtr(domain),
+	}
+}
+
+// SetInstanceID : Allow user to set InstanceID
+func (_options *CreateDomainOptions) SetInstanceID(instanceID string) *CreateDomainOptions {
+	_options.InstanceID = core.StringPtr(instanceID)
+	return _options
+}
+
+// SetDomain : Allow user to set Domain
+func (_options *CreateDomainOptions) SetDomain(domain string) *CreateDomainOptions {
+	_options.Domain = core.StringPtr(domain)
+	return _options
+}
+
+// SetDescription : Allow user to set Description
+func (_options *CreateDomainOptions) SetDescription(description string) *CreateDomainOptions {
+	_options.Description = core.StringPtr(description)
+	return _options
+}
+
+// SetHeaders : Allow user to set Headers
+func (options *CreateDomainOptions) SetHeaders(param map[string]string) *CreateDomainOptions {
+	options.Headers = param
+	return options
+}
+
 // CreateIntegrationOptions : The CreateIntegration options.
 type CreateIntegrationOptions struct {
 	// Unique identifier for IBM Cloud Event Notifications instance.
@@ -4898,22 +5527,24 @@ type CreateSMTPConfigurationOptions struct {
 	// The name of SMTP configuration.
 	Name *string `json:"name" validate:"required"`
 
-	// Domain Name.
-	Domain *string `json:"domain" validate:"required"`
-
 	// The description of SMTP configuration.
 	Description *string `json:"description,omitempty"`
+
+	// Domain name. Either domain or domain_id must be provided; do not pass both.
+	Domain *string `json:"domain,omitempty"`
+
+	// Domain ID from the Domains API. Either domain or domain_id must be provided; do not pass both.
+	DomainID *string `json:"domain_id,omitempty"`
 
 	// Allows users to set headers on API requests
 	Headers map[string]string
 }
 
 // NewCreateSMTPConfigurationOptions : Instantiate CreateSMTPConfigurationOptions
-func (*EventNotificationsV1) NewCreateSMTPConfigurationOptions(instanceID string, name string, domain string) *CreateSMTPConfigurationOptions {
+func (*EventNotificationsV1) NewCreateSMTPConfigurationOptions(instanceID string, name string) *CreateSMTPConfigurationOptions {
 	return &CreateSMTPConfigurationOptions{
 		InstanceID: core.StringPtr(instanceID),
 		Name:       core.StringPtr(name),
-		Domain:     core.StringPtr(domain),
 	}
 }
 
@@ -4929,15 +5560,21 @@ func (_options *CreateSMTPConfigurationOptions) SetName(name string) *CreateSMTP
 	return _options
 }
 
+// SetDescription : Allow user to set Description
+func (_options *CreateSMTPConfigurationOptions) SetDescription(description string) *CreateSMTPConfigurationOptions {
+	_options.Description = core.StringPtr(description)
+	return _options
+}
+
 // SetDomain : Allow user to set Domain
 func (_options *CreateSMTPConfigurationOptions) SetDomain(domain string) *CreateSMTPConfigurationOptions {
 	_options.Domain = core.StringPtr(domain)
 	return _options
 }
 
-// SetDescription : Allow user to set Description
-func (_options *CreateSMTPConfigurationOptions) SetDescription(description string) *CreateSMTPConfigurationOptions {
-	_options.Description = core.StringPtr(description)
+// SetDomainID : Allow user to set DomainID
+func (_options *CreateSMTPConfigurationOptions) SetDomainID(domainID string) *CreateSMTPConfigurationOptions {
+	_options.DomainID = core.StringPtr(domainID)
 	return _options
 }
 
@@ -5396,6 +6033,44 @@ func (options *DeleteDestinationOptions) SetHeaders(param map[string]string) *De
 	return options
 }
 
+// DeleteDomainOptions : The DeleteDomain options.
+type DeleteDomainOptions struct {
+	// Unique identifier for IBM Cloud Event Notifications instance.
+	InstanceID *string `json:"instance_id" validate:"required,ne="`
+
+	// Unique identifier for Domain.
+	ID *string `json:"id" validate:"required,ne="`
+
+	// Allows users to set headers on API requests
+	Headers map[string]string
+}
+
+// NewDeleteDomainOptions : Instantiate DeleteDomainOptions
+func (*EventNotificationsV1) NewDeleteDomainOptions(instanceID string, id string) *DeleteDomainOptions {
+	return &DeleteDomainOptions{
+		InstanceID: core.StringPtr(instanceID),
+		ID:         core.StringPtr(id),
+	}
+}
+
+// SetInstanceID : Allow user to set InstanceID
+func (_options *DeleteDomainOptions) SetInstanceID(instanceID string) *DeleteDomainOptions {
+	_options.InstanceID = core.StringPtr(instanceID)
+	return _options
+}
+
+// SetID : Allow user to set ID
+func (_options *DeleteDomainOptions) SetID(id string) *DeleteDomainOptions {
+	_options.ID = core.StringPtr(id)
+	return _options
+}
+
+// SetHeaders : Allow user to set Headers
+func (options *DeleteDomainOptions) SetHeaders(param map[string]string) *DeleteDomainOptions {
+	options.Headers = param
+	return options
+}
+
 // DeleteSMTPConfigurationOptions : The DeleteSMTPConfiguration options.
 type DeleteSMTPConfigurationOptions struct {
 	// Unique identifier for IBM Cloud Event Notifications instance.
@@ -5710,6 +6385,8 @@ type Destination struct {
 
 	// Payload describing a destination configuration.
 	Config *DestinationConfig `json:"config,omitempty"`
+	// Created time.
+	CreatedAt *strfmt.DateTime `json:"created_at,omitempty"`
 
 	// Last updated time.
 	UpdatedAt *strfmt.DateTime `json:"updated_at" validate:"required"`
@@ -5776,6 +6453,11 @@ func UnmarshalDestination(m map[string]json.RawMessage, result interface{}) (err
 	err = core.UnmarshalModel(m, "config", &obj.Config, UnmarshalDestinationConfig)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "config-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "created_at", &obj.CreatedAt)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "created_at-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "updated_at", &obj.UpdatedAt)
@@ -5847,9 +6529,11 @@ func UnmarshalDestinationConfig(m map[string]json.RawMessage, result interface{}
 // - DestinationConfigOneOfEventStreamsDestinationConfig
 // - DestinationConfigOneOfAppConfigurationDestinationConfig
 type DestinationConfigOneOf struct {
-	// Email Domain.
+	// Email Domain. In a request, pass either domain or domain_id, but not both.
 	Domain *string `json:"domain,omitempty"`
 
+	// Domain ID. In a request, pass either domain_id or domain, but not both.
+	DomainID *string `json:"domain_id,omitempty"`
 	// The DKIM attributes.
 	Dkim *DkimAttributes `json:"dkim,omitempty"`
 
@@ -6003,6 +6687,11 @@ func UnmarshalDestinationConfigOneOf(m map[string]json.RawMessage, result interf
 	err = core.UnmarshalPrimitive(m, "domain", &obj.Domain)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "domain-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "domain_id", &obj.DomainID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "domain_id-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "dkim", &obj.Dkim, UnmarshalDkimAttributes)
@@ -6413,8 +7102,11 @@ type DestinationResponse struct {
 	// Payload describing a destination configuration.
 	Config *DestinationConfig `json:"config" validate:"required"`
 
-	// Last updated time.
+	// Created time.
 	CreatedAt *strfmt.DateTime `json:"created_at" validate:"required"`
+
+	// Last updated time.
+	UpdatedAt *strfmt.DateTime `json:"updated_at,omitempty"`
 }
 
 // Constants associated with the DestinationResponse.Type property.
@@ -6478,6 +7170,11 @@ func UnmarshalDestinationResponse(m map[string]json.RawMessage, result interface
 		err = core.SDKErrorf(err, "", "created_at-error", common.GetComponentInfo())
 		return
 	}
+	err = core.UnmarshalPrimitive(m, "updated_at", &obj.UpdatedAt)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "updated_at-error", common.GetComponentInfo())
+		return
+	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
 	return
 }
@@ -6526,6 +7223,272 @@ func UnmarshalDestinationTagsSubscriptionResponse(m map[string]json.RawMessage, 
 	err = core.UnmarshalPrimitive(m, "created_at", &obj.CreatedAt)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "created_at-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// DomainConfig : DNS TXT record configuration for domain verification.
+type DomainConfig struct {
+	// TXT record name.
+	TxtName *string `json:"txt_name" validate:"required"`
+
+	// TXT record value.
+	TxtValue *string `json:"txt_value" validate:"required"`
+}
+
+// UnmarshalDomainConfig unmarshals an instance of DomainConfig from the specified map of raw messages.
+func UnmarshalDomainConfig(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(DomainConfig)
+	err = core.UnmarshalPrimitive(m, "txt_name", &obj.TxtName)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "txt_name-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "txt_value", &obj.TxtValue)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "txt_value-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// DomainListItem : Domain summary object returned in the list of domains.
+type DomainListItem struct {
+	// Autogenerated Domain ID.
+	ID *string `json:"id" validate:"required"`
+
+	// Name of the Domain.
+	Domain *string `json:"domain" validate:"required"`
+
+	// Description of the Domain.
+	Description *string `json:"description,omitempty"`
+
+	// DKIM verification status.
+	DkimVerification *string `json:"dkim_verification" validate:"required"`
+
+	// SPF verification status.
+	SpfVerification *string `json:"spf_verification" validate:"required"`
+
+	// Whether the Event Notifications authentication verification is complete.
+	EnAuthVerification *bool `json:"en_auth_verification" validate:"required"`
+
+	// Created time.
+	CreatedAt *strfmt.DateTime `json:"created_at" validate:"required"`
+
+	// Last updated time.
+	UpdatedAt *strfmt.DateTime `json:"updated_at" validate:"required"`
+}
+
+// UnmarshalDomainListItem unmarshals an instance of DomainListItem from the specified map of raw messages.
+func UnmarshalDomainListItem(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(DomainListItem)
+	err = core.UnmarshalPrimitive(m, "id", &obj.ID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "id-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "domain", &obj.Domain)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "domain-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "description", &obj.Description)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "description-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "dkim_verification", &obj.DkimVerification)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "dkim_verification-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "spf_verification", &obj.SpfVerification)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "spf_verification-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "en_auth_verification", &obj.EnAuthVerification)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "en_auth_verification-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "created_at", &obj.CreatedAt)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "created_at-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "updated_at", &obj.UpdatedAt)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "updated_at-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// DomainResponse : Domain object.
+type DomainResponse struct {
+	// Autogenerated Domain ID.
+	ID *string `json:"id" validate:"required"`
+
+	// Name of the Domain.
+	Domain *string `json:"domain" validate:"required"`
+
+	// Description of the Domain.
+	Description *string `json:"description,omitempty"`
+
+	// DNS TXT record configuration for domain verification.
+	DkimConfig *DomainConfig `json:"dkim_config" validate:"required"`
+
+	// DKIM verification status.
+	DkimVerification *string `json:"dkim_verification" validate:"required"`
+
+	// DNS TXT record configuration for domain verification.
+	SpfConfig *DomainConfig `json:"spf_config" validate:"required"`
+
+	// SPF verification status.
+	SpfVerification *string `json:"spf_verification" validate:"required"`
+
+	// Whether the Event Notifications authentication verification is complete.
+	EnAuthVerification *bool `json:"en_auth_verification" validate:"required"`
+
+	// Created time.
+	CreatedAt *strfmt.DateTime `json:"created_at" validate:"required"`
+
+	// Last updated time. Returned when fetching or updating a domain.
+	UpdatedAt *strfmt.DateTime `json:"updated_at,omitempty"`
+}
+
+// UnmarshalDomainResponse unmarshals an instance of DomainResponse from the specified map of raw messages.
+func UnmarshalDomainResponse(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(DomainResponse)
+	err = core.UnmarshalPrimitive(m, "id", &obj.ID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "id-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "domain", &obj.Domain)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "domain-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "description", &obj.Description)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "description-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "dkim_config", &obj.DkimConfig, UnmarshalDomainConfig)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "dkim_config-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "dkim_verification", &obj.DkimVerification)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "dkim_verification-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "spf_config", &obj.SpfConfig, UnmarshalDomainConfig)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "spf_config-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "spf_verification", &obj.SpfVerification)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "spf_verification-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "en_auth_verification", &obj.EnAuthVerification)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "en_auth_verification-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "created_at", &obj.CreatedAt)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "created_at-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "updated_at", &obj.UpdatedAt)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "updated_at-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// DomainVerificationResponse : Payload describing the domain verification status.
+type DomainVerificationResponse struct {
+	// DKIM verification status.
+	DkimVerification *string `json:"dkim_verification" validate:"required"`
+
+	// SPF verification status.
+	SpfVerification *string `json:"spf_verification" validate:"required"`
+
+	// Whether the Event Notifications authentication verification is complete.
+	EnAuthVerification *bool `json:"en_auth_verification" validate:"required"`
+}
+
+// UnmarshalDomainVerificationResponse unmarshals an instance of DomainVerificationResponse from the specified map of raw messages.
+func UnmarshalDomainVerificationResponse(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(DomainVerificationResponse)
+	err = core.UnmarshalPrimitive(m, "dkim_verification", &obj.DkimVerification)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "dkim_verification-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "spf_verification", &obj.SpfVerification)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "spf_verification-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "en_auth_verification", &obj.EnAuthVerification)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "en_auth_verification-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// DomainsList : Payload describing a list of domains.
+type DomainsList struct {
+	// Total number of domains.
+	TotalCount *int64 `json:"total_count" validate:"required"`
+
+	// Current offset.
+	Offset *int64 `json:"offset" validate:"required"`
+
+	// Limit to show domains.
+	Limit *int64 `json:"limit" validate:"required"`
+
+	// List of domains.
+	Domains []DomainListItem `json:"domains" validate:"required"`
+}
+
+// UnmarshalDomainsList unmarshals an instance of DomainsList from the specified map of raw messages.
+func UnmarshalDomainsList(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(DomainsList)
+	err = core.UnmarshalPrimitive(m, "total_count", &obj.TotalCount)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "total_count-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "offset", &obj.Offset)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "offset-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "limit", &obj.Limit)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "limit-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "domains", &obj.Domains, UnmarshalDomainListItem)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "domains-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -6744,21 +7707,21 @@ type GetBounceMetricsOptions struct {
 	// LTE (less than equal), end timestamp in UTC.
 	Lte *string `json:"lte" validate:"required"`
 
-	// SMTP configuration ID. Required when querying metrics for SMTP interface destinations.
-	SMTPConfigID *string `json:"smtp_config_id,omitempty"`
+	// SMTP configuration ID. Multiple values allowed. Not allowed together with destination_type=smtp_custom.
+	SMTPConfigID []string `json:"smtp_config_id,omitempty"`
 
-	// Destination type for which metrics are requested. Supported value: smtp_custom. Required when querying metrics for
-	// custom email destinations.
+	// Destination type for which metrics are requested. Supported values: smtp_custom, smtp_interface. Required when
+	// querying metrics for custom email destinations.
 	DestinationType *string `json:"destination_type,omitempty"`
 
-	// Unique identifier for Destination.
-	DestinationID *string `json:"destination_id,omitempty"`
+	// Unique identifiers for Destinations (UUID v4 each). Multiple values allowed.
+	DestinationID []string `json:"destination_id,omitempty"`
 
 	// Unique identifier for Subscription.
 	SubscriptionID *string `json:"subscription_id,omitempty"`
 
-	// Unique identifier for Source.
-	SourceID *string `json:"source_id,omitempty"`
+	// Unique identifiers for Sources. Multiple values allowed.
+	SourceID []string `json:"source_id,omitempty"`
 
 	// Receiver email id.
 	EmailTo *string `json:"email_to,omitempty"`
@@ -6780,10 +7743,11 @@ type GetBounceMetricsOptions struct {
 }
 
 // Constants associated with the GetBounceMetricsOptions.DestinationType property.
-// Destination type for which metrics are requested. Supported value: smtp_custom. Required when querying metrics for
-// custom email destinations.
+// Destination type for which metrics are requested. Supported values: smtp_custom, smtp_interface. Required when
+// querying metrics for custom email destinations.
 const (
-	GetBounceMetricsOptionsDestinationTypeSMTPCustomConst = "smtp_custom"
+	GetBounceMetricsOptionsDestinationTypeSMTPCustomConst    = "smtp_custom"
+	GetBounceMetricsOptionsDestinationTypeSMTPInterfaceConst = "smtp_interface"
 )
 
 // NewGetBounceMetricsOptions : Instantiate GetBounceMetricsOptions
@@ -6814,8 +7778,8 @@ func (_options *GetBounceMetricsOptions) SetLte(lte string) *GetBounceMetricsOpt
 }
 
 // SetSMTPConfigID : Allow user to set SMTPConfigID
-func (_options *GetBounceMetricsOptions) SetSMTPConfigID(smtpConfigID string) *GetBounceMetricsOptions {
-	_options.SMTPConfigID = core.StringPtr(smtpConfigID)
+func (_options *GetBounceMetricsOptions) SetSMTPConfigID(smtpConfigID []string) *GetBounceMetricsOptions {
+	_options.SMTPConfigID = smtpConfigID
 	return _options
 }
 
@@ -6826,8 +7790,8 @@ func (_options *GetBounceMetricsOptions) SetDestinationType(destinationType stri
 }
 
 // SetDestinationID : Allow user to set DestinationID
-func (_options *GetBounceMetricsOptions) SetDestinationID(destinationID string) *GetBounceMetricsOptions {
-	_options.DestinationID = core.StringPtr(destinationID)
+func (_options *GetBounceMetricsOptions) SetDestinationID(destinationID []string) *GetBounceMetricsOptions {
+	_options.DestinationID = destinationID
 	return _options
 }
 
@@ -6838,8 +7802,8 @@ func (_options *GetBounceMetricsOptions) SetSubscriptionID(subscriptionID string
 }
 
 // SetSourceID : Allow user to set SourceID
-func (_options *GetBounceMetricsOptions) SetSourceID(sourceID string) *GetBounceMetricsOptions {
-	_options.SourceID = core.StringPtr(sourceID)
+func (_options *GetBounceMetricsOptions) SetSourceID(sourceID []string) *GetBounceMetricsOptions {
+	_options.SourceID = sourceID
 	return _options
 }
 
@@ -6913,6 +7877,44 @@ func (_options *GetDestinationOptions) SetID(id string) *GetDestinationOptions {
 
 // SetHeaders : Allow user to set Headers
 func (options *GetDestinationOptions) SetHeaders(param map[string]string) *GetDestinationOptions {
+	options.Headers = param
+	return options
+}
+
+// GetDomainOptions : The GetDomain options.
+type GetDomainOptions struct {
+	// Unique identifier for IBM Cloud Event Notifications instance.
+	InstanceID *string `json:"instance_id" validate:"required,ne="`
+
+	// Unique identifier for Domain.
+	ID *string `json:"id" validate:"required,ne="`
+
+	// Allows users to set headers on API requests
+	Headers map[string]string
+}
+
+// NewGetDomainOptions : Instantiate GetDomainOptions
+func (*EventNotificationsV1) NewGetDomainOptions(instanceID string, id string) *GetDomainOptions {
+	return &GetDomainOptions{
+		InstanceID: core.StringPtr(instanceID),
+		ID:         core.StringPtr(id),
+	}
+}
+
+// SetInstanceID : Allow user to set InstanceID
+func (_options *GetDomainOptions) SetInstanceID(instanceID string) *GetDomainOptions {
+	_options.InstanceID = core.StringPtr(instanceID)
+	return _options
+}
+
+// SetID : Allow user to set ID
+func (_options *GetDomainOptions) SetID(id string) *GetDomainOptions {
+	_options.ID = core.StringPtr(id)
+	return _options
+}
+
+// SetHeaders : Allow user to set Headers
+func (options *GetDomainOptions) SetHeaders(param map[string]string) *GetDomainOptions {
 	options.Headers = param
 	return options
 }
@@ -7004,21 +8006,21 @@ type GetMetricsOptions struct {
 	// LTE (less than equal), end timestamp in UTC.
 	Lte *string `json:"lte" validate:"required"`
 
-	// SMTP configuration ID. Required when querying metrics for SMTP interface destinations.
-	SMTPConfigID *string `json:"smtp_config_id,omitempty"`
+	// SMTP configuration ID. Multiple values allowed. Not allowed together with destination_type=smtp_custom.
+	SMTPConfigID []string `json:"smtp_config_id,omitempty"`
 
-	// Destination type for which metrics are requested. Supported value: smtp_custom. Required when querying metrics for
-	// custom email destinations.
+	// Destination type for which metrics are requested. Supported values: smtp_custom, smtp_interface. Required when
+	// querying metrics for custom email destinations.
 	DestinationType *string `json:"destination_type,omitempty"`
 
-	// Unique identifier for Destination.
-	DestinationID *string `json:"destination_id,omitempty"`
+	// Unique identifiers for Destinations (UUID v4 each). Multiple values allowed.
+	DestinationID []string `json:"destination_id,omitempty"`
 
 	// Unique identifier for Subscription.
 	SubscriptionID *string `json:"subscription_id,omitempty"`
 
-	// Unique identifier for Source.
-	SourceID *string `json:"source_id,omitempty"`
+	// Unique identifiers for Sources. Multiple values allowed.
+	SourceID []string `json:"source_id,omitempty"`
 
 	// Receiver email id.
 	EmailTo *string `json:"email_to,omitempty"`
@@ -7029,15 +8031,31 @@ type GetMetricsOptions struct {
 	// Email subject.
 	Subject *string `json:"subject,omitempty"`
 
+	// Sender email address.
+	EmailFrom *string `json:"email_from,omitempty"`
+
+	// SMTP usernames. Multiple values allowed.
+	Username []string `json:"username,omitempty"`
+
+	// Sending domains. Multiple values allowed.
+	Domain []string `json:"domain,omitempty"`
+
+	// Unique identifiers for Topics (UUID v4 each). Multiple values allowed.
+	TopicID []string `json:"topic_id,omitempty"`
+
+	// Unique identifiers for Templates (UUID v4 each). Multiple values allowed.
+	TemplateID []string `json:"template_id,omitempty"`
+
 	// Allows users to set headers on API requests
 	Headers map[string]string
 }
 
 // Constants associated with the GetMetricsOptions.DestinationType property.
-// Destination type for which metrics are requested. Supported value: smtp_custom. Required when querying metrics for
-// custom email destinations.
+// Destination type for which metrics are requested. Supported values: smtp_custom, smtp_interface. Required when
+// querying metrics for custom email destinations.
 const (
-	GetMetricsOptionsDestinationTypeSMTPCustomConst = "smtp_custom"
+	GetMetricsOptionsDestinationTypeSMTPCustomConst    = "smtp_custom"
+	GetMetricsOptionsDestinationTypeSMTPInterfaceConst = "smtp_interface"
 )
 
 // NewGetMetricsOptions : Instantiate GetMetricsOptions
@@ -7068,8 +8086,8 @@ func (_options *GetMetricsOptions) SetLte(lte string) *GetMetricsOptions {
 }
 
 // SetSMTPConfigID : Allow user to set SMTPConfigID
-func (_options *GetMetricsOptions) SetSMTPConfigID(smtpConfigID string) *GetMetricsOptions {
-	_options.SMTPConfigID = core.StringPtr(smtpConfigID)
+func (_options *GetMetricsOptions) SetSMTPConfigID(smtpConfigID []string) *GetMetricsOptions {
+	_options.SMTPConfigID = smtpConfigID
 	return _options
 }
 
@@ -7080,8 +8098,8 @@ func (_options *GetMetricsOptions) SetDestinationType(destinationType string) *G
 }
 
 // SetDestinationID : Allow user to set DestinationID
-func (_options *GetMetricsOptions) SetDestinationID(destinationID string) *GetMetricsOptions {
-	_options.DestinationID = core.StringPtr(destinationID)
+func (_options *GetMetricsOptions) SetDestinationID(destinationID []string) *GetMetricsOptions {
+	_options.DestinationID = destinationID
 	return _options
 }
 
@@ -7092,8 +8110,8 @@ func (_options *GetMetricsOptions) SetSubscriptionID(subscriptionID string) *Get
 }
 
 // SetSourceID : Allow user to set SourceID
-func (_options *GetMetricsOptions) SetSourceID(sourceID string) *GetMetricsOptions {
-	_options.SourceID = core.StringPtr(sourceID)
+func (_options *GetMetricsOptions) SetSourceID(sourceID []string) *GetMetricsOptions {
+	_options.SourceID = sourceID
 	return _options
 }
 
@@ -7115,8 +8133,250 @@ func (_options *GetMetricsOptions) SetSubject(subject string) *GetMetricsOptions
 	return _options
 }
 
+// SetEmailFrom : Allow user to set EmailFrom
+func (_options *GetMetricsOptions) SetEmailFrom(emailFrom string) *GetMetricsOptions {
+	_options.EmailFrom = core.StringPtr(emailFrom)
+	return _options
+}
+
+// SetUsername : Allow user to set Username
+func (_options *GetMetricsOptions) SetUsername(username []string) *GetMetricsOptions {
+	_options.Username = username
+	return _options
+}
+
+// SetDomain : Allow user to set Domain
+func (_options *GetMetricsOptions) SetDomain(domain []string) *GetMetricsOptions {
+	_options.Domain = domain
+	return _options
+}
+
+// SetTopicID : Allow user to set TopicID
+func (_options *GetMetricsOptions) SetTopicID(topicID []string) *GetMetricsOptions {
+	_options.TopicID = topicID
+	return _options
+}
+
+// SetTemplateID : Allow user to set TemplateID
+func (_options *GetMetricsOptions) SetTemplateID(templateID []string) *GetMetricsOptions {
+	_options.TemplateID = templateID
+	return _options
+}
+
 // SetHeaders : Allow user to set Headers
 func (options *GetMetricsOptions) SetHeaders(param map[string]string) *GetMetricsOptions {
+	options.Headers = param
+	return options
+}
+
+// GetMetricsReportsOptions : The GetMetricsReports options.
+type GetMetricsReportsOptions struct {
+	// Unique identifier for IBM Cloud Event Notifications instance.
+	InstanceID *string `json:"instance_id" validate:"required,ne="`
+
+	// GTE (greater than equal), start timestamp in UTC.
+	Gte *string `json:"gte" validate:"required"`
+
+	// LTE (less than equal), end timestamp in UTC.
+	Lte *string `json:"lte" validate:"required"`
+
+	// Destination type for which metrics are requested. Supported values: smtp_custom, smtp_interface. Required when
+	// querying metrics for custom email destinations.
+	DestinationType *string `json:"destination_type,omitempty"`
+
+	// Unique identifiers for Destinations (UUID v4 each). Multiple values allowed.
+	DestinationID []string `json:"destination_id,omitempty"`
+
+	// Unique identifier for Subscription.
+	SubscriptionID *string `json:"subscription_id,omitempty"`
+
+	// Notification Id.
+	NotificationID *string `json:"notification_id,omitempty"`
+
+	// Unique identifiers for Sources. Multiple values allowed.
+	SourceID []string `json:"source_id,omitempty"`
+
+	// Unique identifiers for Topics (UUID v4 each). Multiple values allowed.
+	TopicID []string `json:"topic_id,omitempty"`
+
+	// Unique identifiers for Templates (UUID v4 each). Multiple values allowed.
+	TemplateID []string `json:"template_id,omitempty"`
+
+	// SMTP configuration ID. Multiple values allowed. Not allowed together with destination_type=smtp_custom.
+	SMTPConfigID []string `json:"smtp_config_id,omitempty"`
+
+	// Sending domains. Multiple values allowed.
+	Domain []string `json:"domain,omitempty"`
+
+	// SMTP usernames. Multiple values allowed.
+	Username []string `json:"username,omitempty"`
+
+	// Receiver email id.
+	EmailTo *string `json:"email_to,omitempty"`
+
+	// Sender email address.
+	EmailFrom *string `json:"email_from,omitempty"`
+
+	// Email subject.
+	Subject *string `json:"subject,omitempty"`
+
+	// Filter by delivery status. If omitted, all statuses are returned.
+	Status *string `json:"status,omitempty"`
+
+	// Page limit for paginated results.
+	Limit *int64 `json:"limit,omitempty"`
+
+	// offset for paginated results.
+	Offset *int64 `json:"offset,omitempty"`
+
+	// Allows users to set headers on API requests
+	Headers map[string]string
+}
+
+// Constants associated with the GetMetricsReportsOptions.DestinationType property.
+// Destination type for which metrics are requested. Supported values: smtp_custom, smtp_interface. Required when
+// querying metrics for custom email destinations.
+const (
+	GetMetricsReportsOptionsDestinationTypeSMTPCustomConst    = "smtp_custom"
+	GetMetricsReportsOptionsDestinationTypeSMTPInterfaceConst = "smtp_interface"
+)
+
+// Constants associated with the GetMetricsReportsOptions.Status property.
+// Filter by delivery status. If omitted, all statuses are returned.
+const (
+	GetMetricsReportsOptionsStatusBouncedConst   = "bounced"
+	GetMetricsReportsOptionsStatusClickedConst   = "clicked"
+	GetMetricsReportsOptionsStatusDeferredConst  = "deferred"
+	GetMetricsReportsOptionsStatusOpenedConst    = "opened"
+	GetMetricsReportsOptionsStatusSubmittedConst = "submitted"
+	GetMetricsReportsOptionsStatusSuccessConst   = "success"
+)
+
+// NewGetMetricsReportsOptions : Instantiate GetMetricsReportsOptions
+func (*EventNotificationsV1) NewGetMetricsReportsOptions(instanceID string, gte string, lte string) *GetMetricsReportsOptions {
+	return &GetMetricsReportsOptions{
+		InstanceID: core.StringPtr(instanceID),
+		Gte:        core.StringPtr(gte),
+		Lte:        core.StringPtr(lte),
+	}
+}
+
+// SetInstanceID : Allow user to set InstanceID
+func (_options *GetMetricsReportsOptions) SetInstanceID(instanceID string) *GetMetricsReportsOptions {
+	_options.InstanceID = core.StringPtr(instanceID)
+	return _options
+}
+
+// SetGte : Allow user to set Gte
+func (_options *GetMetricsReportsOptions) SetGte(gte string) *GetMetricsReportsOptions {
+	_options.Gte = core.StringPtr(gte)
+	return _options
+}
+
+// SetLte : Allow user to set Lte
+func (_options *GetMetricsReportsOptions) SetLte(lte string) *GetMetricsReportsOptions {
+	_options.Lte = core.StringPtr(lte)
+	return _options
+}
+
+// SetDestinationType : Allow user to set DestinationType
+func (_options *GetMetricsReportsOptions) SetDestinationType(destinationType string) *GetMetricsReportsOptions {
+	_options.DestinationType = core.StringPtr(destinationType)
+	return _options
+}
+
+// SetDestinationID : Allow user to set DestinationID
+func (_options *GetMetricsReportsOptions) SetDestinationID(destinationID []string) *GetMetricsReportsOptions {
+	_options.DestinationID = destinationID
+	return _options
+}
+
+// SetSubscriptionID : Allow user to set SubscriptionID
+func (_options *GetMetricsReportsOptions) SetSubscriptionID(subscriptionID string) *GetMetricsReportsOptions {
+	_options.SubscriptionID = core.StringPtr(subscriptionID)
+	return _options
+}
+
+// SetNotificationID : Allow user to set NotificationID
+func (_options *GetMetricsReportsOptions) SetNotificationID(notificationID string) *GetMetricsReportsOptions {
+	_options.NotificationID = core.StringPtr(notificationID)
+	return _options
+}
+
+// SetSourceID : Allow user to set SourceID
+func (_options *GetMetricsReportsOptions) SetSourceID(sourceID []string) *GetMetricsReportsOptions {
+	_options.SourceID = sourceID
+	return _options
+}
+
+// SetTopicID : Allow user to set TopicID
+func (_options *GetMetricsReportsOptions) SetTopicID(topicID []string) *GetMetricsReportsOptions {
+	_options.TopicID = topicID
+	return _options
+}
+
+// SetTemplateID : Allow user to set TemplateID
+func (_options *GetMetricsReportsOptions) SetTemplateID(templateID []string) *GetMetricsReportsOptions {
+	_options.TemplateID = templateID
+	return _options
+}
+
+// SetSMTPConfigID : Allow user to set SMTPConfigID
+func (_options *GetMetricsReportsOptions) SetSMTPConfigID(smtpConfigID []string) *GetMetricsReportsOptions {
+	_options.SMTPConfigID = smtpConfigID
+	return _options
+}
+
+// SetDomain : Allow user to set Domain
+func (_options *GetMetricsReportsOptions) SetDomain(domain []string) *GetMetricsReportsOptions {
+	_options.Domain = domain
+	return _options
+}
+
+// SetUsername : Allow user to set Username
+func (_options *GetMetricsReportsOptions) SetUsername(username []string) *GetMetricsReportsOptions {
+	_options.Username = username
+	return _options
+}
+
+// SetEmailTo : Allow user to set EmailTo
+func (_options *GetMetricsReportsOptions) SetEmailTo(emailTo string) *GetMetricsReportsOptions {
+	_options.EmailTo = core.StringPtr(emailTo)
+	return _options
+}
+
+// SetEmailFrom : Allow user to set EmailFrom
+func (_options *GetMetricsReportsOptions) SetEmailFrom(emailFrom string) *GetMetricsReportsOptions {
+	_options.EmailFrom = core.StringPtr(emailFrom)
+	return _options
+}
+
+// SetSubject : Allow user to set Subject
+func (_options *GetMetricsReportsOptions) SetSubject(subject string) *GetMetricsReportsOptions {
+	_options.Subject = core.StringPtr(subject)
+	return _options
+}
+
+// SetStatus : Allow user to set Status
+func (_options *GetMetricsReportsOptions) SetStatus(status string) *GetMetricsReportsOptions {
+	_options.Status = core.StringPtr(status)
+	return _options
+}
+
+// SetLimit : Allow user to set Limit
+func (_options *GetMetricsReportsOptions) SetLimit(limit int64) *GetMetricsReportsOptions {
+	_options.Limit = core.Int64Ptr(limit)
+	return _options
+}
+
+// SetOffset : Allow user to set Offset
+func (_options *GetMetricsReportsOptions) SetOffset(offset int64) *GetMetricsReportsOptions {
+	_options.Offset = core.Int64Ptr(offset)
+	return _options
+}
+
+// SetHeaders : Allow user to set Headers
+func (options *GetMetricsReportsOptions) SetHeaders(param map[string]string) *GetMetricsReportsOptions {
 	options.Headers = param
 	return options
 }
@@ -8013,6 +9273,61 @@ func (options *ListDestinationsOptions) SetHeaders(param map[string]string) *Lis
 	return options
 }
 
+// ListDomainsOptions : The ListDomains options.
+type ListDomainsOptions struct {
+	// Unique identifier for IBM Cloud Event Notifications instance.
+	InstanceID *string `json:"instance_id" validate:"required,ne="`
+
+	// Page limit for paginated results.
+	Limit *int64 `json:"limit,omitempty"`
+
+	// offset for paginated results.
+	Offset *int64 `json:"offset,omitempty"`
+
+	// Search string for filtering results.
+	Search *string `json:"search,omitempty"`
+
+	// Allows users to set headers on API requests
+	Headers map[string]string
+}
+
+// NewListDomainsOptions : Instantiate ListDomainsOptions
+func (*EventNotificationsV1) NewListDomainsOptions(instanceID string) *ListDomainsOptions {
+	return &ListDomainsOptions{
+		InstanceID: core.StringPtr(instanceID),
+	}
+}
+
+// SetInstanceID : Allow user to set InstanceID
+func (_options *ListDomainsOptions) SetInstanceID(instanceID string) *ListDomainsOptions {
+	_options.InstanceID = core.StringPtr(instanceID)
+	return _options
+}
+
+// SetLimit : Allow user to set Limit
+func (_options *ListDomainsOptions) SetLimit(limit int64) *ListDomainsOptions {
+	_options.Limit = core.Int64Ptr(limit)
+	return _options
+}
+
+// SetOffset : Allow user to set Offset
+func (_options *ListDomainsOptions) SetOffset(offset int64) *ListDomainsOptions {
+	_options.Offset = core.Int64Ptr(offset)
+	return _options
+}
+
+// SetSearch : Allow user to set Search
+func (_options *ListDomainsOptions) SetSearch(search string) *ListDomainsOptions {
+	_options.Search = core.StringPtr(search)
+	return _options
+}
+
+// SetHeaders : Allow user to set Headers
+func (options *ListDomainsOptions) SetHeaders(param map[string]string) *ListDomainsOptions {
+	options.Headers = param
+	return options
+}
+
 // ListIntegrationsOptions : The ListIntegrations options.
 type ListIntegrationsOptions struct {
 	// Unique identifier for IBM Cloud Event Notifications instance.
@@ -8629,6 +9944,294 @@ func UnmarshalMetrics(m map[string]json.RawMessage, result interface{}) (err err
 	err = core.UnmarshalModel(m, "metrics", &obj.Metrics, UnmarshalMetric)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "metrics-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// MetricsReportClick : A link click recorded for a notification.
+type MetricsReportClick struct {
+	// Clicked URL.
+	URL *string `json:"url,omitempty"`
+
+	// Time of the click.
+	ClickedAt *strfmt.DateTime `json:"clicked_at,omitempty"`
+}
+
+// UnmarshalMetricsReportClick unmarshals an instance of MetricsReportClick from the specified map of raw messages.
+func UnmarshalMetricsReportClick(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(MetricsReportClick)
+	err = core.UnmarshalPrimitive(m, "url", &obj.URL)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "clicked_at", &obj.ClickedAt)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "clicked_at-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// MetricsReportItem : Deliverability report record, one per notification and recipient.
+type MetricsReportItem struct {
+	// Time of the latest event.
+	Timestamp *strfmt.DateTime `json:"timestamp,omitempty"`
+
+	// Delivery status of an email metric.
+	Status *string `json:"status,omitempty"`
+
+	// Notification type.
+	NotificationType *string `json:"notification_type,omitempty"`
+
+	// Subscription ID.
+	SubscriptionID *string `json:"subscription_id,omitempty"`
+
+	// Notification ID.
+	NotificationID *string `json:"notification_id,omitempty"`
+
+	// Destination ID.
+	DestinationID *string `json:"destination_id,omitempty"`
+
+	// Topic ID.
+	TopicID *string `json:"topic_id,omitempty"`
+
+	// Source ID.
+	SourceID *string `json:"source_id,omitempty"`
+
+	// Template ID.
+	TemplateID *string `json:"template_id,omitempty"`
+
+	// Recipient email.
+	EmailAddress *string `json:"email_address,omitempty"`
+
+	// Sender email address.
+	EmailFrom *string `json:"email_from,omitempty"`
+
+	// Sender display name.
+	SenderName *string `json:"sender_name,omitempty"`
+
+	// Email subject.
+	Subject *string `json:"subject,omitempty"`
+
+	// Bounce or deferral reason, empty if none.
+	ErrorMessage *string `json:"error_message,omitempty"`
+
+	// Sending IP.
+	IPAddress *string `json:"ip_address,omitempty"`
+
+	// Sending domain.
+	Domain *string `json:"domain,omitempty"`
+
+	// SMTP username.
+	Username *string `json:"username,omitempty"`
+
+	// SMTP configuration ID.
+	SMTPConfigID *string `json:"smtp_config_id,omitempty"`
+
+	// Submitted timestamp.
+	Sent *strfmt.DateTime `json:"sent,omitempty"`
+
+	// Delivered timestamp.
+	Delivered *strfmt.DateTime `json:"delivered,omitempty"`
+
+	// Opened timestamp.
+	Opened *strfmt.DateTime `json:"opened,omitempty"`
+
+	// Bounced timestamp.
+	Bounced *strfmt.DateTime `json:"bounced,omitempty"`
+
+	// Deferred timestamp.
+	Deferred *strfmt.DateTime `json:"deferred,omitempty"`
+
+	// Link clicks.
+	Clicks []MetricsReportClick `json:"clicks,omitempty"`
+}
+
+// Constants associated with the MetricsReportItem.Status property.
+// Delivery status of an email metric.
+const (
+	MetricsReportItemStatusBouncedConst   = "bounced"
+	MetricsReportItemStatusClickedConst   = "clicked"
+	MetricsReportItemStatusDeferredConst  = "deferred"
+	MetricsReportItemStatusOpenedConst    = "opened"
+	MetricsReportItemStatusSubmittedConst = "submitted"
+	MetricsReportItemStatusSuccessConst   = "success"
+)
+
+// Constants associated with the MetricsReportItem.NotificationType property.
+// Notification type.
+const (
+	MetricsReportItemNotificationTypeSMTPCustomConst    = "smtp_custom"
+	MetricsReportItemNotificationTypeSMTPInterfaceConst = "smtp_interface"
+)
+
+// UnmarshalMetricsReportItem unmarshals an instance of MetricsReportItem from the specified map of raw messages.
+func UnmarshalMetricsReportItem(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(MetricsReportItem)
+	err = core.UnmarshalPrimitive(m, "timestamp", &obj.Timestamp)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "timestamp-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "status", &obj.Status)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "status-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "notification_type", &obj.NotificationType)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "notification_type-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "subscription_id", &obj.SubscriptionID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "subscription_id-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "notification_id", &obj.NotificationID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "notification_id-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "destination_id", &obj.DestinationID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "destination_id-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "topic_id", &obj.TopicID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "topic_id-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "source_id", &obj.SourceID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "source_id-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "template_id", &obj.TemplateID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "template_id-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "email_address", &obj.EmailAddress)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "email_address-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "email_from", &obj.EmailFrom)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "email_from-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "sender_name", &obj.SenderName)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "sender_name-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "subject", &obj.Subject)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "subject-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "error_message", &obj.ErrorMessage)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "error_message-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "ip_address", &obj.IPAddress)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "ip_address-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "domain", &obj.Domain)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "domain-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "username", &obj.Username)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "username-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "smtp_config_id", &obj.SMTPConfigID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "smtp_config_id-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "sent", &obj.Sent)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "sent-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "delivered", &obj.Delivered)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "delivered-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "opened", &obj.Opened)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "opened-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "bounced", &obj.Bounced)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "bounced-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "deferred", &obj.Deferred)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "deferred-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "clicks", &obj.Clicks, UnmarshalMetricsReportClick)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "clicks-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// MetricsReports : Payload describing a deliverability report, sorted by timestamp descending.
+type MetricsReports struct {
+	// array of report records.
+	Metrics []MetricsReportItem `json:"metrics" validate:"required"`
+
+	// total number of report records.
+	TotalCount *int64 `json:"total_count" validate:"required"`
+
+	// Current offset.
+	Offset *int64 `json:"offset" validate:"required"`
+
+	// limit to show report records.
+	Limit *int64 `json:"limit" validate:"required"`
+}
+
+// UnmarshalMetricsReports unmarshals an instance of MetricsReports from the specified map of raw messages.
+func UnmarshalMetricsReports(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(MetricsReports)
+	err = core.UnmarshalModel(m, "metrics", &obj.Metrics, UnmarshalMetricsReportItem)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "metrics-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "total_count", &obj.TotalCount)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "total_count-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "offset", &obj.Offset)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "offset-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "limit", &obj.Limit)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "limit-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -9753,6 +11356,9 @@ type SMTPConfiguration struct {
 	// Domain Name.
 	Domain *string `json:"domain" validate:"required"`
 
+	// Domain ID from the Domains API. Not returned for SMTP configurations created before domain IDs were introduced.
+	DomainID *string `json:"domain_id,omitempty"`
+
 	// Payload describing a SMTP configuration.
 	Config *SMTPConfig `json:"config" validate:"required"`
 
@@ -9781,6 +11387,11 @@ func UnmarshalSMTPConfiguration(m map[string]json.RawMessage, result interface{}
 	err = core.UnmarshalPrimitive(m, "domain", &obj.Domain)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "domain-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "domain_id", &obj.DomainID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "domain_id-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "config", &obj.Config, UnmarshalSMTPConfig)
@@ -9898,6 +11509,9 @@ type SMTPCreateResponse struct {
 	// Domain Name.
 	Domain *string `json:"domain" validate:"required"`
 
+	// Domain ID from the Domains API.
+	DomainID *string `json:"domain_id" validate:"required"`
+
 	// Payload describing a SMTP configuration.
 	Config *SMTPConfig `json:"config" validate:"required"`
 
@@ -9926,6 +11540,11 @@ func UnmarshalSMTPCreateResponse(m map[string]json.RawMessage, result interface{
 	err = core.UnmarshalPrimitive(m, "domain", &obj.Domain)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "domain-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "domain_id", &obj.DomainID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "domain_id-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "config", &obj.Config, UnmarshalSMTPConfig)
@@ -12799,6 +14418,54 @@ func (options *UpdateDestinationOptions) SetHeaders(param map[string]string) *Up
 	return options
 }
 
+// UpdateDomainOptions : The UpdateDomain options.
+type UpdateDomainOptions struct {
+	// Unique identifier for IBM Cloud Event Notifications instance.
+	InstanceID *string `json:"instance_id" validate:"required,ne="`
+
+	// Unique identifier for Domain.
+	ID *string `json:"id" validate:"required,ne="`
+
+	// Description of the Domain.
+	Description *string `json:"description" validate:"required"`
+
+	// Allows users to set headers on API requests
+	Headers map[string]string
+}
+
+// NewUpdateDomainOptions : Instantiate UpdateDomainOptions
+func (*EventNotificationsV1) NewUpdateDomainOptions(instanceID string, id string, description string) *UpdateDomainOptions {
+	return &UpdateDomainOptions{
+		InstanceID:  core.StringPtr(instanceID),
+		ID:          core.StringPtr(id),
+		Description: core.StringPtr(description),
+	}
+}
+
+// SetInstanceID : Allow user to set InstanceID
+func (_options *UpdateDomainOptions) SetInstanceID(instanceID string) *UpdateDomainOptions {
+	_options.InstanceID = core.StringPtr(instanceID)
+	return _options
+}
+
+// SetID : Allow user to set ID
+func (_options *UpdateDomainOptions) SetID(id string) *UpdateDomainOptions {
+	_options.ID = core.StringPtr(id)
+	return _options
+}
+
+// SetDescription : Allow user to set Description
+func (_options *UpdateDomainOptions) SetDescription(description string) *UpdateDomainOptions {
+	_options.Description = core.StringPtr(description)
+	return _options
+}
+
+// SetHeaders : Allow user to set Headers
+func (options *UpdateDomainOptions) SetHeaders(param map[string]string) *UpdateDomainOptions {
+	options.Headers = param
+	return options
+}
+
 // UpdateEmailSandboxDestinationOptions : The UpdateEmailSandboxDestination options.
 type UpdateEmailSandboxDestinationOptions struct {
 	// Unique identifier for IBM Cloud Event Notifications instance.
@@ -13220,6 +14887,44 @@ func UnmarshalVerificationResponse(m map[string]json.RawMessage, result interfac
 	return
 }
 
+// VerifyDomainOptions : The VerifyDomain options.
+type VerifyDomainOptions struct {
+	// Unique identifier for IBM Cloud Event Notifications instance.
+	InstanceID *string `json:"instance_id" validate:"required,ne="`
+
+	// Unique identifier for Domain.
+	ID *string `json:"id" validate:"required,ne="`
+
+	// Allows users to set headers on API requests
+	Headers map[string]string
+}
+
+// NewVerifyDomainOptions : Instantiate VerifyDomainOptions
+func (*EventNotificationsV1) NewVerifyDomainOptions(instanceID string, id string) *VerifyDomainOptions {
+	return &VerifyDomainOptions{
+		InstanceID: core.StringPtr(instanceID),
+		ID:         core.StringPtr(id),
+	}
+}
+
+// SetInstanceID : Allow user to set InstanceID
+func (_options *VerifyDomainOptions) SetInstanceID(instanceID string) *VerifyDomainOptions {
+	_options.InstanceID = core.StringPtr(instanceID)
+	return _options
+}
+
+// SetID : Allow user to set ID
+func (_options *VerifyDomainOptions) SetID(id string) *VerifyDomainOptions {
+	_options.ID = core.StringPtr(id)
+	return _options
+}
+
+// SetHeaders : Allow user to set Headers
+func (options *VerifyDomainOptions) SetHeaders(param map[string]string) *VerifyDomainOptions {
+	options.Headers = param
+	return options
+}
+
 // DestinationConfigOneOfAppConfigurationDestinationConfig : Payload describing a App Configuration destination configuration.
 // This model "extends" DestinationConfigOneOf
 type DestinationConfigOneOfAppConfigurationDestinationConfig struct {
@@ -13445,29 +15150,21 @@ func UnmarshalDestinationConfigOneOfCodeEngineDestinationConfig(m map[string]jso
 	return
 }
 
-// DestinationConfigOneOfCustomDomainEmailDestinationConfig : Payload describing a custom Domain Email destination configuration.
+// DestinationConfigOneOfCustomDomainEmailDestinationConfig : Payload describing a custom Domain Email destination configuration. In a request, pass either domain or domain_id,
+// but not both. The response includes both.
 // This model "extends" DestinationConfigOneOf
 type DestinationConfigOneOfCustomDomainEmailDestinationConfig struct {
-	// Email Domain.
-	Domain *string `json:"domain" validate:"required"`
+	// Email Domain. In a request, pass either domain or domain_id, but not both.
+	Domain *string `json:"domain,omitempty"`
+
+	// Domain ID. In a request, pass either domain_id or domain, but not both.
+	DomainID *string `json:"domain_id,omitempty"`
 
 	// The DKIM attributes.
 	Dkim *DkimAttributes `json:"dkim,omitempty"`
 
 	// The SPF attributes.
 	Spf *SpfAttributes `json:"spf,omitempty"`
-}
-
-// NewDestinationConfigOneOfCustomDomainEmailDestinationConfig : Instantiate DestinationConfigOneOfCustomDomainEmailDestinationConfig (Generic Model Constructor)
-func (*EventNotificationsV1) NewDestinationConfigOneOfCustomDomainEmailDestinationConfig(domain string) (_model *DestinationConfigOneOfCustomDomainEmailDestinationConfig, err error) {
-	_model = &DestinationConfigOneOfCustomDomainEmailDestinationConfig{
-		Domain: core.StringPtr(domain),
-	}
-	err = core.ValidateStruct(_model, "required parameters")
-	if err != nil {
-		err = core.SDKErrorf(err, "", "model-missing-required", common.GetComponentInfo())
-	}
-	return
 }
 
 func (*DestinationConfigOneOfCustomDomainEmailDestinationConfig) isaDestinationConfigOneOf() bool {
@@ -13480,6 +15177,11 @@ func UnmarshalDestinationConfigOneOfCustomDomainEmailDestinationConfig(m map[str
 	err = core.UnmarshalPrimitive(m, "domain", &obj.Domain)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "domain-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "domain_id", &obj.DomainID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "domain_id-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "dkim", &obj.Dkim, UnmarshalDkimAttributes)

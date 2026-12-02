@@ -179,11 +179,20 @@ SDK Methods to consume
   - [Delete SMTP User](#delete-smtp-user)
   - [Delete SMTP Configuration](#delete-smtp-user)
   - [Verify SMTP](#verify-smtp)
+- [Domains](#domains)
+  - [Create Domain](#create-domain)
+  - [Verify Domain](#verify-domain)
+  - [List Domains](#list-domains)
+  - [Get Domain](#get-domain)
+  - [Update Domain](#update-domain)
+  - [Delete Domain](#delete-domain)
 - [Metrics](#Metrics)
   - [Get Metrics With Destination Type](#get-metrics)
   - [Get Metrics With SMTP Config ID](#get-metrics)
   - [Get Bounce Metrics With Destination Type](#get-bounce-metrics)
   - [Get Bounce Metrics With SMTP Config ID](#get-bounce-metrics)
+  - [Get Metrics Reports With Destination Type](#get-metrics-reports-with-destination-type)
+  - [Get Metrics Reports With SMTP Config ID](#get-metrics-reports-with-smtp-config-id)
 - [Send Notifications](#send-notifications)
 
 ## Source
@@ -1492,6 +1501,84 @@ verifySMTP, response, err := eventNotificationsService.UpdateVerifySMTP(updateVe
 
 supported verification types are dkim,spf and en_authorization.
 
+## Domains
+
+Manage sending domains and verify their DKIM and SPF DNS records.
+
+### Create Domain
+
+```go
+createDomainOptions := &eventnotificationsv1.CreateDomainOptions{
+	InstanceID:  core.StringPtr(<instance-id>),
+	Domain:      core.StringPtr(<domain-name>),
+	Description: core.StringPtr(<description>),
+}
+
+domainResponse, response, err := eventNotificationsService.CreateDomain(createDomainOptions)
+```
+
+The response contains the domain `ID`, the `DkimConfig` and `SpfConfig` DNS records to configure, and the `DkimVerification`, `SpfVerification` and `EnAuthVerification` statuses.
+
+### Verify Domain
+
+After adding the DNS records returned by Create Domain, trigger verification.
+
+```go
+verifyDomainOptions := &eventnotificationsv1.VerifyDomainOptions{
+	InstanceID: core.StringPtr(<instance-id>),
+	ID:         core.StringPtr(<domain-id>),
+}
+
+domainVerification, response, err := eventNotificationsService.VerifyDomain(verifyDomainOptions)
+```
+
+### List Domains
+
+```go
+listDomainsOptions := &eventnotificationsv1.ListDomainsOptions{
+	InstanceID: core.StringPtr(<instance-id>),
+	Limit:      core.Int64Ptr(10),
+	Offset:     core.Int64Ptr(0),
+	Search:     core.StringPtr(<search-string>),
+}
+
+domainsList, response, err := eventNotificationsService.ListDomains(listDomainsOptions)
+```
+
+### Get Domain
+
+```go
+getDomainOptions := &eventnotificationsv1.GetDomainOptions{
+	InstanceID: core.StringPtr(<instance-id>),
+	ID:         core.StringPtr(<domain-id>),
+}
+
+domainResponse, response, err := eventNotificationsService.GetDomain(getDomainOptions)
+```
+
+### Update Domain
+
+```go
+updateDomainOptions := &eventnotificationsv1.UpdateDomainOptions{
+	InstanceID:  core.StringPtr(<instance-id>),
+	ID:          core.StringPtr(<domain-id>),
+	Description: core.StringPtr(<description>),
+}
+
+domainResponse, response, err := eventNotificationsService.UpdateDomain(updateDomainOptions)
+```
+
+### Delete Domain
+
+```go
+deleteDomainOptions := &eventnotificationsv1.DeleteDomainOptions{
+	InstanceID: core.StringPtr(<instance-id>),
+	ID:         core.StringPtr(<domain-id>),
+}
+
+response, err := eventNotificationsService.DeleteDomain(deleteDomainOptions)
+```
+
 ## Metrics
 
 ### Get Metrics With Destination Type
@@ -1563,6 +1650,53 @@ getBounceMetricsOptions := &eventnotificationsv1.GetBounceMetricsOptions{
 
 bouncemetrics, response, err := eventNotificationsService.GetBounceMetrics(getBounceMetricsOptions)
 ```
+
+### Get Metrics Reports With Destination Type
+
+Returns paginated, record-level email delivery reports. `Gte` and `Lte` are required. `DestinationID`, `SourceID`, `TopicID`, `TemplateID`, `SMTPConfigID`, `Domain` and `Username` accept multiple values.
+
+```go
+getMetricsReportsOptions := &eventnotificationsv1.GetMetricsReportsOptions{
+	InstanceID:      core.StringPtr(<instance-id>),
+	DestinationType: core.StringPtr("smtp_custom"),
+	Gte:             core.StringPtr(<gte-timestamp>),
+	Lte:             core.StringPtr(<lte-timestamp>),
+	EmailTo:         core.StringPtr(<email-to>),
+	DestinationID:   []string{<destination-id>},
+	SubscriptionID:  core.StringPtr(<subscription-id>),
+	SourceID:        []string{<source-id>},
+	NotificationID:  core.StringPtr(<notification-id>),
+	Subject:         core.StringPtr(<subject>),
+	Limit:           core.Int64Ptr(10),
+	Offset:          core.Int64Ptr(0),
+}
+
+metricsReports, response, err := eventNotificationsService.GetMetricsReports(getMetricsReportsOptions)
+```
+
+### Get Metrics Reports With SMTP Config ID
+
+`SMTPConfigID` is not allowed together with `DestinationType` `smtp_custom`.
+
+```go
+getMetricsReportsOptions := &eventnotificationsv1.GetMetricsReportsOptions{
+	InstanceID:     core.StringPtr(<instance-id>),
+	Gte:            core.StringPtr(<gte-timestamp>),
+	Lte:            core.StringPtr(<lte-timestamp>),
+	SMTPConfigID:   []string{<smtp-Config-id>},
+	EmailTo:        core.StringPtr(<email-to>),
+	SubscriptionID: core.StringPtr(<subscription-id>),
+	SourceID:       []string{<source-id>},
+	NotificationID: core.StringPtr(<notification-id>),
+	Subject:        core.StringPtr(<subject>),
+	Limit:          core.Int64Ptr(10),
+	Offset:         core.Int64Ptr(0),
+}
+
+metricsReports, response, err := eventNotificationsService.GetMetricsReports(getMetricsReportsOptions)
+```
+
+Additional optional filters: `TopicID`, `TemplateID`, `Domain`, `Username` (all `[]string`), `EmailFrom` and `Status` (`bounced`, `clicked`, `deferred`, `opened`, `submitted` or `success`).
 
 
 ## Send Notifications
