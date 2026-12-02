@@ -1,3 +1,15 @@
+# [0.26.0](https://github.com/IBM/event-notifications-go-admin-sdk/compare/v0.25.0...v0.26.0) (2026-12-02)
+
+
+### Bug Fixes
+
+* "workflow permission fix" ([#89](https://github.com/IBM/event-notifications-go-admin-sdk/issues/89)) ([5511086](https://github.com/IBM/event-notifications-go-admin-sdk/commit/5511086bbdbedaf078117184ac7517452f43b5ee))
+
+
+### Features
+
+* Support for Domain and Metrics Report APIs ([#87](https://github.com/IBM/event-notifications-go-admin-sdk/issues/87)) ([2268c1c](https://github.com/IBM/event-notifications-go-admin-sdk/commit/2268c1c8a1a67dea9d12dce4cd608619da44d628))
+
 # [0.25.0](https://github.com/IBM/event-notifications-go-admin-sdk/compare/v0.24.1...v0.25.0) (2026-09-17)
 
 
