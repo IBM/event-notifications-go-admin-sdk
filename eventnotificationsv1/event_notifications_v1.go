@@ -2181,8 +2181,8 @@ func (eventNotifications *EventNotificationsV1) UpdateDestinationWithContext(ctx
 		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
-	if (updateDestinationOptions.Name == nil) && (updateDestinationOptions.Description == nil) && (updateDestinationOptions.CollectFailedEvents == nil) && (updateDestinationOptions.Config == nil) && (updateDestinationOptions.Certificate == nil) && (updateDestinationOptions.Icon16x16 == nil) && (updateDestinationOptions.Icon16x162x == nil) && (updateDestinationOptions.Icon32x32 == nil) && (updateDestinationOptions.Icon32x322x == nil) && (updateDestinationOptions.Icon128x128 == nil) && (updateDestinationOptions.Icon128x1282x == nil) {
-		err = core.SDKErrorf(nil, "at least one of name, description, collectFailedEvents, config, certificate, icon16x16, icon16x162x, icon32x32, icon32x322x, icon128x128, or icon128x1282x must be supplied", "condition-not-met", common.GetComponentInfo())
+	if (updateDestinationOptions.Name == nil) && (updateDestinationOptions.Description == nil) && (updateDestinationOptions.CollectFailedEvents == nil) && (updateDestinationOptions.Config == nil) && (updateDestinationOptions.Certificate == nil) && (updateDestinationOptions.Icon16x16 == nil) && (updateDestinationOptions.Icon16x162x == nil) && (updateDestinationOptions.Icon32x32 == nil) && (updateDestinationOptions.Icon32x322x == nil) && (updateDestinationOptions.Icon128x128 == nil) && (updateDestinationOptions.Icon128x1282x == nil) && (updateDestinationOptions.PoolID == nil) {
+		err = core.SDKErrorf(nil, "at least one of name, description, collectFailedEvents, config, certificate, icon16x16, icon16x162x, icon32x32, icon32x322x, icon128x128, icon128x1282x, or poolID must be supplied", "condition-not-met", common.GetComponentInfo())
 		return
 	}
 
@@ -2223,32 +2223,35 @@ func (eventNotifications *EventNotificationsV1) UpdateDestinationWithContext(ctx
 		builder.AddFormData("config", "", "application/json", updateDestinationOptions.Config)
 	}
 	if updateDestinationOptions.Certificate != nil {
-		builder.AddFormData("certificate", "",
+		builder.AddFormData("certificate", "filename",
 			core.StringNilMapper(updateDestinationOptions.CertificateContentType), updateDestinationOptions.Certificate)
 	}
 	if updateDestinationOptions.Icon16x16 != nil {
-		builder.AddFormData("icon_16x16", "",
+		builder.AddFormData("icon_16x16", "filename",
 			core.StringNilMapper(updateDestinationOptions.Icon16x16ContentType), updateDestinationOptions.Icon16x16)
 	}
 	if updateDestinationOptions.Icon16x162x != nil {
-		builder.AddFormData("icon_16x16_2x", "",
+		builder.AddFormData("icon_16x16_2x", "filename",
 			core.StringNilMapper(updateDestinationOptions.Icon16x162xContentType), updateDestinationOptions.Icon16x162x)
 	}
 	if updateDestinationOptions.Icon32x32 != nil {
-		builder.AddFormData("icon_32x32", "",
+		builder.AddFormData("icon_32x32", "filename",
 			core.StringNilMapper(updateDestinationOptions.Icon32x32ContentType), updateDestinationOptions.Icon32x32)
 	}
 	if updateDestinationOptions.Icon32x322x != nil {
-		builder.AddFormData("icon_32x32_2x", "",
+		builder.AddFormData("icon_32x32_2x", "filename",
 			core.StringNilMapper(updateDestinationOptions.Icon32x322xContentType), updateDestinationOptions.Icon32x322x)
 	}
 	if updateDestinationOptions.Icon128x128 != nil {
-		builder.AddFormData("icon_128x128", "",
+		builder.AddFormData("icon_128x128", "filename",
 			core.StringNilMapper(updateDestinationOptions.Icon128x128ContentType), updateDestinationOptions.Icon128x128)
 	}
 	if updateDestinationOptions.Icon128x1282x != nil {
-		builder.AddFormData("icon_128x128_2x", "",
+		builder.AddFormData("icon_128x128_2x", "filename",
 			core.StringNilMapper(updateDestinationOptions.Icon128x1282xContentType), updateDestinationOptions.Icon128x1282x)
+	}
+	if updateDestinationOptions.PoolID != nil {
+		builder.AddFormData("pool_id", "", "", fmt.Sprint(*updateDestinationOptions.PoolID))
 	}
 
 	request, err := builder.Build()
@@ -4029,6 +4032,9 @@ func (eventNotifications *EventNotificationsV1) UpdateSMTPConfigurationWithConte
 	if updateSMTPConfigurationOptions.Description != nil {
 		body["description"] = updateSMTPConfigurationOptions.Description
 	}
+	if updateSMTPConfigurationOptions.PoolID != nil {
+		body["pool_id"] = updateSMTPConfigurationOptions.PoolID
+	}
 	_, err = builder.SetBodyContentJSON(body)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "set-json-body-error", common.GetComponentInfo())
@@ -4888,6 +4894,9 @@ func (eventNotifications *EventNotificationsV1) UpdateDomainWithContext(ctx cont
 	if updateDomainOptions.Description != nil {
 		body["description"] = updateDomainOptions.Description
 	}
+	if updateDomainOptions.PoolID != nil {
+		body["pool_id"] = updateDomainOptions.PoolID
+	}
 	_, err = builder.SetBodyContentJSON(body)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "set-json-body-error", common.GetComponentInfo())
@@ -4988,8 +4997,610 @@ func (eventNotifications *EventNotificationsV1) VerifyDomainWithContext(ctx cont
 
 	return
 }
+
+// CreateIps : Create dedicated IPs
+// Create dedicated IPs for the instance.
+func (eventNotifications *EventNotificationsV1) CreateIps(createIpsOptions *CreateIpsOptions) (result *IPList, response *core.DetailedResponse, err error) {
+	result, response, err = eventNotifications.CreateIpsWithContext(context.Background(), createIpsOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
+}
+
+// CreateIpsWithContext is an alternate form of the CreateIps method which supports a Context parameter
+func (eventNotifications *EventNotificationsV1) CreateIpsWithContext(ctx context.Context, createIpsOptions *CreateIpsOptions) (result *IPList, response *core.DetailedResponse, err error) {
+	err = core.ValidateNotNil(createIpsOptions, "createIpsOptions cannot be nil")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
+		return
+	}
+	err = core.ValidateStruct(createIpsOptions, "createIpsOptions")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
+		return
+	}
+
+	pathParamsMap := map[string]string{
+		"instance_id": *createIpsOptions.InstanceID,
+	}
+
+	builder := core.NewRequestBuilder(core.POST)
+	builder = builder.WithContext(ctx)
+	builder.EnableGzipCompression = eventNotifications.GetEnableGzipCompression()
+	_, err = builder.ResolveRequestURL(eventNotifications.Service.Options.URL, `/v1/instances/{instance_id}/ips`, pathParamsMap)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
+		return
+	}
+
+	for headerName, headerValue := range createIpsOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	sdkHeaders := common.GetSdkHeaders("event_notifications", "V1", "CreateIps")
+	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+	builder.AddHeader("Accept", "application/json")
+	builder.AddHeader("Content-Type", "application/json")
+
+	body := make(map[string]interface{})
+	if createIpsOptions.Count != nil {
+		body["count"] = createIpsOptions.Count
+	}
+	if createIpsOptions.PoolID != nil {
+		body["pool_id"] = createIpsOptions.PoolID
+	}
+	_, err = builder.SetBodyContentJSON(body)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "set-json-body-error", common.GetComponentInfo())
+		return
+	}
+
+	request, err := builder.Build()
+	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
+		return
+	}
+
+	var rawResponse map[string]json.RawMessage
+	response, err = eventNotifications.Service.Request(request, &rawResponse)
+	if err != nil {
+		core.EnrichHTTPProblem(err, "create_ips", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
+		return
+	}
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalIPList)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
+	}
+
+	return
+}
+
+// ListIps : List dedicated IPs
+// List all dedicated IPs of the instance.
+func (eventNotifications *EventNotificationsV1) ListIps(listIpsOptions *ListIpsOptions) (result *IPList, response *core.DetailedResponse, err error) {
+	result, response, err = eventNotifications.ListIpsWithContext(context.Background(), listIpsOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
+}
+
+// ListIpsWithContext is an alternate form of the ListIps method which supports a Context parameter
+func (eventNotifications *EventNotificationsV1) ListIpsWithContext(ctx context.Context, listIpsOptions *ListIpsOptions) (result *IPList, response *core.DetailedResponse, err error) {
+	err = core.ValidateNotNil(listIpsOptions, "listIpsOptions cannot be nil")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
+		return
+	}
+	err = core.ValidateStruct(listIpsOptions, "listIpsOptions")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
+		return
+	}
+
+	pathParamsMap := map[string]string{
+		"instance_id": *listIpsOptions.InstanceID,
+	}
+
+	builder := core.NewRequestBuilder(core.GET)
+	builder = builder.WithContext(ctx)
+	builder.EnableGzipCompression = eventNotifications.GetEnableGzipCompression()
+	_, err = builder.ResolveRequestURL(eventNotifications.Service.Options.URL, `/v1/instances/{instance_id}/ips`, pathParamsMap)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
+		return
+	}
+
+	for headerName, headerValue := range listIpsOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	sdkHeaders := common.GetSdkHeaders("event_notifications", "V1", "ListIps")
+	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+	builder.AddHeader("Accept", "application/json")
+
+	request, err := builder.Build()
+	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
+		return
+	}
+
+	var rawResponse map[string]json.RawMessage
+	response, err = eventNotifications.Service.Request(request, &rawResponse)
+	if err != nil {
+		core.EnrichHTTPProblem(err, "list_ips", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
+		return
+	}
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalIPList)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
+	}
+
+	return
+}
+
+// UpdateIP : Update a dedicated IP
+// Update the pool of a dedicated IP.
+func (eventNotifications *EventNotificationsV1) UpdateIP(updateIPOptions *UpdateIPOptions) (result *IPResponse, response *core.DetailedResponse, err error) {
+	result, response, err = eventNotifications.UpdateIPWithContext(context.Background(), updateIPOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
+}
+
+// UpdateIPWithContext is an alternate form of the UpdateIP method which supports a Context parameter
+func (eventNotifications *EventNotificationsV1) UpdateIPWithContext(ctx context.Context, updateIPOptions *UpdateIPOptions) (result *IPResponse, response *core.DetailedResponse, err error) {
+	err = core.ValidateNotNil(updateIPOptions, "updateIPOptions cannot be nil")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
+		return
+	}
+	err = core.ValidateStruct(updateIPOptions, "updateIPOptions")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
+		return
+	}
+
+	pathParamsMap := map[string]string{
+		"instance_id": *updateIPOptions.InstanceID,
+		"ip":          *updateIPOptions.IP,
+	}
+
+	builder := core.NewRequestBuilder(core.PATCH)
+	builder = builder.WithContext(ctx)
+	builder.EnableGzipCompression = eventNotifications.GetEnableGzipCompression()
+	_, err = builder.ResolveRequestURL(eventNotifications.Service.Options.URL, `/v1/instances/{instance_id}/ips/{ip}`, pathParamsMap)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
+		return
+	}
+
+	for headerName, headerValue := range updateIPOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	sdkHeaders := common.GetSdkHeaders("event_notifications", "V1", "UpdateIP")
+	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+	builder.AddHeader("Accept", "application/json")
+	builder.AddHeader("Content-Type", "application/json")
+
+	body := make(map[string]interface{})
+	if updateIPOptions.PoolID != nil {
+		body["pool_id"] = updateIPOptions.PoolID
+	}
+	_, err = builder.SetBodyContentJSON(body)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "set-json-body-error", common.GetComponentInfo())
+		return
+	}
+
+	request, err := builder.Build()
+	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
+		return
+	}
+
+	var rawResponse map[string]json.RawMessage
+	response, err = eventNotifications.Service.Request(request, &rawResponse)
+	if err != nil {
+		core.EnrichHTTPProblem(err, "update_ip", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
+		return
+	}
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalIPResponse)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
+	}
+
+	return
+}
+
+// CreatePool : Create an IP pool
+// Create an IP pool for the instance.
+func (eventNotifications *EventNotificationsV1) CreatePool(createPoolOptions *CreatePoolOptions) (result *PoolResponse, response *core.DetailedResponse, err error) {
+	result, response, err = eventNotifications.CreatePoolWithContext(context.Background(), createPoolOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
+}
+
+// CreatePoolWithContext is an alternate form of the CreatePool method which supports a Context parameter
+func (eventNotifications *EventNotificationsV1) CreatePoolWithContext(ctx context.Context, createPoolOptions *CreatePoolOptions) (result *PoolResponse, response *core.DetailedResponse, err error) {
+	err = core.ValidateNotNil(createPoolOptions, "createPoolOptions cannot be nil")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
+		return
+	}
+	err = core.ValidateStruct(createPoolOptions, "createPoolOptions")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
+		return
+	}
+
+	pathParamsMap := map[string]string{
+		"instance_id": *createPoolOptions.InstanceID,
+	}
+
+	builder := core.NewRequestBuilder(core.POST)
+	builder = builder.WithContext(ctx)
+	builder.EnableGzipCompression = eventNotifications.GetEnableGzipCompression()
+	_, err = builder.ResolveRequestURL(eventNotifications.Service.Options.URL, `/v1/instances/{instance_id}/pools`, pathParamsMap)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
+		return
+	}
+
+	for headerName, headerValue := range createPoolOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	sdkHeaders := common.GetSdkHeaders("event_notifications", "V1", "CreatePool")
+	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+	builder.AddHeader("Accept", "application/json")
+	builder.AddHeader("Content-Type", "application/json")
+
+	body := make(map[string]interface{})
+	if createPoolOptions.Name != nil {
+		body["name"] = createPoolOptions.Name
+	}
+	if createPoolOptions.Description != nil {
+		body["description"] = createPoolOptions.Description
+	}
+	if createPoolOptions.Tags != nil {
+		body["tags"] = createPoolOptions.Tags
+	}
+	_, err = builder.SetBodyContentJSON(body)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "set-json-body-error", common.GetComponentInfo())
+		return
+	}
+
+	request, err := builder.Build()
+	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
+		return
+	}
+
+	var rawResponse map[string]json.RawMessage
+	response, err = eventNotifications.Service.Request(request, &rawResponse)
+	if err != nil {
+		core.EnrichHTTPProblem(err, "create_pool", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
+		return
+	}
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalPoolResponse)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
+	}
+
+	return
+}
+
+// ListPools : List IP pools
+// List all IP pools of the instance.
+func (eventNotifications *EventNotificationsV1) ListPools(listPoolsOptions *ListPoolsOptions) (result *PoolList, response *core.DetailedResponse, err error) {
+	result, response, err = eventNotifications.ListPoolsWithContext(context.Background(), listPoolsOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
+}
+
+// ListPoolsWithContext is an alternate form of the ListPools method which supports a Context parameter
+func (eventNotifications *EventNotificationsV1) ListPoolsWithContext(ctx context.Context, listPoolsOptions *ListPoolsOptions) (result *PoolList, response *core.DetailedResponse, err error) {
+	err = core.ValidateNotNil(listPoolsOptions, "listPoolsOptions cannot be nil")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
+		return
+	}
+	err = core.ValidateStruct(listPoolsOptions, "listPoolsOptions")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
+		return
+	}
+
+	pathParamsMap := map[string]string{
+		"instance_id": *listPoolsOptions.InstanceID,
+	}
+
+	builder := core.NewRequestBuilder(core.GET)
+	builder = builder.WithContext(ctx)
+	builder.EnableGzipCompression = eventNotifications.GetEnableGzipCompression()
+	_, err = builder.ResolveRequestURL(eventNotifications.Service.Options.URL, `/v1/instances/{instance_id}/pools`, pathParamsMap)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
+		return
+	}
+
+	for headerName, headerValue := range listPoolsOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	sdkHeaders := common.GetSdkHeaders("event_notifications", "V1", "ListPools")
+	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+	builder.AddHeader("Accept", "application/json")
+
+	request, err := builder.Build()
+	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
+		return
+	}
+
+	var rawResponse map[string]json.RawMessage
+	response, err = eventNotifications.Service.Request(request, &rawResponse)
+	if err != nil {
+		core.EnrichHTTPProblem(err, "list_pools", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
+		return
+	}
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalPoolList)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
+	}
+
+	return
+}
+
+// UpdatePool : Update an IP pool
+// Update an IP pool.
+func (eventNotifications *EventNotificationsV1) UpdatePool(updatePoolOptions *UpdatePoolOptions) (result *PoolUpdateResponse, response *core.DetailedResponse, err error) {
+	result, response, err = eventNotifications.UpdatePoolWithContext(context.Background(), updatePoolOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
+}
+
+// UpdatePoolWithContext is an alternate form of the UpdatePool method which supports a Context parameter
+func (eventNotifications *EventNotificationsV1) UpdatePoolWithContext(ctx context.Context, updatePoolOptions *UpdatePoolOptions) (result *PoolUpdateResponse, response *core.DetailedResponse, err error) {
+	err = core.ValidateNotNil(updatePoolOptions, "updatePoolOptions cannot be nil")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
+		return
+	}
+	err = core.ValidateStruct(updatePoolOptions, "updatePoolOptions")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
+		return
+	}
+
+	pathParamsMap := map[string]string{
+		"instance_id": *updatePoolOptions.InstanceID,
+		"pool_id":     *updatePoolOptions.PoolID,
+	}
+
+	builder := core.NewRequestBuilder(core.PUT)
+	builder = builder.WithContext(ctx)
+	builder.EnableGzipCompression = eventNotifications.GetEnableGzipCompression()
+	_, err = builder.ResolveRequestURL(eventNotifications.Service.Options.URL, `/v1/instances/{instance_id}/pools/{pool_id}`, pathParamsMap)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
+		return
+	}
+
+	for headerName, headerValue := range updatePoolOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	sdkHeaders := common.GetSdkHeaders("event_notifications", "V1", "UpdatePool")
+	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+	builder.AddHeader("Accept", "application/json")
+	builder.AddHeader("Content-Type", "application/json")
+
+	body := make(map[string]interface{})
+	if updatePoolOptions.Name != nil {
+		body["name"] = updatePoolOptions.Name
+	}
+	if updatePoolOptions.Description != nil {
+		body["description"] = updatePoolOptions.Description
+	}
+	if updatePoolOptions.Tags != nil {
+		body["tags"] = updatePoolOptions.Tags
+	}
+	if updatePoolOptions.Ips != nil {
+		body["ips"] = updatePoolOptions.Ips
+	}
+	_, err = builder.SetBodyContentJSON(body)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "set-json-body-error", common.GetComponentInfo())
+		return
+	}
+
+	request, err := builder.Build()
+	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
+		return
+	}
+
+	var rawResponse map[string]json.RawMessage
+	response, err = eventNotifications.Service.Request(request, &rawResponse)
+	if err != nil {
+		core.EnrichHTTPProblem(err, "update_pool", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
+		return
+	}
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalPoolUpdateResponse)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
+	}
+
+	return
+}
+
+// DeletePool : Delete an IP pool
+// Delete an IP pool.
+func (eventNotifications *EventNotificationsV1) DeletePool(deletePoolOptions *DeletePoolOptions) (response *core.DetailedResponse, err error) {
+	response, err = eventNotifications.DeletePoolWithContext(context.Background(), deletePoolOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
+}
+
+// DeletePoolWithContext is an alternate form of the DeletePool method which supports a Context parameter
+func (eventNotifications *EventNotificationsV1) DeletePoolWithContext(ctx context.Context, deletePoolOptions *DeletePoolOptions) (response *core.DetailedResponse, err error) {
+	err = core.ValidateNotNil(deletePoolOptions, "deletePoolOptions cannot be nil")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
+		return
+	}
+	err = core.ValidateStruct(deletePoolOptions, "deletePoolOptions")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
+		return
+	}
+
+	pathParamsMap := map[string]string{
+		"instance_id": *deletePoolOptions.InstanceID,
+		"pool_id":     *deletePoolOptions.PoolID,
+	}
+
+	builder := core.NewRequestBuilder(core.DELETE)
+	builder = builder.WithContext(ctx)
+	builder.EnableGzipCompression = eventNotifications.GetEnableGzipCompression()
+	_, err = builder.ResolveRequestURL(eventNotifications.Service.Options.URL, `/v1/instances/{instance_id}/pools/{pool_id}`, pathParamsMap)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
+		return
+	}
+
+	for headerName, headerValue := range deletePoolOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	sdkHeaders := common.GetSdkHeaders("event_notifications", "V1", "DeletePool")
+	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	request, err := builder.Build()
+	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
+		return
+	}
+
+	response, err = eventNotifications.Service.Request(request, nil)
+	if err != nil {
+		core.EnrichHTTPProblem(err, "delete_pool", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
+		return
+	}
+
+	return
+}
 func getServiceComponentInfo() *core.ProblemComponent {
 	return core.NewProblemComponent(DefaultServiceName, "1.0")
+}
+
+// ApNsBody : Payload describing a notification APNs body. Value should be stringified.
+type ApNsBody struct {
+
+	// Allows users to set arbitrary properties
+	additionalProperties map[string]interface{}
+}
+
+// SetProperty allows the user to set an arbitrary property on an instance of ApNsBody
+func (o *ApNsBody) SetProperty(key string, value interface{}) {
+	if o.additionalProperties == nil {
+		o.additionalProperties = make(map[string]interface{})
+	}
+	o.additionalProperties[key] = value
+}
+
+// SetProperties allows the user to set a map of arbitrary properties on an instance of ApNsBody
+func (o *ApNsBody) SetProperties(m map[string]interface{}) {
+	o.additionalProperties = make(map[string]interface{})
+	for k, v := range m {
+		o.additionalProperties[k] = v
+	}
+}
+
+// GetProperty allows the user to retrieve an arbitrary property from an instance of ApNsBody
+func (o *ApNsBody) GetProperty(key string) interface{} {
+	return o.additionalProperties[key]
+}
+
+// GetProperties allows the user to retrieve the map of arbitrary properties from an instance of ApNsBody
+func (o *ApNsBody) GetProperties() map[string]interface{} {
+	return o.additionalProperties
+}
+
+// MarshalJSON performs custom serialization for instances of ApNsBody
+func (o *ApNsBody) MarshalJSON() (buffer []byte, err error) {
+	m := make(map[string]interface{})
+	if len(o.additionalProperties) > 0 {
+		for k, v := range o.additionalProperties {
+			m[k] = v
+		}
+	}
+	buffer, err = json.Marshal(m)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "model-marshal", common.GetComponentInfo())
+	}
+	return
+}
+
+// UnmarshalApNsBody unmarshals an instance of ApNsBody from the specified map of raw messages.
+func UnmarshalApNsBody(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(ApNsBody)
+	for k := range m {
+		var v interface{}
+		e := core.UnmarshalPrimitive(m, k, &v)
+		if e != nil {
+			err = core.SDKErrorf(e, "", "additional-properties-error", common.GetComponentInfo())
+			return
+		}
+		obj.SetProperty(k, v)
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
 }
 
 // BounceMetricItem : Bounce metric object.
@@ -5515,6 +6126,109 @@ func (_options *CreateIntegrationOptions) SetMetadata(metadata *IntegrationCreat
 
 // SetHeaders : Allow user to set Headers
 func (options *CreateIntegrationOptions) SetHeaders(param map[string]string) *CreateIntegrationOptions {
+	options.Headers = param
+	return options
+}
+
+// CreateIpsOptions : The CreateIps options.
+type CreateIpsOptions struct {
+	// Unique identifier for IBM Cloud Event Notifications instance.
+	InstanceID *string `json:"instance_id" validate:"required,ne="`
+
+	// Number of IPs to create.
+	Count *int64 `json:"count" validate:"required"`
+
+	// ID of the IP pool to create the IPs in.
+	PoolID *string `json:"pool_id,omitempty"`
+
+	// Allows users to set headers on API requests
+	Headers map[string]string
+}
+
+// NewCreateIpsOptions : Instantiate CreateIpsOptions
+func (*EventNotificationsV1) NewCreateIpsOptions(instanceID string, count int64) *CreateIpsOptions {
+	return &CreateIpsOptions{
+		InstanceID: core.StringPtr(instanceID),
+		Count:      core.Int64Ptr(count),
+	}
+}
+
+// SetInstanceID : Allow user to set InstanceID
+func (_options *CreateIpsOptions) SetInstanceID(instanceID string) *CreateIpsOptions {
+	_options.InstanceID = core.StringPtr(instanceID)
+	return _options
+}
+
+// SetCount : Allow user to set Count
+func (_options *CreateIpsOptions) SetCount(count int64) *CreateIpsOptions {
+	_options.Count = core.Int64Ptr(count)
+	return _options
+}
+
+// SetPoolID : Allow user to set PoolID
+func (_options *CreateIpsOptions) SetPoolID(poolID string) *CreateIpsOptions {
+	_options.PoolID = core.StringPtr(poolID)
+	return _options
+}
+
+// SetHeaders : Allow user to set Headers
+func (options *CreateIpsOptions) SetHeaders(param map[string]string) *CreateIpsOptions {
+	options.Headers = param
+	return options
+}
+
+// CreatePoolOptions : The CreatePool options.
+type CreatePoolOptions struct {
+	// Unique identifier for IBM Cloud Event Notifications instance.
+	InstanceID *string `json:"instance_id" validate:"required,ne="`
+
+	// Name of the IP pool.
+	Name *string `json:"name" validate:"required"`
+
+	// Description of the IP pool.
+	Description *string `json:"description,omitempty"`
+
+	// List of tags associated with the IP pool.
+	Tags []string `json:"tags,omitempty"`
+
+	// Allows users to set headers on API requests
+	Headers map[string]string
+}
+
+// NewCreatePoolOptions : Instantiate CreatePoolOptions
+func (*EventNotificationsV1) NewCreatePoolOptions(instanceID string, name string) *CreatePoolOptions {
+	return &CreatePoolOptions{
+		InstanceID: core.StringPtr(instanceID),
+		Name:       core.StringPtr(name),
+	}
+}
+
+// SetInstanceID : Allow user to set InstanceID
+func (_options *CreatePoolOptions) SetInstanceID(instanceID string) *CreatePoolOptions {
+	_options.InstanceID = core.StringPtr(instanceID)
+	return _options
+}
+
+// SetName : Allow user to set Name
+func (_options *CreatePoolOptions) SetName(name string) *CreatePoolOptions {
+	_options.Name = core.StringPtr(name)
+	return _options
+}
+
+// SetDescription : Allow user to set Description
+func (_options *CreatePoolOptions) SetDescription(description string) *CreatePoolOptions {
+	_options.Description = core.StringPtr(description)
+	return _options
+}
+
+// SetTags : Allow user to set Tags
+func (_options *CreatePoolOptions) SetTags(tags []string) *CreatePoolOptions {
+	_options.Tags = tags
+	return _options
+}
+
+// SetHeaders : Allow user to set Headers
+func (options *CreatePoolOptions) SetHeaders(param map[string]string) *CreatePoolOptions {
 	options.Headers = param
 	return options
 }
@@ -6071,6 +6785,44 @@ func (options *DeleteDomainOptions) SetHeaders(param map[string]string) *DeleteD
 	return options
 }
 
+// DeletePoolOptions : The DeletePool options.
+type DeletePoolOptions struct {
+	// Unique identifier for IBM Cloud Event Notifications instance.
+	InstanceID *string `json:"instance_id" validate:"required,ne="`
+
+	// Unique identifier for IP pool.
+	PoolID *string `json:"pool_id" validate:"required,ne="`
+
+	// Allows users to set headers on API requests
+	Headers map[string]string
+}
+
+// NewDeletePoolOptions : Instantiate DeletePoolOptions
+func (*EventNotificationsV1) NewDeletePoolOptions(instanceID string, poolID string) *DeletePoolOptions {
+	return &DeletePoolOptions{
+		InstanceID: core.StringPtr(instanceID),
+		PoolID:     core.StringPtr(poolID),
+	}
+}
+
+// SetInstanceID : Allow user to set InstanceID
+func (_options *DeletePoolOptions) SetInstanceID(instanceID string) *DeletePoolOptions {
+	_options.InstanceID = core.StringPtr(instanceID)
+	return _options
+}
+
+// SetPoolID : Allow user to set PoolID
+func (_options *DeletePoolOptions) SetPoolID(poolID string) *DeletePoolOptions {
+	_options.PoolID = core.StringPtr(poolID)
+	return _options
+}
+
+// SetHeaders : Allow user to set Headers
+func (options *DeletePoolOptions) SetHeaders(param map[string]string) *DeletePoolOptions {
+	options.Headers = param
+	return options
+}
+
 // DeleteSMTPConfigurationOptions : The DeleteSMTPConfiguration options.
 type DeleteSMTPConfigurationOptions struct {
 	// Unique identifier for IBM Cloud Event Notifications instance.
@@ -6385,6 +7137,13 @@ type Destination struct {
 
 	// Payload describing a destination configuration.
 	Config *DestinationConfig `json:"config,omitempty"`
+
+	// Domain ID of the destination. Returned for custom domain email destinations.
+	DomainID *string `json:"domain_id,omitempty"`
+
+	// ID of the IP pool assigned to the destination. Returned for custom domain email destinations.
+	PoolID *string `json:"pool_id,omitempty"`
+
 	// Created time.
 	CreatedAt *strfmt.DateTime `json:"created_at,omitempty"`
 
@@ -6453,6 +7212,16 @@ func UnmarshalDestination(m map[string]json.RawMessage, result interface{}) (err
 	err = core.UnmarshalModel(m, "config", &obj.Config, UnmarshalDestinationConfig)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "config-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "domain_id", &obj.DomainID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "domain_id-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "pool_id", &obj.PoolID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "pool_id-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "created_at", &obj.CreatedAt)
@@ -6534,6 +7303,7 @@ type DestinationConfigOneOf struct {
 
 	// Domain ID. In a request, pass either domain_id or domain, but not both.
 	DomainID *string `json:"domain_id,omitempty"`
+
 	// The DKIM attributes.
 	Dkim *DkimAttributes `json:"dkim,omitempty"`
 
@@ -7352,6 +8122,27 @@ type DomainResponse struct {
 	// SPF verification status.
 	SpfVerification *string `json:"spf_verification" validate:"required"`
 
+	// DNS TXT record configuration for domain verification.
+	CnameDkimConfig *DomainConfig `json:"cname_dkim_config,omitempty"`
+
+	// CNAME DKIM verification status.
+	CnameDkimVerification *string `json:"cname_dkim_verification,omitempty"`
+
+	// DNS TXT record configuration for domain verification.
+	CnameSpfConfig *DomainConfig `json:"cname_spf_config,omitempty"`
+
+	// CNAME SPF verification status.
+	CnameSpfVerification *string `json:"cname_spf_verification,omitempty"`
+
+	// Return path of the Domain.
+	ReturnPath *string `json:"return_path,omitempty"`
+
+	// Unique identifier of the Event Notifications instance.
+	InstanceID *string `json:"instance_id,omitempty"`
+
+	// ID of the IP pool assigned to the Domain.
+	PoolID *string `json:"pool_id,omitempty"`
+
 	// Whether the Event Notifications authentication verification is complete.
 	EnAuthVerification *bool `json:"en_auth_verification" validate:"required"`
 
@@ -7398,6 +8189,41 @@ func UnmarshalDomainResponse(m map[string]json.RawMessage, result interface{}) (
 	err = core.UnmarshalPrimitive(m, "spf_verification", &obj.SpfVerification)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "spf_verification-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "cname_dkim_config", &obj.CnameDkimConfig, UnmarshalDomainConfig)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "cname_dkim_config-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "cname_dkim_verification", &obj.CnameDkimVerification)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "cname_dkim_verification-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "cname_spf_config", &obj.CnameSpfConfig, UnmarshalDomainConfig)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "cname_spf_config-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "cname_spf_verification", &obj.CnameSpfVerification)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "cname_spf_verification-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "return_path", &obj.ReturnPath)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "return_path-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "instance_id", &obj.InstanceID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "instance_id-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "pool_id", &obj.PoolID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "pool_id-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "en_auth_verification", &obj.EnAuthVerification)
@@ -8886,6 +9712,164 @@ func UnmarshalHistrogram(m map[string]json.RawMessage, result interface{}) (err 
 	return
 }
 
+// IPList : Payload describing a list of dedicated IPs.
+type IPList struct {
+	// Total number of IPs.
+	TotalCount *int64 `json:"total_count" validate:"required"`
+
+	// Current offset.
+	Offset *int64 `json:"offset" validate:"required"`
+
+	// Limit to show IPs.
+	Limit *int64 `json:"limit" validate:"required"`
+
+	// List of IPs.
+	Ips []IPListItem `json:"ips" validate:"required"`
+}
+
+// UnmarshalIPList unmarshals an instance of IPList from the specified map of raw messages.
+func UnmarshalIPList(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(IPList)
+	err = core.UnmarshalPrimitive(m, "total_count", &obj.TotalCount)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "total_count-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "offset", &obj.Offset)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "offset-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "limit", &obj.Limit)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "limit-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "ips", &obj.Ips, UnmarshalIPListItem)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "ips-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// IPListItem : Dedicated IP object.
+type IPListItem struct {
+	// IP address.
+	IP *string `json:"ip" validate:"required"`
+
+	// Region of the IP.
+	Region *string `json:"region" validate:"required"`
+
+	// ID of the IP pool the IP belongs to.
+	PoolID *string `json:"pool_id,omitempty"`
+
+	// Name of the IP pool the IP belongs to.
+	PoolName *string `json:"pool_name,omitempty"`
+
+	// List of destinations the IP is associated with.
+	Destinations []string `json:"destinations,omitempty"`
+
+	// Created time.
+	CreatedAt *strfmt.DateTime `json:"created_at" validate:"required"`
+}
+
+// UnmarshalIPListItem unmarshals an instance of IPListItem from the specified map of raw messages.
+func UnmarshalIPListItem(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(IPListItem)
+	err = core.UnmarshalPrimitive(m, "ip", &obj.IP)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "ip-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "region", &obj.Region)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "region-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "pool_id", &obj.PoolID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "pool_id-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "pool_name", &obj.PoolName)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "pool_name-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "destinations", &obj.Destinations)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "destinations-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "created_at", &obj.CreatedAt)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "created_at-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// IPResponse : Dedicated IP object returned after an update.
+type IPResponse struct {
+	// IP address.
+	IP *string `json:"ip" validate:"required"`
+
+	// Region of the IP.
+	Region *string `json:"region" validate:"required"`
+
+	// ID of the IP pool the IP belongs to.
+	PoolID *string `json:"pool_id,omitempty"`
+
+	// Name of the IP pool the IP belongs to.
+	PoolName *string `json:"pool_name,omitempty"`
+
+	// List of destinations the IP is associated with.
+	Destinations []string `json:"destinations,omitempty"`
+
+	// Last updated time.
+	UpdatedAt *strfmt.DateTime `json:"updated_at" validate:"required"`
+}
+
+// UnmarshalIPResponse unmarshals an instance of IPResponse from the specified map of raw messages.
+func UnmarshalIPResponse(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(IPResponse)
+	err = core.UnmarshalPrimitive(m, "ip", &obj.IP)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "ip-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "region", &obj.Region)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "region-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "pool_id", &obj.PoolID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "pool_id-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "pool_name", &obj.PoolName)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "pool_name-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "destinations", &obj.Destinations)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "destinations-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "updated_at", &obj.UpdatedAt)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "updated_at-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
 // IntegrationCreateMetadata : Integration Metadata object.
 type IntegrationCreateMetadata struct {
 	// URL for Cloud Object storage.
@@ -9379,6 +10363,62 @@ func (_options *ListIntegrationsOptions) SetSearch(search string) *ListIntegrati
 
 // SetHeaders : Allow user to set Headers
 func (options *ListIntegrationsOptions) SetHeaders(param map[string]string) *ListIntegrationsOptions {
+	options.Headers = param
+	return options
+}
+
+// ListIpsOptions : The ListIps options.
+type ListIpsOptions struct {
+	// Unique identifier for IBM Cloud Event Notifications instance.
+	InstanceID *string `json:"instance_id" validate:"required,ne="`
+
+	// Allows users to set headers on API requests
+	Headers map[string]string
+}
+
+// NewListIpsOptions : Instantiate ListIpsOptions
+func (*EventNotificationsV1) NewListIpsOptions(instanceID string) *ListIpsOptions {
+	return &ListIpsOptions{
+		InstanceID: core.StringPtr(instanceID),
+	}
+}
+
+// SetInstanceID : Allow user to set InstanceID
+func (_options *ListIpsOptions) SetInstanceID(instanceID string) *ListIpsOptions {
+	_options.InstanceID = core.StringPtr(instanceID)
+	return _options
+}
+
+// SetHeaders : Allow user to set Headers
+func (options *ListIpsOptions) SetHeaders(param map[string]string) *ListIpsOptions {
+	options.Headers = param
+	return options
+}
+
+// ListPoolsOptions : The ListPools options.
+type ListPoolsOptions struct {
+	// Unique identifier for IBM Cloud Event Notifications instance.
+	InstanceID *string `json:"instance_id" validate:"required,ne="`
+
+	// Allows users to set headers on API requests
+	Headers map[string]string
+}
+
+// NewListPoolsOptions : Instantiate ListPoolsOptions
+func (*EventNotificationsV1) NewListPoolsOptions(instanceID string) *ListPoolsOptions {
+	return &ListPoolsOptions{
+		InstanceID: core.StringPtr(instanceID),
+	}
+}
+
+// SetInstanceID : Allow user to set InstanceID
+func (_options *ListPoolsOptions) SetInstanceID(instanceID string) *ListPoolsOptions {
+	_options.InstanceID = core.StringPtr(instanceID)
+	return _options
+}
+
+// SetHeaders : Allow user to set Headers
+func (options *ListPoolsOptions) SetHeaders(param map[string]string) *ListPoolsOptions {
 	options.Headers = param
 	return options
 }
@@ -10737,6 +11777,188 @@ func UnmarshalPageHrefResponse(m map[string]json.RawMessage, result interface{})
 	return
 }
 
+// PoolList : Payload describing a list of IP pools.
+type PoolList struct {
+	// Total number of IP pools.
+	TotalCount *int64 `json:"total_count" validate:"required"`
+
+	// Current offset.
+	Offset *int64 `json:"offset" validate:"required"`
+
+	// Limit to show IP pools.
+	Limit *int64 `json:"limit" validate:"required"`
+
+	// List of IP pools.
+	Pools []PoolResponse `json:"pools" validate:"required"`
+}
+
+// UnmarshalPoolList unmarshals an instance of PoolList from the specified map of raw messages.
+func UnmarshalPoolList(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(PoolList)
+	err = core.UnmarshalPrimitive(m, "total_count", &obj.TotalCount)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "total_count-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "offset", &obj.Offset)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "offset-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "limit", &obj.Limit)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "limit-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "pools", &obj.Pools, UnmarshalPoolResponse)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "pools-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// PoolResponse : IP pool object.
+type PoolResponse struct {
+	// Autogenerated IP pool ID.
+	ID *string `json:"id" validate:"required"`
+
+	// Name of the IP pool.
+	Name *string `json:"name" validate:"required"`
+
+	// Description of the IP pool.
+	Description *string `json:"description,omitempty"`
+
+	// List of destinations associated with the IP pool.
+	Destinations []string `json:"destinations,omitempty"`
+
+	// List of IPs in the IP pool.
+	Ips []string `json:"ips,omitempty"`
+
+	// List of tags associated with the IP pool.
+	Tags []string `json:"tags,omitempty"`
+
+	// Created time.
+	CreatedAt *strfmt.DateTime `json:"created_at" validate:"required"`
+
+	// Last updated time.
+	UpdatedAt *strfmt.DateTime `json:"updated_at" validate:"required"`
+}
+
+// UnmarshalPoolResponse unmarshals an instance of PoolResponse from the specified map of raw messages.
+func UnmarshalPoolResponse(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(PoolResponse)
+	err = core.UnmarshalPrimitive(m, "id", &obj.ID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "id-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "description", &obj.Description)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "description-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "destinations", &obj.Destinations)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "destinations-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "ips", &obj.Ips)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "ips-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "tags", &obj.Tags)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "tags-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "created_at", &obj.CreatedAt)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "created_at-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "updated_at", &obj.UpdatedAt)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "updated_at-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// PoolUpdateResponse : IP pool object returned after an update.
+type PoolUpdateResponse struct {
+	// IP pool ID.
+	ID *string `json:"id" validate:"required"`
+
+	// Name of the IP pool.
+	Name *string `json:"name" validate:"required"`
+
+	// Description of the IP pool.
+	Description *string `json:"description,omitempty"`
+
+	// List of destinations associated with the IP pool.
+	Destinations []string `json:"destinations,omitempty"`
+
+	// List of IPs in the IP pool.
+	Ips []string `json:"ips,omitempty"`
+
+	// List of tags associated with the IP pool.
+	Tags []string `json:"tags,omitempty"`
+
+	// Last updated time.
+	UpdatedAt *strfmt.DateTime `json:"updated_at" validate:"required"`
+}
+
+// UnmarshalPoolUpdateResponse unmarshals an instance of PoolUpdateResponse from the specified map of raw messages.
+func UnmarshalPoolUpdateResponse(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(PoolUpdateResponse)
+	err = core.UnmarshalPrimitive(m, "id", &obj.ID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "id-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "description", &obj.Description)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "description-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "destinations", &obj.Destinations)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "destinations-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "ips", &obj.Ips)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "ips-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "tags", &obj.Tags)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "tags-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "updated_at", &obj.UpdatedAt)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "updated_at-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
 // PredefinedTemplate : Predefined Template object.
 type PredefinedTemplate struct {
 	// Template ID.
@@ -11362,6 +12584,9 @@ type SMTPConfiguration struct {
 	// Payload describing a SMTP configuration.
 	Config *SMTPConfig `json:"config" validate:"required"`
 
+	// ID of the IP pool assigned to the SMTP configuration.
+	PoolID *string `json:"pool_id,omitempty"`
+
 	// Created time.
 	UpdatedAt *strfmt.DateTime `json:"updated_at" validate:"required"`
 }
@@ -11397,6 +12622,11 @@ func UnmarshalSMTPConfiguration(m map[string]json.RawMessage, result interface{}
 	err = core.UnmarshalModel(m, "config", &obj.Config, UnmarshalSMTPConfig)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "config-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "pool_id", &obj.PoolID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "pool_id-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "updated_at", &obj.UpdatedAt)
@@ -14280,6 +15510,9 @@ type UpdateDestinationOptions struct {
 	// The content type of icon128x1282x.
 	Icon128x1282xContentType *string `json:"icon_128x128_2x_content_type,omitempty"`
 
+	// ID of the IP pool to assign to the destination. Applicable to custom domain email destinations.
+	PoolID *string `json:"pool_id,omitempty"`
+
 	// Allows users to set headers on API requests
 	Headers map[string]string
 }
@@ -14412,6 +15645,12 @@ func (_options *UpdateDestinationOptions) SetIcon128x1282xContentType(icon128x12
 	return _options
 }
 
+// SetPoolID : Allow user to set PoolID
+func (_options *UpdateDestinationOptions) SetPoolID(poolID string) *UpdateDestinationOptions {
+	_options.PoolID = core.StringPtr(poolID)
+	return _options
+}
+
 // SetHeaders : Allow user to set Headers
 func (options *UpdateDestinationOptions) SetHeaders(param map[string]string) *UpdateDestinationOptions {
 	options.Headers = param
@@ -14427,18 +15666,20 @@ type UpdateDomainOptions struct {
 	ID *string `json:"id" validate:"required,ne="`
 
 	// Description of the Domain.
-	Description *string `json:"description" validate:"required"`
+	Description *string `json:"description,omitempty"`
+
+	// ID of the IP pool to assign to the Domain.
+	PoolID *string `json:"pool_id,omitempty"`
 
 	// Allows users to set headers on API requests
 	Headers map[string]string
 }
 
 // NewUpdateDomainOptions : Instantiate UpdateDomainOptions
-func (*EventNotificationsV1) NewUpdateDomainOptions(instanceID string, id string, description string) *UpdateDomainOptions {
+func (*EventNotificationsV1) NewUpdateDomainOptions(instanceID string, id string) *UpdateDomainOptions {
 	return &UpdateDomainOptions{
-		InstanceID:  core.StringPtr(instanceID),
-		ID:          core.StringPtr(id),
-		Description: core.StringPtr(description),
+		InstanceID: core.StringPtr(instanceID),
+		ID:         core.StringPtr(id),
 	}
 }
 
@@ -14457,6 +15698,12 @@ func (_options *UpdateDomainOptions) SetID(id string) *UpdateDomainOptions {
 // SetDescription : Allow user to set Description
 func (_options *UpdateDomainOptions) SetDescription(description string) *UpdateDomainOptions {
 	_options.Description = core.StringPtr(description)
+	return _options
+}
+
+// SetPoolID : Allow user to set PoolID
+func (_options *UpdateDomainOptions) SetPoolID(poolID string) *UpdateDomainOptions {
+	_options.PoolID = core.StringPtr(poolID)
 	return _options
 }
 
@@ -14514,6 +15761,128 @@ func (options *UpdateEmailSandboxDestinationOptions) SetHeaders(param map[string
 	return options
 }
 
+// UpdateIPOptions : The UpdateIP options.
+type UpdateIPOptions struct {
+	// Unique identifier for IBM Cloud Event Notifications instance.
+	InstanceID *string `json:"instance_id" validate:"required,ne="`
+
+	// Dedicated IP address.
+	IP *string `json:"ip" validate:"required,ne="`
+
+	// ID of the IP pool to assign the IP to.
+	PoolID *string `json:"pool_id" validate:"required"`
+
+	// Allows users to set headers on API requests
+	Headers map[string]string
+}
+
+// NewUpdateIPOptions : Instantiate UpdateIPOptions
+func (*EventNotificationsV1) NewUpdateIPOptions(instanceID string, ip string, poolID string) *UpdateIPOptions {
+	return &UpdateIPOptions{
+		InstanceID: core.StringPtr(instanceID),
+		IP:         core.StringPtr(ip),
+		PoolID:     core.StringPtr(poolID),
+	}
+}
+
+// SetInstanceID : Allow user to set InstanceID
+func (_options *UpdateIPOptions) SetInstanceID(instanceID string) *UpdateIPOptions {
+	_options.InstanceID = core.StringPtr(instanceID)
+	return _options
+}
+
+// SetIP : Allow user to set IP
+func (_options *UpdateIPOptions) SetIP(ip string) *UpdateIPOptions {
+	_options.IP = core.StringPtr(ip)
+	return _options
+}
+
+// SetPoolID : Allow user to set PoolID
+func (_options *UpdateIPOptions) SetPoolID(poolID string) *UpdateIPOptions {
+	_options.PoolID = core.StringPtr(poolID)
+	return _options
+}
+
+// SetHeaders : Allow user to set Headers
+func (options *UpdateIPOptions) SetHeaders(param map[string]string) *UpdateIPOptions {
+	options.Headers = param
+	return options
+}
+
+// UpdatePoolOptions : The UpdatePool options.
+type UpdatePoolOptions struct {
+	// Unique identifier for IBM Cloud Event Notifications instance.
+	InstanceID *string `json:"instance_id" validate:"required,ne="`
+
+	// Unique identifier for IP pool.
+	PoolID *string `json:"pool_id" validate:"required,ne="`
+
+	// Name of the IP pool.
+	Name *string `json:"name,omitempty"`
+
+	// Description of the IP pool.
+	Description *string `json:"description,omitempty"`
+
+	// List of tags associated with the IP pool.
+	Tags []string `json:"tags,omitempty"`
+
+	// List of IPs to assign to the IP pool.
+	Ips []string `json:"ips,omitempty"`
+
+	// Allows users to set headers on API requests
+	Headers map[string]string
+}
+
+// NewUpdatePoolOptions : Instantiate UpdatePoolOptions
+func (*EventNotificationsV1) NewUpdatePoolOptions(instanceID string, poolID string) *UpdatePoolOptions {
+	return &UpdatePoolOptions{
+		InstanceID: core.StringPtr(instanceID),
+		PoolID:     core.StringPtr(poolID),
+	}
+}
+
+// SetInstanceID : Allow user to set InstanceID
+func (_options *UpdatePoolOptions) SetInstanceID(instanceID string) *UpdatePoolOptions {
+	_options.InstanceID = core.StringPtr(instanceID)
+	return _options
+}
+
+// SetPoolID : Allow user to set PoolID
+func (_options *UpdatePoolOptions) SetPoolID(poolID string) *UpdatePoolOptions {
+	_options.PoolID = core.StringPtr(poolID)
+	return _options
+}
+
+// SetName : Allow user to set Name
+func (_options *UpdatePoolOptions) SetName(name string) *UpdatePoolOptions {
+	_options.Name = core.StringPtr(name)
+	return _options
+}
+
+// SetDescription : Allow user to set Description
+func (_options *UpdatePoolOptions) SetDescription(description string) *UpdatePoolOptions {
+	_options.Description = core.StringPtr(description)
+	return _options
+}
+
+// SetTags : Allow user to set Tags
+func (_options *UpdatePoolOptions) SetTags(tags []string) *UpdatePoolOptions {
+	_options.Tags = tags
+	return _options
+}
+
+// SetIps : Allow user to set Ips
+func (_options *UpdatePoolOptions) SetIps(ips []string) *UpdatePoolOptions {
+	_options.Ips = ips
+	return _options
+}
+
+// SetHeaders : Allow user to set Headers
+func (options *UpdatePoolOptions) SetHeaders(param map[string]string) *UpdatePoolOptions {
+	options.Headers = param
+	return options
+}
+
 // UpdateSMTPConfigurationOptions : The UpdateSMTPConfiguration options.
 type UpdateSMTPConfigurationOptions struct {
 	// Unique identifier for IBM Cloud Event Notifications instance.
@@ -14527,6 +15896,9 @@ type UpdateSMTPConfigurationOptions struct {
 
 	// SMTP description.
 	Description *string `json:"description,omitempty"`
+
+	// ID of the IP pool to assign to the SMTP configuration.
+	PoolID *string `json:"pool_id,omitempty"`
 
 	// Allows users to set headers on API requests
 	Headers map[string]string
@@ -14561,6 +15933,12 @@ func (_options *UpdateSMTPConfigurationOptions) SetName(name string) *UpdateSMTP
 // SetDescription : Allow user to set Description
 func (_options *UpdateSMTPConfigurationOptions) SetDescription(description string) *UpdateSMTPConfigurationOptions {
 	_options.Description = core.StringPtr(description)
+	return _options
+}
+
+// SetPoolID : Allow user to set PoolID
+func (_options *UpdateSMTPConfigurationOptions) SetPoolID(poolID string) *UpdateSMTPConfigurationOptions {
+	_options.PoolID = core.StringPtr(poolID)
 	return _options
 }
 
