@@ -146,6 +146,8 @@ var (
 	acTemplateID          string
 	smtpUserToClone       string
 	clonesmtpUserID       string
+	poolID                string
+	ipAddress             string
 )
 
 func shouldSkipTest() {
@@ -4022,6 +4024,141 @@ var _ = Describe(`EventNotificationsV1 Examples Tests`, func() {
 			Expect(domainResponse.Description).To(Equal(core.StringPtr(description)))
 		})
 
+		It(`CreatePool request example`, func() {
+			// begin-create_pool
+			name := "Go SDK IP pool"
+			description := "Go SDK IP pool description"
+
+			createPoolOptions := &eventnotificationsv1.CreatePoolOptions{
+				InstanceID:  core.StringPtr(instanceID),
+				Name:        core.StringPtr(name),
+				Description: core.StringPtr(description),
+				Tags:        []string{"go-sdk", "example"},
+			}
+
+			poolResponse, response, err := eventNotificationsService.CreatePool(createPoolOptions)
+			// end-create_pool
+			Expect(err).To(BeNil())
+			Expect(response.StatusCode).To(Equal(201))
+			Expect(poolResponse).ToNot(BeNil())
+			Expect(poolResponse.Name).To(Equal(core.StringPtr(name)))
+			Expect(poolResponse.Description).To(Equal(core.StringPtr(description)))
+			poolID = *poolResponse.ID
+		})
+
+		It(`ListPools request example`, func() {
+			// begin-list_pools
+			listPoolsOptions := &eventnotificationsv1.ListPoolsOptions{
+				InstanceID: core.StringPtr(instanceID),
+			}
+
+			poolList, response, err := eventNotificationsService.ListPools(listPoolsOptions)
+			// end-list_pools
+			Expect(err).To(BeNil())
+			Expect(response.StatusCode).To(Equal(200))
+			Expect(poolList).ToNot(BeNil())
+		})
+
+		It(`UpdatePool request example`, func() {
+			// begin-update_pool
+			name := "Go SDK IP pool updated"
+			description := "Go SDK IP pool description updated"
+
+			updatePoolOptions := &eventnotificationsv1.UpdatePoolOptions{
+				InstanceID:  core.StringPtr(instanceID),
+				PoolID:      core.StringPtr(poolID),
+				Name:        core.StringPtr(name),
+				Description: core.StringPtr(description),
+				Tags:        []string{"go-sdk", "example", "updated"},
+			}
+
+			poolUpdateResponse, response, err := eventNotificationsService.UpdatePool(updatePoolOptions)
+			// end-update_pool
+			Expect(err).To(BeNil())
+			Expect(response.StatusCode).To(Equal(200))
+			Expect(poolUpdateResponse).ToNot(BeNil())
+			Expect(poolUpdateResponse.Name).To(Equal(core.StringPtr(name)))
+			Expect(poolUpdateResponse.Description).To(Equal(core.StringPtr(description)))
+		})
+
+		It(`CreateIps request example`, func() {
+			// begin-create_ips
+			createIpsOptions := &eventnotificationsv1.CreateIpsOptions{
+				InstanceID: core.StringPtr(instanceID),
+				Count:      core.Int64Ptr(int64(1)),
+				PoolID:     core.StringPtr(poolID),
+			}
+
+			ipList, response, err := eventNotificationsService.CreateIps(createIpsOptions)
+			// end-create_ips
+			Expect(err).To(BeNil())
+			Expect(response.StatusCode).To(Equal(202))
+			Expect(ipList).ToNot(BeNil())
+			Expect(ipList.Ips).ToNot(BeEmpty())
+			ipAddress = *ipList.Ips[0].IP
+		})
+
+		It(`ListIps request example`, func() {
+			// begin-list_ips
+			listIpsOptions := &eventnotificationsv1.ListIpsOptions{
+				InstanceID: core.StringPtr(instanceID),
+			}
+
+			ipList, response, err := eventNotificationsService.ListIps(listIpsOptions)
+			// end-list_ips
+			Expect(err).To(BeNil())
+			Expect(response.StatusCode).To(Equal(200))
+			Expect(ipList).ToNot(BeNil())
+		})
+
+		It(`UpdateIP request example`, func() {
+			// begin-update_ip
+			updateIPOptions := &eventnotificationsv1.UpdateIPOptions{
+				InstanceID: core.StringPtr(instanceID),
+				IP:         core.StringPtr(ipAddress),
+				PoolID:     core.StringPtr(poolID),
+			}
+
+			ipResponse, response, err := eventNotificationsService.UpdateIP(updateIPOptions)
+			// end-update_ip
+			Expect(err).To(BeNil())
+			Expect(response.StatusCode).To(Equal(200))
+			Expect(ipResponse).ToNot(BeNil())
+			Expect(ipResponse.PoolID).To(Equal(core.StringPtr(poolID)))
+		})
+
+		It(`UpdateDestination with PoolID request example`, func() {
+			// begin-update_destination_pool
+			updateDestinationOptions := &eventnotificationsv1.UpdateDestinationOptions{
+				InstanceID: core.StringPtr(instanceID),
+				ID:         core.StringPtr(destinationID16),
+				PoolID:     core.StringPtr(poolID),
+			}
+
+			destination, response, err := eventNotificationsService.UpdateDestination(updateDestinationOptions)
+			// end-update_destination_pool
+			Expect(err).To(BeNil())
+			Expect(response.StatusCode).To(Equal(200))
+			Expect(destination).ToNot(BeNil())
+			Expect(destination.PoolID).To(Equal(core.StringPtr(poolID)))
+		})
+
+		It(`UpdateDomain with PoolID request example`, func() {
+			// begin-update_domain_pool
+			updateDomainOptions := &eventnotificationsv1.UpdateDomainOptions{
+				InstanceID: core.StringPtr(instanceID),
+				ID:         core.StringPtr(domainID),
+				PoolID:     core.StringPtr(poolID),
+			}
+
+			domainResponse, response, err := eventNotificationsService.UpdateDomain(updateDomainOptions)
+			// end-update_domain_pool
+			Expect(err).To(BeNil())
+			Expect(response.StatusCode).To(Equal(200))
+			Expect(domainResponse).ToNot(BeNil())
+			Expect(domainResponse.PoolID).To(Equal(core.StringPtr(poolID)))
+		})
+
 		It(`CreateSMTPConfiguration request example`, func() {
 			// begin-create_smtp_configuration
 			name := "SMTP configuration"
@@ -4217,6 +4354,21 @@ var _ = Describe(`EventNotificationsV1 Examples Tests`, func() {
 			Expect(updateSMTPConfiguration.Description).To(Equal(core.StringPtr(description)))
 		})
 
+		It(`UpdateSMTPConfiguration with PoolID example request`, func() {
+			// begin-update_smtp_configuration_pool
+			updateSMTPConfigurationOptions := &eventnotificationsv1.UpdateSMTPConfigurationOptions{
+				InstanceID: core.StringPtr(instanceID),
+				ID:         core.StringPtr(smtpConfigID),
+				PoolID:     core.StringPtr(poolID),
+			}
+
+			updateSMTPConfiguration, response, err := eventNotificationsService.UpdateSMTPConfiguration(updateSMTPConfigurationOptions)
+			// end-update_smtp_configuration_pool
+			Expect(err).To(BeNil())
+			Expect(response.StatusCode).To(Equal(200))
+			Expect(updateSMTPConfiguration.PoolID).To(Equal(core.StringPtr(poolID)))
+		})
+
 		It(`UpdateSMTPUser request example`, func() {
 			// begin-update_smtp_user
 			description := "SMTP user description update"
@@ -4372,6 +4524,19 @@ var _ = Describe(`EventNotificationsV1 Examples Tests`, func() {
 				Expect(response.StatusCode).To(Equal(204))
 			}
 
+		})
+
+		It(`DeletePool request example`, func() {
+			// begin-delete_pool
+			deletePoolOptions := &eventnotificationsv1.DeletePoolOptions{
+				InstanceID: core.StringPtr(instanceID),
+				PoolID:     core.StringPtr(poolID),
+			}
+
+			response, err := eventNotificationsService.DeletePool(deletePoolOptions)
+			// end-delete_pool
+			Expect(err).To(BeNil())
+			Expect(response.StatusCode).To(Equal(204))
 		})
 
 		It(`DeleteSource request example`, func() {
