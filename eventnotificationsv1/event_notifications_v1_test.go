@@ -6937,6 +6937,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				updateDestinationOptionsModel.Icon128x128ContentType = core.StringPtr("testString")
 				updateDestinationOptionsModel.Icon128x1282x = CreateMockReader("This is a mock file.")
 				updateDestinationOptionsModel.Icon128x1282xContentType = core.StringPtr("testString")
+				updateDestinationOptionsModel.PoolID = core.StringPtr("testString")
 				updateDestinationOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 				// Expect response parsing to fail since we are receiving a text/plain response
 				result, response, operationErr := eventNotificationsService.UpdateDestination(updateDestinationOptionsModel)
@@ -7030,6 +7031,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				updateDestinationOptionsModel.Icon128x128ContentType = core.StringPtr("testString")
 				updateDestinationOptionsModel.Icon128x1282x = CreateMockReader("This is a mock file.")
 				updateDestinationOptionsModel.Icon128x1282xContentType = core.StringPtr("testString")
+				updateDestinationOptionsModel.PoolID = core.StringPtr("testString")
 				updateDestinationOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation with a Context to test a timeout error
@@ -7131,6 +7133,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				updateDestinationOptionsModel.Icon128x128ContentType = core.StringPtr("testString")
 				updateDestinationOptionsModel.Icon128x1282x = CreateMockReader("This is a mock file.")
 				updateDestinationOptionsModel.Icon128x1282xContentType = core.StringPtr("testString")
+				updateDestinationOptionsModel.PoolID = core.StringPtr("testString")
 				updateDestinationOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation with valid options model (positive test)
@@ -7209,6 +7212,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				updateDestinationOptionsModel.Icon128x128ContentType = core.StringPtr("testString")
 				updateDestinationOptionsModel.Icon128x1282x = CreateMockReader("This is a mock file.")
 				updateDestinationOptionsModel.Icon128x1282xContentType = core.StringPtr("testString")
+				updateDestinationOptionsModel.PoolID = core.StringPtr("testString")
 				updateDestinationOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 				// Invoke operation with empty URL (negative test)
 				err := eventNotificationsService.SetServiceURL("")
@@ -7292,6 +7296,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				updateDestinationOptionsModel.Icon128x128ContentType = core.StringPtr("testString")
 				updateDestinationOptionsModel.Icon128x1282x = CreateMockReader("This is a mock file.")
 				updateDestinationOptionsModel.Icon128x1282xContentType = core.StringPtr("testString")
+				updateDestinationOptionsModel.PoolID = core.StringPtr("testString")
 				updateDestinationOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation
@@ -7963,7 +7968,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "domain_id": "DomainID", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "domain_id": "DomainID", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "created_at": "2019-01-01T12:00:00.000Z"}`)
 				}))
 			})
 			It(`Invoke UpdateEmailSandboxDestination successfully`, func() {
@@ -11466,8 +11471,9 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				createSMTPConfigurationOptionsModel := new(eventnotificationsv1.CreateSMTPConfigurationOptions)
 				createSMTPConfigurationOptionsModel.InstanceID = core.StringPtr("testString")
 				createSMTPConfigurationOptionsModel.Name = core.StringPtr("testString")
-				createSMTPConfigurationOptionsModel.Domain = core.StringPtr("testString")
 				createSMTPConfigurationOptionsModel.Description = core.StringPtr("testString")
+				createSMTPConfigurationOptionsModel.Domain = core.StringPtr("testString")
+				createSMTPConfigurationOptionsModel.DomainID = core.StringPtr("testString")
 				createSMTPConfigurationOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 				// Expect response parsing to fail since we are receiving a text/plain response
 				result, response, operationErr := eventNotificationsService.CreateSMTPConfiguration(createSMTPConfigurationOptionsModel)
@@ -11520,7 +11526,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(201)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "domain": "Domain", "config": {"dkim": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}, "en_authorization": {"verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}, "created_at": "2019-01-01T12:00:00.000Z"}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "domain": "Domain", "domain_id": "DomainID", "config": {"dkim": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}, "en_authorization": {"verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}, "created_at": "2019-01-01T12:00:00.000Z"}`)
 				}))
 			})
 			It(`Invoke CreateSMTPConfiguration successfully with retries`, func() {
@@ -11536,8 +11542,9 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				createSMTPConfigurationOptionsModel := new(eventnotificationsv1.CreateSMTPConfigurationOptions)
 				createSMTPConfigurationOptionsModel.InstanceID = core.StringPtr("testString")
 				createSMTPConfigurationOptionsModel.Name = core.StringPtr("testString")
-				createSMTPConfigurationOptionsModel.Domain = core.StringPtr("testString")
 				createSMTPConfigurationOptionsModel.Description = core.StringPtr("testString")
+				createSMTPConfigurationOptionsModel.Domain = core.StringPtr("testString")
+				createSMTPConfigurationOptionsModel.DomainID = core.StringPtr("testString")
 				createSMTPConfigurationOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation with a Context to test a timeout error
@@ -11614,8 +11621,9 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				createSMTPConfigurationOptionsModel := new(eventnotificationsv1.CreateSMTPConfigurationOptions)
 				createSMTPConfigurationOptionsModel.InstanceID = core.StringPtr("testString")
 				createSMTPConfigurationOptionsModel.Name = core.StringPtr("testString")
-				createSMTPConfigurationOptionsModel.Domain = core.StringPtr("testString")
 				createSMTPConfigurationOptionsModel.Description = core.StringPtr("testString")
+				createSMTPConfigurationOptionsModel.Domain = core.StringPtr("testString")
+				createSMTPConfigurationOptionsModel.DomainID = core.StringPtr("testString")
 				createSMTPConfigurationOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation with valid options model (positive test)
@@ -11682,8 +11690,9 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				createSMTPConfigurationOptionsModel := new(eventnotificationsv1.CreateSMTPConfigurationOptions)
 				createSMTPConfigurationOptionsModel.InstanceID = core.StringPtr("testString")
 				createSMTPConfigurationOptionsModel.Name = core.StringPtr("testString")
-				createSMTPConfigurationOptionsModel.Domain = core.StringPtr("testString")
 				createSMTPConfigurationOptionsModel.Description = core.StringPtr("testString")
+				createSMTPConfigurationOptionsModel.Domain = core.StringPtr("testString")
+				createSMTPConfigurationOptionsModel.DomainID = core.StringPtr("testString")
 				createSMTPConfigurationOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation
@@ -11988,9 +11997,9 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					res.WriteHeader(200)
 					requestNumber++
 					if requestNumber == 1 {
-						fmt.Fprintf(res, "%s", `{"next":{"href":"https://myhost.com/somePath?offset=1"},"total_count":2,"limit":1,"smtp_configurations":[{"id":"ID","name":"Name","description":"Description","domain":"Domain","config":{"dkim":{"txt_name":"TxtName","txt_value":"TxtValue","verification":"Verification"},"en_authorization":{"verification":"Verification"},"spf":{"txt_name":"TxtName","txt_value":"TxtValue","verification":"Verification"}},"updated_at":"2019-01-01T12:00:00.000Z"}]}`)
+						fmt.Fprintf(res, "%s", `{"next":{"href":"https://myhost.com/somePath?offset=1"},"total_count":2,"limit":1,"smtp_configurations":[{"id":"ID","name":"Name","description":"Description","domain":"Domain","domain_id":"DomainID","config":{"dkim":{"txt_name":"TxtName","txt_value":"TxtValue","verification":"Verification"},"en_authorization":{"verification":"Verification"},"spf":{"txt_name":"TxtName","txt_value":"TxtValue","verification":"Verification"}},"pool_id":"PoolID","updated_at":"2019-01-01T12:00:00.000Z"}]}`)
 					} else if requestNumber == 2 {
-						fmt.Fprintf(res, "%s", `{"total_count":2,"limit":1,"smtp_configurations":[{"id":"ID","name":"Name","description":"Description","domain":"Domain","config":{"dkim":{"txt_name":"TxtName","txt_value":"TxtValue","verification":"Verification"},"en_authorization":{"verification":"Verification"},"spf":{"txt_name":"TxtName","txt_value":"TxtValue","verification":"Verification"}},"updated_at":"2019-01-01T12:00:00.000Z"}]}`)
+						fmt.Fprintf(res, "%s", `{"total_count":2,"limit":1,"smtp_configurations":[{"id":"ID","name":"Name","description":"Description","domain":"Domain","domain_id":"DomainID","config":{"dkim":{"txt_name":"TxtName","txt_value":"TxtValue","verification":"Verification"},"en_authorization":{"verification":"Verification"},"spf":{"txt_name":"TxtName","txt_value":"TxtValue","verification":"Verification"}},"pool_id":"PoolID","updated_at":"2019-01-01T12:00:00.000Z"}]}`)
 					} else {
 						res.WriteHeader(400)
 					}
@@ -12729,7 +12738,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "domain": "Domain", "config": {"dkim": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}, "en_authorization": {"verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}, "updated_at": "2019-01-01T12:00:00.000Z"}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "domain": "Domain", "domain_id": "DomainID", "config": {"dkim": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}, "en_authorization": {"verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}, "pool_id": "PoolID", "updated_at": "2019-01-01T12:00:00.000Z"}`)
 				}))
 			})
 			It(`Invoke GetSMTPConfiguration successfully with retries`, func() {
@@ -12784,7 +12793,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "domain": "Domain", "domain_id": "DomainID", "config": {"dkim": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}, "en_authorization": {"verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}, "updated_at": "2019-01-01T12:00:00.000Z"}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "domain": "Domain", "domain_id": "DomainID", "config": {"dkim": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}, "en_authorization": {"verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}, "pool_id": "PoolID", "updated_at": "2019-01-01T12:00:00.000Z"}`)
 				}))
 			})
 			It(`Invoke GetSMTPConfiguration successfully`, func() {
@@ -12912,6 +12921,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				updateSMTPConfigurationOptionsModel.ID = core.StringPtr("testString")
 				updateSMTPConfigurationOptionsModel.Name = core.StringPtr("testString")
 				updateSMTPConfigurationOptionsModel.Description = core.StringPtr("testString")
+				updateSMTPConfigurationOptionsModel.PoolID = core.StringPtr("testString")
 				updateSMTPConfigurationOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 				// Expect response parsing to fail since we are receiving a text/plain response
 				result, response, operationErr := eventNotificationsService.UpdateSMTPConfiguration(updateSMTPConfigurationOptionsModel)
@@ -12964,7 +12974,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "domain": "Domain", "domain_id": "DomainID", "config": {"dkim": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}, "en_authorization": {"verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}, "updated_at": "2019-01-01T12:00:00.000Z"}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "domain": "Domain", "domain_id": "DomainID", "config": {"dkim": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}, "en_authorization": {"verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}, "pool_id": "PoolID", "updated_at": "2019-01-01T12:00:00.000Z"}`)
 				}))
 			})
 			It(`Invoke UpdateSMTPConfiguration successfully with retries`, func() {
@@ -12982,6 +12992,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				updateSMTPConfigurationOptionsModel.ID = core.StringPtr("testString")
 				updateSMTPConfigurationOptionsModel.Name = core.StringPtr("testString")
 				updateSMTPConfigurationOptionsModel.Description = core.StringPtr("testString")
+				updateSMTPConfigurationOptionsModel.PoolID = core.StringPtr("testString")
 				updateSMTPConfigurationOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation with a Context to test a timeout error
@@ -13060,6 +13071,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				updateSMTPConfigurationOptionsModel.ID = core.StringPtr("testString")
 				updateSMTPConfigurationOptionsModel.Name = core.StringPtr("testString")
 				updateSMTPConfigurationOptionsModel.Description = core.StringPtr("testString")
+				updateSMTPConfigurationOptionsModel.PoolID = core.StringPtr("testString")
 				updateSMTPConfigurationOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation with valid options model (positive test)
@@ -13083,6 +13095,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				updateSMTPConfigurationOptionsModel.ID = core.StringPtr("testString")
 				updateSMTPConfigurationOptionsModel.Name = core.StringPtr("testString")
 				updateSMTPConfigurationOptionsModel.Description = core.StringPtr("testString")
+				updateSMTPConfigurationOptionsModel.PoolID = core.StringPtr("testString")
 				updateSMTPConfigurationOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 				// Invoke operation with empty URL (negative test)
 				err := eventNotificationsService.SetServiceURL("")
@@ -13127,6 +13140,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				updateSMTPConfigurationOptionsModel.ID = core.StringPtr("testString")
 				updateSMTPConfigurationOptionsModel.Name = core.StringPtr("testString")
 				updateSMTPConfigurationOptionsModel.Description = core.StringPtr("testString")
+				updateSMTPConfigurationOptionsModel.PoolID = core.StringPtr("testString")
 				updateSMTPConfigurationOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation
@@ -14504,7 +14518,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(201)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "domain": "Domain", "description": "Description", "dkim_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "dkim_verification": "DkimVerification", "spf_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "spf_verification": "SpfVerification", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "domain": "Domain", "description": "Description", "dkim_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "dkim_verification": "DkimVerification", "spf_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "spf_verification": "SpfVerification", "cname_dkim_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "cname_dkim_verification": "CnameDkimVerification", "cname_spf_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "cname_spf_verification": "CnameSpfVerification", "return_path": "ReturnPath", "instance_id": "InstanceID", "pool_id": "PoolID", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}`)
 				}))
 			})
 			It(`Invoke CreateDomain successfully with retries`, func() {
@@ -15032,7 +15046,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "domain": "Domain", "description": "Description", "dkim_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "dkim_verification": "DkimVerification", "spf_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "spf_verification": "SpfVerification", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "domain": "Domain", "description": "Description", "dkim_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "dkim_verification": "DkimVerification", "spf_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "spf_verification": "SpfVerification", "cname_dkim_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "cname_dkim_verification": "CnameDkimVerification", "cname_spf_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "cname_spf_verification": "CnameSpfVerification", "return_path": "ReturnPath", "instance_id": "InstanceID", "pool_id": "PoolID", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}`)
 				}))
 			})
 			It(`Invoke GetDomain successfully`, func() {
@@ -15229,6 +15243,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				updateDomainOptionsModel.InstanceID = core.StringPtr("testString")
 				updateDomainOptionsModel.ID = core.StringPtr("testString")
 				updateDomainOptionsModel.Description = core.StringPtr("testString")
+				updateDomainOptionsModel.PoolID = core.StringPtr("testString")
 				updateDomainOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 				// Expect response parsing to fail since we are receiving a text/plain response
 				result, response, operationErr := eventNotificationsService.UpdateDomain(updateDomainOptionsModel)
@@ -15298,6 +15313,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				updateDomainOptionsModel.InstanceID = core.StringPtr("testString")
 				updateDomainOptionsModel.ID = core.StringPtr("testString")
 				updateDomainOptionsModel.Description = core.StringPtr("testString")
+				updateDomainOptionsModel.PoolID = core.StringPtr("testString")
 				updateDomainOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation with a Context to test a timeout error
@@ -15353,7 +15369,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "domain": "Domain", "description": "Description", "dkim_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "dkim_verification": "DkimVerification", "spf_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "spf_verification": "SpfVerification", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "domain": "Domain", "description": "Description", "dkim_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "dkim_verification": "DkimVerification", "spf_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "spf_verification": "SpfVerification", "cname_dkim_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "cname_dkim_verification": "CnameDkimVerification", "cname_spf_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "cname_spf_verification": "CnameSpfVerification", "return_path": "ReturnPath", "instance_id": "InstanceID", "pool_id": "PoolID", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}`)
 				}))
 			})
 			It(`Invoke UpdateDomain successfully`, func() {
@@ -15375,6 +15391,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				updateDomainOptionsModel.InstanceID = core.StringPtr("testString")
 				updateDomainOptionsModel.ID = core.StringPtr("testString")
 				updateDomainOptionsModel.Description = core.StringPtr("testString")
+				updateDomainOptionsModel.PoolID = core.StringPtr("testString")
 				updateDomainOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation with valid options model (positive test)
@@ -15397,6 +15414,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				updateDomainOptionsModel.InstanceID = core.StringPtr("testString")
 				updateDomainOptionsModel.ID = core.StringPtr("testString")
 				updateDomainOptionsModel.Description = core.StringPtr("testString")
+				updateDomainOptionsModel.PoolID = core.StringPtr("testString")
 				updateDomainOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 				// Invoke operation with empty URL (negative test)
 				err := eventNotificationsService.SetServiceURL("")
@@ -15440,6 +15458,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				updateDomainOptionsModel.InstanceID = core.StringPtr("testString")
 				updateDomainOptionsModel.ID = core.StringPtr("testString")
 				updateDomainOptionsModel.Description = core.StringPtr("testString")
+				updateDomainOptionsModel.PoolID = core.StringPtr("testString")
 				updateDomainOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation
@@ -15672,6 +15691,1536 @@ var _ = Describe(`EventNotificationsV1`, func() {
 			})
 		})
 	})
+	Describe(`CreateIps(createIpsOptions *CreateIpsOptions) - Operation response error`, func() {
+		createIpsPath := "/v1/instances/testString/ips"
+		Context(`Using mock server endpoint with invalid JSON response`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(createIpsPath))
+					Expect(req.Method).To(Equal("POST"))
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(201)
+					fmt.Fprint(res, `} this is not valid json {`)
+				}))
+			})
+			It(`Invoke CreateIps with error: Operation response processing error`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the CreateIpsOptions model
+				createIpsOptionsModel := new(eventnotificationsv1.CreateIpsOptions)
+				createIpsOptionsModel.InstanceID = core.StringPtr("testString")
+				createIpsOptionsModel.Count = core.Int64Ptr(int64(1))
+				createIpsOptionsModel.PoolID = core.StringPtr("testString")
+				createIpsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Expect response parsing to fail since we are receiving a text/plain response
+				result, response, operationErr := eventNotificationsService.CreateIps(createIpsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).To(BeNil())
+
+				// Enable retries and test again
+				eventNotificationsService.EnableRetries(0, 0)
+				result, response, operationErr = eventNotificationsService.CreateIps(createIpsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
+	Describe(`CreateIps(createIpsOptions *CreateIpsOptions)`, func() {
+		createIpsPath := "/v1/instances/testString/ips"
+		Context(`Using mock server endpoint with timeout`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(createIpsPath))
+					Expect(req.Method).To(Equal("POST"))
+
+					// For gzip-disabled operation, verify Content-Encoding is not set.
+					Expect(req.Header.Get("Content-Encoding")).To(BeEmpty())
+
+					// If there is a body, then make sure we can read it
+					bodyBuf := new(bytes.Buffer)
+					if req.Header.Get("Content-Encoding") == "gzip" {
+						body, err := core.NewGzipDecompressionReader(req.Body)
+						Expect(err).To(BeNil())
+						_, err = bodyBuf.ReadFrom(body)
+						Expect(err).To(BeNil())
+					} else {
+						_, err := bodyBuf.ReadFrom(req.Body)
+						Expect(err).To(BeNil())
+					}
+					fmt.Fprintf(GinkgoWriter, "  Request body: %s", bodyBuf.String())
+
+					// Sleep a short time to support a timeout test
+					time.Sleep(100 * time.Millisecond)
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(201)
+					fmt.Fprintf(res, "%s", `{"total_count": 10, "offset": 6, "limit": 5, "ips": [{"ip": "IP", "region": "Region", "pool_id": "PoolID", "pool_name": "PoolName", "destinations": ["Destinations"], "created_at": "2019-01-01T12:00:00.000Z"}]}`)
+				}))
+			})
+			It(`Invoke CreateIps successfully with retries`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+				eventNotificationsService.EnableRetries(0, 0)
+
+				// Construct an instance of the CreateIpsOptions model
+				createIpsOptionsModel := new(eventnotificationsv1.CreateIpsOptions)
+				createIpsOptionsModel.InstanceID = core.StringPtr("testString")
+				createIpsOptionsModel.Count = core.Int64Ptr(int64(1))
+				createIpsOptionsModel.PoolID = core.StringPtr("testString")
+				createIpsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with a Context to test a timeout error
+				ctx, cancelFunc := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc()
+				_, _, operationErr := eventNotificationsService.CreateIpsWithContext(ctx, createIpsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+
+				// Disable retries and test again
+				eventNotificationsService.DisableRetries()
+				result, response, operationErr := eventNotificationsService.CreateIps(createIpsOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+				// Re-test the timeout error with retries disabled
+				ctx, cancelFunc2 := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc2()
+				_, _, operationErr = eventNotificationsService.CreateIpsWithContext(ctx, createIpsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(createIpsPath))
+					Expect(req.Method).To(Equal("POST"))
+
+					// For gzip-disabled operation, verify Content-Encoding is not set.
+					Expect(req.Header.Get("Content-Encoding")).To(BeEmpty())
+
+					// If there is a body, then make sure we can read it
+					bodyBuf := new(bytes.Buffer)
+					if req.Header.Get("Content-Encoding") == "gzip" {
+						body, err := core.NewGzipDecompressionReader(req.Body)
+						Expect(err).To(BeNil())
+						_, err = bodyBuf.ReadFrom(body)
+						Expect(err).To(BeNil())
+					} else {
+						_, err := bodyBuf.ReadFrom(req.Body)
+						Expect(err).To(BeNil())
+					}
+					fmt.Fprintf(GinkgoWriter, "  Request body: %s", bodyBuf.String())
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(201)
+					fmt.Fprintf(res, "%s", `{"total_count": 10, "offset": 6, "limit": 5, "ips": [{"ip": "IP", "region": "Region", "pool_id": "PoolID", "pool_name": "PoolName", "destinations": ["Destinations"], "created_at": "2019-01-01T12:00:00.000Z"}]}`)
+				}))
+			})
+			It(`Invoke CreateIps successfully`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Invoke operation with nil options model (negative test)
+				result, response, operationErr := eventNotificationsService.CreateIps(nil)
+				Expect(operationErr).NotTo(BeNil())
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+
+				// Construct an instance of the CreateIpsOptions model
+				createIpsOptionsModel := new(eventnotificationsv1.CreateIpsOptions)
+				createIpsOptionsModel.InstanceID = core.StringPtr("testString")
+				createIpsOptionsModel.Count = core.Int64Ptr(int64(1))
+				createIpsOptionsModel.PoolID = core.StringPtr("testString")
+				createIpsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with valid options model (positive test)
+				result, response, operationErr = eventNotificationsService.CreateIps(createIpsOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+			})
+			It(`Invoke CreateIps with error: Operation validation and request error`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the CreateIpsOptions model
+				createIpsOptionsModel := new(eventnotificationsv1.CreateIpsOptions)
+				createIpsOptionsModel.InstanceID = core.StringPtr("testString")
+				createIpsOptionsModel.Count = core.Int64Ptr(int64(1))
+				createIpsOptionsModel.PoolID = core.StringPtr("testString")
+				createIpsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Invoke operation with empty URL (negative test)
+				err := eventNotificationsService.SetServiceURL("")
+				Expect(err).To(BeNil())
+				result, response, operationErr := eventNotificationsService.CreateIps(createIpsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring(core.ERRORMSG_SERVICE_URL_MISSING))
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+				// Construct a second instance of the CreateIpsOptions model with no property values
+				createIpsOptionsModelNew := new(eventnotificationsv1.CreateIpsOptions)
+				// Invoke operation with invalid model (negative test)
+				result, response, operationErr = eventNotificationsService.CreateIps(createIpsOptionsModelNew)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint with missing response body`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Set success status code with no respoonse body
+					res.WriteHeader(201)
+				}))
+			})
+			It(`Invoke CreateIps successfully`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the CreateIpsOptions model
+				createIpsOptionsModel := new(eventnotificationsv1.CreateIpsOptions)
+				createIpsOptionsModel.InstanceID = core.StringPtr("testString")
+				createIpsOptionsModel.Count = core.Int64Ptr(int64(1))
+				createIpsOptionsModel.PoolID = core.StringPtr("testString")
+				createIpsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation
+				result, response, operationErr := eventNotificationsService.CreateIps(createIpsOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+
+				// Verify a nil result
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
+	Describe(`ListIps(listIpsOptions *ListIpsOptions) - Operation response error`, func() {
+		listIpsPath := "/v1/instances/testString/ips"
+		Context(`Using mock server endpoint with invalid JSON response`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(listIpsPath))
+					Expect(req.Method).To(Equal("GET"))
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprint(res, `} this is not valid json {`)
+				}))
+			})
+			It(`Invoke ListIps with error: Operation response processing error`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the ListIpsOptions model
+				listIpsOptionsModel := new(eventnotificationsv1.ListIpsOptions)
+				listIpsOptionsModel.InstanceID = core.StringPtr("testString")
+				listIpsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Expect response parsing to fail since we are receiving a text/plain response
+				result, response, operationErr := eventNotificationsService.ListIps(listIpsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).To(BeNil())
+
+				// Enable retries and test again
+				eventNotificationsService.EnableRetries(0, 0)
+				result, response, operationErr = eventNotificationsService.ListIps(listIpsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
+	Describe(`ListIps(listIpsOptions *ListIpsOptions)`, func() {
+		listIpsPath := "/v1/instances/testString/ips"
+		Context(`Using mock server endpoint with timeout`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(listIpsPath))
+					Expect(req.Method).To(Equal("GET"))
+
+					// Sleep a short time to support a timeout test
+					time.Sleep(100 * time.Millisecond)
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprintf(res, "%s", `{"total_count": 10, "offset": 6, "limit": 5, "ips": [{"ip": "IP", "region": "Region", "pool_id": "PoolID", "pool_name": "PoolName", "destinations": ["Destinations"], "created_at": "2019-01-01T12:00:00.000Z"}]}`)
+				}))
+			})
+			It(`Invoke ListIps successfully with retries`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+				eventNotificationsService.EnableRetries(0, 0)
+
+				// Construct an instance of the ListIpsOptions model
+				listIpsOptionsModel := new(eventnotificationsv1.ListIpsOptions)
+				listIpsOptionsModel.InstanceID = core.StringPtr("testString")
+				listIpsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with a Context to test a timeout error
+				ctx, cancelFunc := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc()
+				_, _, operationErr := eventNotificationsService.ListIpsWithContext(ctx, listIpsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+
+				// Disable retries and test again
+				eventNotificationsService.DisableRetries()
+				result, response, operationErr := eventNotificationsService.ListIps(listIpsOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+				// Re-test the timeout error with retries disabled
+				ctx, cancelFunc2 := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc2()
+				_, _, operationErr = eventNotificationsService.ListIpsWithContext(ctx, listIpsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(listIpsPath))
+					Expect(req.Method).To(Equal("GET"))
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprintf(res, "%s", `{"total_count": 10, "offset": 6, "limit": 5, "ips": [{"ip": "IP", "region": "Region", "pool_id": "PoolID", "pool_name": "PoolName", "destinations": ["Destinations"], "created_at": "2019-01-01T12:00:00.000Z"}]}`)
+				}))
+			})
+			It(`Invoke ListIps successfully`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Invoke operation with nil options model (negative test)
+				result, response, operationErr := eventNotificationsService.ListIps(nil)
+				Expect(operationErr).NotTo(BeNil())
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+
+				// Construct an instance of the ListIpsOptions model
+				listIpsOptionsModel := new(eventnotificationsv1.ListIpsOptions)
+				listIpsOptionsModel.InstanceID = core.StringPtr("testString")
+				listIpsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with valid options model (positive test)
+				result, response, operationErr = eventNotificationsService.ListIps(listIpsOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+			})
+			It(`Invoke ListIps with error: Operation validation and request error`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the ListIpsOptions model
+				listIpsOptionsModel := new(eventnotificationsv1.ListIpsOptions)
+				listIpsOptionsModel.InstanceID = core.StringPtr("testString")
+				listIpsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Invoke operation with empty URL (negative test)
+				err := eventNotificationsService.SetServiceURL("")
+				Expect(err).To(BeNil())
+				result, response, operationErr := eventNotificationsService.ListIps(listIpsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring(core.ERRORMSG_SERVICE_URL_MISSING))
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+				// Construct a second instance of the ListIpsOptions model with no property values
+				listIpsOptionsModelNew := new(eventnotificationsv1.ListIpsOptions)
+				// Invoke operation with invalid model (negative test)
+				result, response, operationErr = eventNotificationsService.ListIps(listIpsOptionsModelNew)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint with missing response body`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Set success status code with no respoonse body
+					res.WriteHeader(200)
+				}))
+			})
+			It(`Invoke ListIps successfully`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the ListIpsOptions model
+				listIpsOptionsModel := new(eventnotificationsv1.ListIpsOptions)
+				listIpsOptionsModel.InstanceID = core.StringPtr("testString")
+				listIpsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation
+				result, response, operationErr := eventNotificationsService.ListIps(listIpsOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+
+				// Verify a nil result
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
+	Describe(`UpdateIP(updateIPOptions *UpdateIPOptions) - Operation response error`, func() {
+		updateIPPath := "/v1/instances/testString/ips/testString"
+		Context(`Using mock server endpoint with invalid JSON response`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(updateIPPath))
+					Expect(req.Method).To(Equal("PATCH"))
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprint(res, `} this is not valid json {`)
+				}))
+			})
+			It(`Invoke UpdateIP with error: Operation response processing error`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the UpdateIPOptions model
+				updateIPOptionsModel := new(eventnotificationsv1.UpdateIPOptions)
+				updateIPOptionsModel.InstanceID = core.StringPtr("testString")
+				updateIPOptionsModel.IP = core.StringPtr("testString")
+				updateIPOptionsModel.PoolID = core.StringPtr("testString")
+				updateIPOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Expect response parsing to fail since we are receiving a text/plain response
+				result, response, operationErr := eventNotificationsService.UpdateIP(updateIPOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).To(BeNil())
+
+				// Enable retries and test again
+				eventNotificationsService.EnableRetries(0, 0)
+				result, response, operationErr = eventNotificationsService.UpdateIP(updateIPOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
+	Describe(`UpdateIP(updateIPOptions *UpdateIPOptions)`, func() {
+		updateIPPath := "/v1/instances/testString/ips/testString"
+		Context(`Using mock server endpoint with timeout`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(updateIPPath))
+					Expect(req.Method).To(Equal("PATCH"))
+
+					// For gzip-disabled operation, verify Content-Encoding is not set.
+					Expect(req.Header.Get("Content-Encoding")).To(BeEmpty())
+
+					// If there is a body, then make sure we can read it
+					bodyBuf := new(bytes.Buffer)
+					if req.Header.Get("Content-Encoding") == "gzip" {
+						body, err := core.NewGzipDecompressionReader(req.Body)
+						Expect(err).To(BeNil())
+						_, err = bodyBuf.ReadFrom(body)
+						Expect(err).To(BeNil())
+					} else {
+						_, err := bodyBuf.ReadFrom(req.Body)
+						Expect(err).To(BeNil())
+					}
+					fmt.Fprintf(GinkgoWriter, "  Request body: %s", bodyBuf.String())
+
+					// Sleep a short time to support a timeout test
+					time.Sleep(100 * time.Millisecond)
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprintf(res, "%s", `{"ip": "IP", "region": "Region", "pool_id": "PoolID", "pool_name": "PoolName", "destinations": ["Destinations"], "updated_at": "2019-01-01T12:00:00.000Z"}`)
+				}))
+			})
+			It(`Invoke UpdateIP successfully with retries`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+				eventNotificationsService.EnableRetries(0, 0)
+
+				// Construct an instance of the UpdateIPOptions model
+				updateIPOptionsModel := new(eventnotificationsv1.UpdateIPOptions)
+				updateIPOptionsModel.InstanceID = core.StringPtr("testString")
+				updateIPOptionsModel.IP = core.StringPtr("testString")
+				updateIPOptionsModel.PoolID = core.StringPtr("testString")
+				updateIPOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with a Context to test a timeout error
+				ctx, cancelFunc := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc()
+				_, _, operationErr := eventNotificationsService.UpdateIPWithContext(ctx, updateIPOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+
+				// Disable retries and test again
+				eventNotificationsService.DisableRetries()
+				result, response, operationErr := eventNotificationsService.UpdateIP(updateIPOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+				// Re-test the timeout error with retries disabled
+				ctx, cancelFunc2 := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc2()
+				_, _, operationErr = eventNotificationsService.UpdateIPWithContext(ctx, updateIPOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(updateIPPath))
+					Expect(req.Method).To(Equal("PATCH"))
+
+					// For gzip-disabled operation, verify Content-Encoding is not set.
+					Expect(req.Header.Get("Content-Encoding")).To(BeEmpty())
+
+					// If there is a body, then make sure we can read it
+					bodyBuf := new(bytes.Buffer)
+					if req.Header.Get("Content-Encoding") == "gzip" {
+						body, err := core.NewGzipDecompressionReader(req.Body)
+						Expect(err).To(BeNil())
+						_, err = bodyBuf.ReadFrom(body)
+						Expect(err).To(BeNil())
+					} else {
+						_, err := bodyBuf.ReadFrom(req.Body)
+						Expect(err).To(BeNil())
+					}
+					fmt.Fprintf(GinkgoWriter, "  Request body: %s", bodyBuf.String())
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprintf(res, "%s", `{"ip": "IP", "region": "Region", "pool_id": "PoolID", "pool_name": "PoolName", "destinations": ["Destinations"], "updated_at": "2019-01-01T12:00:00.000Z"}`)
+				}))
+			})
+			It(`Invoke UpdateIP successfully`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Invoke operation with nil options model (negative test)
+				result, response, operationErr := eventNotificationsService.UpdateIP(nil)
+				Expect(operationErr).NotTo(BeNil())
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+
+				// Construct an instance of the UpdateIPOptions model
+				updateIPOptionsModel := new(eventnotificationsv1.UpdateIPOptions)
+				updateIPOptionsModel.InstanceID = core.StringPtr("testString")
+				updateIPOptionsModel.IP = core.StringPtr("testString")
+				updateIPOptionsModel.PoolID = core.StringPtr("testString")
+				updateIPOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with valid options model (positive test)
+				result, response, operationErr = eventNotificationsService.UpdateIP(updateIPOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+			})
+			It(`Invoke UpdateIP with error: Operation validation and request error`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the UpdateIPOptions model
+				updateIPOptionsModel := new(eventnotificationsv1.UpdateIPOptions)
+				updateIPOptionsModel.InstanceID = core.StringPtr("testString")
+				updateIPOptionsModel.IP = core.StringPtr("testString")
+				updateIPOptionsModel.PoolID = core.StringPtr("testString")
+				updateIPOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Invoke operation with empty URL (negative test)
+				err := eventNotificationsService.SetServiceURL("")
+				Expect(err).To(BeNil())
+				result, response, operationErr := eventNotificationsService.UpdateIP(updateIPOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring(core.ERRORMSG_SERVICE_URL_MISSING))
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+				// Construct a second instance of the UpdateIPOptions model with no property values
+				updateIPOptionsModelNew := new(eventnotificationsv1.UpdateIPOptions)
+				// Invoke operation with invalid model (negative test)
+				result, response, operationErr = eventNotificationsService.UpdateIP(updateIPOptionsModelNew)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint with missing response body`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Set success status code with no respoonse body
+					res.WriteHeader(200)
+				}))
+			})
+			It(`Invoke UpdateIP successfully`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the UpdateIPOptions model
+				updateIPOptionsModel := new(eventnotificationsv1.UpdateIPOptions)
+				updateIPOptionsModel.InstanceID = core.StringPtr("testString")
+				updateIPOptionsModel.IP = core.StringPtr("testString")
+				updateIPOptionsModel.PoolID = core.StringPtr("testString")
+				updateIPOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation
+				result, response, operationErr := eventNotificationsService.UpdateIP(updateIPOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+
+				// Verify a nil result
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
+	Describe(`CreatePool(createPoolOptions *CreatePoolOptions) - Operation response error`, func() {
+		createPoolPath := "/v1/instances/testString/pools"
+		Context(`Using mock server endpoint with invalid JSON response`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(createPoolPath))
+					Expect(req.Method).To(Equal("POST"))
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(201)
+					fmt.Fprint(res, `} this is not valid json {`)
+				}))
+			})
+			It(`Invoke CreatePool with error: Operation response processing error`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the CreatePoolOptions model
+				createPoolOptionsModel := new(eventnotificationsv1.CreatePoolOptions)
+				createPoolOptionsModel.InstanceID = core.StringPtr("testString")
+				createPoolOptionsModel.Name = core.StringPtr("testString")
+				createPoolOptionsModel.Description = core.StringPtr("testString")
+				createPoolOptionsModel.Tags = []string{"testString"}
+				createPoolOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Expect response parsing to fail since we are receiving a text/plain response
+				result, response, operationErr := eventNotificationsService.CreatePool(createPoolOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).To(BeNil())
+
+				// Enable retries and test again
+				eventNotificationsService.EnableRetries(0, 0)
+				result, response, operationErr = eventNotificationsService.CreatePool(createPoolOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
+	Describe(`CreatePool(createPoolOptions *CreatePoolOptions)`, func() {
+		createPoolPath := "/v1/instances/testString/pools"
+		Context(`Using mock server endpoint with timeout`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(createPoolPath))
+					Expect(req.Method).To(Equal("POST"))
+
+					// For gzip-disabled operation, verify Content-Encoding is not set.
+					Expect(req.Header.Get("Content-Encoding")).To(BeEmpty())
+
+					// If there is a body, then make sure we can read it
+					bodyBuf := new(bytes.Buffer)
+					if req.Header.Get("Content-Encoding") == "gzip" {
+						body, err := core.NewGzipDecompressionReader(req.Body)
+						Expect(err).To(BeNil())
+						_, err = bodyBuf.ReadFrom(body)
+						Expect(err).To(BeNil())
+					} else {
+						_, err := bodyBuf.ReadFrom(req.Body)
+						Expect(err).To(BeNil())
+					}
+					fmt.Fprintf(GinkgoWriter, "  Request body: %s", bodyBuf.String())
+
+					// Sleep a short time to support a timeout test
+					time.Sleep(100 * time.Millisecond)
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(201)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "destinations": ["Destinations"], "ips": ["Ips"], "tags": ["Tags"], "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}`)
+				}))
+			})
+			It(`Invoke CreatePool successfully with retries`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+				eventNotificationsService.EnableRetries(0, 0)
+
+				// Construct an instance of the CreatePoolOptions model
+				createPoolOptionsModel := new(eventnotificationsv1.CreatePoolOptions)
+				createPoolOptionsModel.InstanceID = core.StringPtr("testString")
+				createPoolOptionsModel.Name = core.StringPtr("testString")
+				createPoolOptionsModel.Description = core.StringPtr("testString")
+				createPoolOptionsModel.Tags = []string{"testString"}
+				createPoolOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with a Context to test a timeout error
+				ctx, cancelFunc := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc()
+				_, _, operationErr := eventNotificationsService.CreatePoolWithContext(ctx, createPoolOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+
+				// Disable retries and test again
+				eventNotificationsService.DisableRetries()
+				result, response, operationErr := eventNotificationsService.CreatePool(createPoolOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+				// Re-test the timeout error with retries disabled
+				ctx, cancelFunc2 := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc2()
+				_, _, operationErr = eventNotificationsService.CreatePoolWithContext(ctx, createPoolOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(createPoolPath))
+					Expect(req.Method).To(Equal("POST"))
+
+					// For gzip-disabled operation, verify Content-Encoding is not set.
+					Expect(req.Header.Get("Content-Encoding")).To(BeEmpty())
+
+					// If there is a body, then make sure we can read it
+					bodyBuf := new(bytes.Buffer)
+					if req.Header.Get("Content-Encoding") == "gzip" {
+						body, err := core.NewGzipDecompressionReader(req.Body)
+						Expect(err).To(BeNil())
+						_, err = bodyBuf.ReadFrom(body)
+						Expect(err).To(BeNil())
+					} else {
+						_, err := bodyBuf.ReadFrom(req.Body)
+						Expect(err).To(BeNil())
+					}
+					fmt.Fprintf(GinkgoWriter, "  Request body: %s", bodyBuf.String())
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(201)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "destinations": ["Destinations"], "ips": ["Ips"], "tags": ["Tags"], "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}`)
+				}))
+			})
+			It(`Invoke CreatePool successfully`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Invoke operation with nil options model (negative test)
+				result, response, operationErr := eventNotificationsService.CreatePool(nil)
+				Expect(operationErr).NotTo(BeNil())
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+
+				// Construct an instance of the CreatePoolOptions model
+				createPoolOptionsModel := new(eventnotificationsv1.CreatePoolOptions)
+				createPoolOptionsModel.InstanceID = core.StringPtr("testString")
+				createPoolOptionsModel.Name = core.StringPtr("testString")
+				createPoolOptionsModel.Description = core.StringPtr("testString")
+				createPoolOptionsModel.Tags = []string{"testString"}
+				createPoolOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with valid options model (positive test)
+				result, response, operationErr = eventNotificationsService.CreatePool(createPoolOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+			})
+			It(`Invoke CreatePool with error: Operation validation and request error`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the CreatePoolOptions model
+				createPoolOptionsModel := new(eventnotificationsv1.CreatePoolOptions)
+				createPoolOptionsModel.InstanceID = core.StringPtr("testString")
+				createPoolOptionsModel.Name = core.StringPtr("testString")
+				createPoolOptionsModel.Description = core.StringPtr("testString")
+				createPoolOptionsModel.Tags = []string{"testString"}
+				createPoolOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Invoke operation with empty URL (negative test)
+				err := eventNotificationsService.SetServiceURL("")
+				Expect(err).To(BeNil())
+				result, response, operationErr := eventNotificationsService.CreatePool(createPoolOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring(core.ERRORMSG_SERVICE_URL_MISSING))
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+				// Construct a second instance of the CreatePoolOptions model with no property values
+				createPoolOptionsModelNew := new(eventnotificationsv1.CreatePoolOptions)
+				// Invoke operation with invalid model (negative test)
+				result, response, operationErr = eventNotificationsService.CreatePool(createPoolOptionsModelNew)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint with missing response body`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Set success status code with no respoonse body
+					res.WriteHeader(201)
+				}))
+			})
+			It(`Invoke CreatePool successfully`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the CreatePoolOptions model
+				createPoolOptionsModel := new(eventnotificationsv1.CreatePoolOptions)
+				createPoolOptionsModel.InstanceID = core.StringPtr("testString")
+				createPoolOptionsModel.Name = core.StringPtr("testString")
+				createPoolOptionsModel.Description = core.StringPtr("testString")
+				createPoolOptionsModel.Tags = []string{"testString"}
+				createPoolOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation
+				result, response, operationErr := eventNotificationsService.CreatePool(createPoolOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+
+				// Verify a nil result
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
+	Describe(`ListPools(listPoolsOptions *ListPoolsOptions) - Operation response error`, func() {
+		listPoolsPath := "/v1/instances/testString/pools"
+		Context(`Using mock server endpoint with invalid JSON response`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(listPoolsPath))
+					Expect(req.Method).To(Equal("GET"))
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprint(res, `} this is not valid json {`)
+				}))
+			})
+			It(`Invoke ListPools with error: Operation response processing error`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the ListPoolsOptions model
+				listPoolsOptionsModel := new(eventnotificationsv1.ListPoolsOptions)
+				listPoolsOptionsModel.InstanceID = core.StringPtr("testString")
+				listPoolsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Expect response parsing to fail since we are receiving a text/plain response
+				result, response, operationErr := eventNotificationsService.ListPools(listPoolsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).To(BeNil())
+
+				// Enable retries and test again
+				eventNotificationsService.EnableRetries(0, 0)
+				result, response, operationErr = eventNotificationsService.ListPools(listPoolsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
+	Describe(`ListPools(listPoolsOptions *ListPoolsOptions)`, func() {
+		listPoolsPath := "/v1/instances/testString/pools"
+		Context(`Using mock server endpoint with timeout`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(listPoolsPath))
+					Expect(req.Method).To(Equal("GET"))
+
+					// Sleep a short time to support a timeout test
+					time.Sleep(100 * time.Millisecond)
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprintf(res, "%s", `{"total_count": 10, "offset": 6, "limit": 5, "pools": [{"id": "ID", "name": "Name", "description": "Description", "destinations": ["Destinations"], "ips": ["Ips"], "tags": ["Tags"], "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}]}`)
+				}))
+			})
+			It(`Invoke ListPools successfully with retries`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+				eventNotificationsService.EnableRetries(0, 0)
+
+				// Construct an instance of the ListPoolsOptions model
+				listPoolsOptionsModel := new(eventnotificationsv1.ListPoolsOptions)
+				listPoolsOptionsModel.InstanceID = core.StringPtr("testString")
+				listPoolsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with a Context to test a timeout error
+				ctx, cancelFunc := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc()
+				_, _, operationErr := eventNotificationsService.ListPoolsWithContext(ctx, listPoolsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+
+				// Disable retries and test again
+				eventNotificationsService.DisableRetries()
+				result, response, operationErr := eventNotificationsService.ListPools(listPoolsOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+				// Re-test the timeout error with retries disabled
+				ctx, cancelFunc2 := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc2()
+				_, _, operationErr = eventNotificationsService.ListPoolsWithContext(ctx, listPoolsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(listPoolsPath))
+					Expect(req.Method).To(Equal("GET"))
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprintf(res, "%s", `{"total_count": 10, "offset": 6, "limit": 5, "pools": [{"id": "ID", "name": "Name", "description": "Description", "destinations": ["Destinations"], "ips": ["Ips"], "tags": ["Tags"], "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}]}`)
+				}))
+			})
+			It(`Invoke ListPools successfully`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Invoke operation with nil options model (negative test)
+				result, response, operationErr := eventNotificationsService.ListPools(nil)
+				Expect(operationErr).NotTo(BeNil())
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+
+				// Construct an instance of the ListPoolsOptions model
+				listPoolsOptionsModel := new(eventnotificationsv1.ListPoolsOptions)
+				listPoolsOptionsModel.InstanceID = core.StringPtr("testString")
+				listPoolsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with valid options model (positive test)
+				result, response, operationErr = eventNotificationsService.ListPools(listPoolsOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+			})
+			It(`Invoke ListPools with error: Operation validation and request error`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the ListPoolsOptions model
+				listPoolsOptionsModel := new(eventnotificationsv1.ListPoolsOptions)
+				listPoolsOptionsModel.InstanceID = core.StringPtr("testString")
+				listPoolsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Invoke operation with empty URL (negative test)
+				err := eventNotificationsService.SetServiceURL("")
+				Expect(err).To(BeNil())
+				result, response, operationErr := eventNotificationsService.ListPools(listPoolsOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring(core.ERRORMSG_SERVICE_URL_MISSING))
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+				// Construct a second instance of the ListPoolsOptions model with no property values
+				listPoolsOptionsModelNew := new(eventnotificationsv1.ListPoolsOptions)
+				// Invoke operation with invalid model (negative test)
+				result, response, operationErr = eventNotificationsService.ListPools(listPoolsOptionsModelNew)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint with missing response body`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Set success status code with no respoonse body
+					res.WriteHeader(200)
+				}))
+			})
+			It(`Invoke ListPools successfully`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the ListPoolsOptions model
+				listPoolsOptionsModel := new(eventnotificationsv1.ListPoolsOptions)
+				listPoolsOptionsModel.InstanceID = core.StringPtr("testString")
+				listPoolsOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation
+				result, response, operationErr := eventNotificationsService.ListPools(listPoolsOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+
+				// Verify a nil result
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
+	Describe(`UpdatePool(updatePoolOptions *UpdatePoolOptions) - Operation response error`, func() {
+		updatePoolPath := "/v1/instances/testString/pools/testString"
+		Context(`Using mock server endpoint with invalid JSON response`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(updatePoolPath))
+					Expect(req.Method).To(Equal("PATCH"))
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprint(res, `} this is not valid json {`)
+				}))
+			})
+			It(`Invoke UpdatePool with error: Operation response processing error`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the UpdatePoolOptions model
+				updatePoolOptionsModel := new(eventnotificationsv1.UpdatePoolOptions)
+				updatePoolOptionsModel.InstanceID = core.StringPtr("testString")
+				updatePoolOptionsModel.PoolID = core.StringPtr("testString")
+				updatePoolOptionsModel.Name = core.StringPtr("testString")
+				updatePoolOptionsModel.Description = core.StringPtr("testString")
+				updatePoolOptionsModel.Tags = []string{"testString"}
+				updatePoolOptionsModel.Ips = []string{"testString"}
+				updatePoolOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Expect response parsing to fail since we are receiving a text/plain response
+				result, response, operationErr := eventNotificationsService.UpdatePool(updatePoolOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).To(BeNil())
+
+				// Enable retries and test again
+				eventNotificationsService.EnableRetries(0, 0)
+				result, response, operationErr = eventNotificationsService.UpdatePool(updatePoolOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
+	Describe(`UpdatePool(updatePoolOptions *UpdatePoolOptions)`, func() {
+		updatePoolPath := "/v1/instances/testString/pools/testString"
+		Context(`Using mock server endpoint with timeout`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(updatePoolPath))
+					Expect(req.Method).To(Equal("PATCH"))
+
+					// For gzip-disabled operation, verify Content-Encoding is not set.
+					Expect(req.Header.Get("Content-Encoding")).To(BeEmpty())
+
+					// If there is a body, then make sure we can read it
+					bodyBuf := new(bytes.Buffer)
+					if req.Header.Get("Content-Encoding") == "gzip" {
+						body, err := core.NewGzipDecompressionReader(req.Body)
+						Expect(err).To(BeNil())
+						_, err = bodyBuf.ReadFrom(body)
+						Expect(err).To(BeNil())
+					} else {
+						_, err := bodyBuf.ReadFrom(req.Body)
+						Expect(err).To(BeNil())
+					}
+					fmt.Fprintf(GinkgoWriter, "  Request body: %s", bodyBuf.String())
+
+					// Sleep a short time to support a timeout test
+					time.Sleep(100 * time.Millisecond)
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "destinations": ["Destinations"], "ips": ["Ips"], "tags": ["Tags"], "updated_at": "2019-01-01T12:00:00.000Z"}`)
+				}))
+			})
+			It(`Invoke UpdatePool successfully with retries`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+				eventNotificationsService.EnableRetries(0, 0)
+
+				// Construct an instance of the UpdatePoolOptions model
+				updatePoolOptionsModel := new(eventnotificationsv1.UpdatePoolOptions)
+				updatePoolOptionsModel.InstanceID = core.StringPtr("testString")
+				updatePoolOptionsModel.PoolID = core.StringPtr("testString")
+				updatePoolOptionsModel.Name = core.StringPtr("testString")
+				updatePoolOptionsModel.Description = core.StringPtr("testString")
+				updatePoolOptionsModel.Tags = []string{"testString"}
+				updatePoolOptionsModel.Ips = []string{"testString"}
+				updatePoolOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with a Context to test a timeout error
+				ctx, cancelFunc := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc()
+				_, _, operationErr := eventNotificationsService.UpdatePoolWithContext(ctx, updatePoolOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+
+				// Disable retries and test again
+				eventNotificationsService.DisableRetries()
+				result, response, operationErr := eventNotificationsService.UpdatePool(updatePoolOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+				// Re-test the timeout error with retries disabled
+				ctx, cancelFunc2 := context.WithTimeout(context.Background(), 80*time.Millisecond)
+				defer cancelFunc2()
+				_, _, operationErr = eventNotificationsService.UpdatePoolWithContext(ctx, updatePoolOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring("deadline exceeded"))
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(updatePoolPath))
+					Expect(req.Method).To(Equal("PATCH"))
+
+					// For gzip-disabled operation, verify Content-Encoding is not set.
+					Expect(req.Header.Get("Content-Encoding")).To(BeEmpty())
+
+					// If there is a body, then make sure we can read it
+					bodyBuf := new(bytes.Buffer)
+					if req.Header.Get("Content-Encoding") == "gzip" {
+						body, err := core.NewGzipDecompressionReader(req.Body)
+						Expect(err).To(BeNil())
+						_, err = bodyBuf.ReadFrom(body)
+						Expect(err).To(BeNil())
+					} else {
+						_, err := bodyBuf.ReadFrom(req.Body)
+						Expect(err).To(BeNil())
+					}
+					fmt.Fprintf(GinkgoWriter, "  Request body: %s", bodyBuf.String())
+
+					// Set mock response
+					res.Header().Set("Content-type", "application/json")
+					res.WriteHeader(200)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "destinations": ["Destinations"], "ips": ["Ips"], "tags": ["Tags"], "updated_at": "2019-01-01T12:00:00.000Z"}`)
+				}))
+			})
+			It(`Invoke UpdatePool successfully`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Invoke operation with nil options model (negative test)
+				result, response, operationErr := eventNotificationsService.UpdatePool(nil)
+				Expect(operationErr).NotTo(BeNil())
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+
+				// Construct an instance of the UpdatePoolOptions model
+				updatePoolOptionsModel := new(eventnotificationsv1.UpdatePoolOptions)
+				updatePoolOptionsModel.InstanceID = core.StringPtr("testString")
+				updatePoolOptionsModel.PoolID = core.StringPtr("testString")
+				updatePoolOptionsModel.Name = core.StringPtr("testString")
+				updatePoolOptionsModel.Description = core.StringPtr("testString")
+				updatePoolOptionsModel.Tags = []string{"testString"}
+				updatePoolOptionsModel.Ips = []string{"testString"}
+				updatePoolOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with valid options model (positive test)
+				result, response, operationErr = eventNotificationsService.UpdatePool(updatePoolOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+				Expect(result).ToNot(BeNil())
+
+			})
+			It(`Invoke UpdatePool with error: Operation validation and request error`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the UpdatePoolOptions model
+				updatePoolOptionsModel := new(eventnotificationsv1.UpdatePoolOptions)
+				updatePoolOptionsModel.InstanceID = core.StringPtr("testString")
+				updatePoolOptionsModel.PoolID = core.StringPtr("testString")
+				updatePoolOptionsModel.Name = core.StringPtr("testString")
+				updatePoolOptionsModel.Description = core.StringPtr("testString")
+				updatePoolOptionsModel.Tags = []string{"testString"}
+				updatePoolOptionsModel.Ips = []string{"testString"}
+				updatePoolOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Invoke operation with empty URL (negative test)
+				err := eventNotificationsService.SetServiceURL("")
+				Expect(err).To(BeNil())
+				result, response, operationErr := eventNotificationsService.UpdatePool(updatePoolOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring(core.ERRORMSG_SERVICE_URL_MISSING))
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+				// Construct a second instance of the UpdatePoolOptions model with no property values
+				updatePoolOptionsModelNew := new(eventnotificationsv1.UpdatePoolOptions)
+				// Invoke operation with invalid model (negative test)
+				result, response, operationErr = eventNotificationsService.UpdatePool(updatePoolOptionsModelNew)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).To(BeNil())
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+		Context(`Using mock server endpoint with missing response body`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Set success status code with no respoonse body
+					res.WriteHeader(200)
+				}))
+			})
+			It(`Invoke UpdatePool successfully`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the UpdatePoolOptions model
+				updatePoolOptionsModel := new(eventnotificationsv1.UpdatePoolOptions)
+				updatePoolOptionsModel.InstanceID = core.StringPtr("testString")
+				updatePoolOptionsModel.PoolID = core.StringPtr("testString")
+				updatePoolOptionsModel.Name = core.StringPtr("testString")
+				updatePoolOptionsModel.Description = core.StringPtr("testString")
+				updatePoolOptionsModel.Tags = []string{"testString"}
+				updatePoolOptionsModel.Ips = []string{"testString"}
+				updatePoolOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation
+				result, response, operationErr := eventNotificationsService.UpdatePool(updatePoolOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+
+				// Verify a nil result
+				Expect(result).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
+	Describe(`DeletePool(deletePoolOptions *DeletePoolOptions)`, func() {
+		deletePoolPath := "/v1/instances/testString/pools/testString"
+		Context(`Using mock server endpoint`, func() {
+			BeforeEach(func() {
+				testServer = httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+					defer GinkgoRecover()
+
+					// Verify the contents of the request
+					Expect(req.URL.EscapedPath()).To(Equal(deletePoolPath))
+					Expect(req.Method).To(Equal("DELETE"))
+
+					res.WriteHeader(204)
+				}))
+			})
+			It(`Invoke DeletePool successfully`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Invoke operation with nil options model (negative test)
+				response, operationErr := eventNotificationsService.DeletePool(nil)
+				Expect(operationErr).NotTo(BeNil())
+				Expect(response).To(BeNil())
+
+				// Construct an instance of the DeletePoolOptions model
+				deletePoolOptionsModel := new(eventnotificationsv1.DeletePoolOptions)
+				deletePoolOptionsModel.InstanceID = core.StringPtr("testString")
+				deletePoolOptionsModel.PoolID = core.StringPtr("testString")
+				deletePoolOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+
+				// Invoke operation with valid options model (positive test)
+				response, operationErr = eventNotificationsService.DeletePool(deletePoolOptionsModel)
+				Expect(operationErr).To(BeNil())
+				Expect(response).ToNot(BeNil())
+			})
+			It(`Invoke DeletePool with error: Operation validation and request error`, func() {
+				eventNotificationsService, serviceErr := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
+					URL:           testServer.URL,
+					Authenticator: &core.NoAuthAuthenticator{},
+				})
+				Expect(serviceErr).To(BeNil())
+				Expect(eventNotificationsService).ToNot(BeNil())
+
+				// Construct an instance of the DeletePoolOptions model
+				deletePoolOptionsModel := new(eventnotificationsv1.DeletePoolOptions)
+				deletePoolOptionsModel.InstanceID = core.StringPtr("testString")
+				deletePoolOptionsModel.PoolID = core.StringPtr("testString")
+				deletePoolOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
+				// Invoke operation with empty URL (negative test)
+				err := eventNotificationsService.SetServiceURL("")
+				Expect(err).To(BeNil())
+				response, operationErr := eventNotificationsService.DeletePool(deletePoolOptionsModel)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(operationErr.Error()).To(ContainSubstring(core.ERRORMSG_SERVICE_URL_MISSING))
+				Expect(response).To(BeNil())
+				// Construct a second instance of the DeletePoolOptions model with no property values
+				deletePoolOptionsModelNew := new(eventnotificationsv1.DeletePoolOptions)
+				// Invoke operation with invalid model (negative test)
+				response, operationErr = eventNotificationsService.DeletePool(deletePoolOptionsModelNew)
+				Expect(operationErr).ToNot(BeNil())
+				Expect(response).To(BeNil())
+			})
+			AfterEach(func() {
+				testServer.Close()
+			})
+		})
+	})
 	Describe(`Model constructor tests`, func() {
 		Context(`Using a service client instance`, func() {
 			eventNotificationsService, _ := eventnotificationsv1.NewEventNotificationsV1(&eventnotificationsv1.EventNotificationsV1Options{
@@ -15819,6 +17368,38 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				Expect(createIntegrationOptionsModel.Type).To(Equal(core.StringPtr("collect_failed_events")))
 				Expect(createIntegrationOptionsModel.Metadata).To(Equal(integrationCreateMetadataModel))
 				Expect(createIntegrationOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
+			})
+			It(`Invoke NewCreateIpsOptions successfully`, func() {
+				// Construct an instance of the CreateIpsOptions model
+				instanceID := "testString"
+				createIpsOptionsCount := int64(1)
+				createIpsOptionsModel := eventNotificationsService.NewCreateIpsOptions(instanceID, createIpsOptionsCount)
+				createIpsOptionsModel.SetInstanceID("testString")
+				createIpsOptionsModel.SetCount(int64(1))
+				createIpsOptionsModel.SetPoolID("testString")
+				createIpsOptionsModel.SetHeaders(map[string]string{"foo": "bar"})
+				Expect(createIpsOptionsModel).ToNot(BeNil())
+				Expect(createIpsOptionsModel.InstanceID).To(Equal(core.StringPtr("testString")))
+				Expect(createIpsOptionsModel.Count).To(Equal(core.Int64Ptr(int64(1))))
+				Expect(createIpsOptionsModel.PoolID).To(Equal(core.StringPtr("testString")))
+				Expect(createIpsOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
+			})
+			It(`Invoke NewCreatePoolOptions successfully`, func() {
+				// Construct an instance of the CreatePoolOptions model
+				instanceID := "testString"
+				createPoolOptionsName := "testString"
+				createPoolOptionsModel := eventNotificationsService.NewCreatePoolOptions(instanceID, createPoolOptionsName)
+				createPoolOptionsModel.SetInstanceID("testString")
+				createPoolOptionsModel.SetName("testString")
+				createPoolOptionsModel.SetDescription("testString")
+				createPoolOptionsModel.SetTags([]string{"testString"})
+				createPoolOptionsModel.SetHeaders(map[string]string{"foo": "bar"})
+				Expect(createPoolOptionsModel).ToNot(BeNil())
+				Expect(createPoolOptionsModel.InstanceID).To(Equal(core.StringPtr("testString")))
+				Expect(createPoolOptionsModel.Name).To(Equal(core.StringPtr("testString")))
+				Expect(createPoolOptionsModel.Description).To(Equal(core.StringPtr("testString")))
+				Expect(createPoolOptionsModel.Tags).To(Equal([]string{"testString"}))
+				Expect(createPoolOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
 			})
 			It(`Invoke NewCreateSMTPConfigurationOptions successfully`, func() {
 				// Construct an instance of the CreateSMTPConfigurationOptions model
@@ -16025,6 +17606,19 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				Expect(deleteDomainOptionsModel.InstanceID).To(Equal(core.StringPtr("testString")))
 				Expect(deleteDomainOptionsModel.ID).To(Equal(core.StringPtr("testString")))
 				Expect(deleteDomainOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
+			})
+			It(`Invoke NewDeletePoolOptions successfully`, func() {
+				// Construct an instance of the DeletePoolOptions model
+				instanceID := "testString"
+				poolID := "testString"
+				deletePoolOptionsModel := eventNotificationsService.NewDeletePoolOptions(instanceID, poolID)
+				deletePoolOptionsModel.SetInstanceID("testString")
+				deletePoolOptionsModel.SetPoolID("testString")
+				deletePoolOptionsModel.SetHeaders(map[string]string{"foo": "bar"})
+				Expect(deletePoolOptionsModel).ToNot(BeNil())
+				Expect(deletePoolOptionsModel.InstanceID).To(Equal(core.StringPtr("testString")))
+				Expect(deletePoolOptionsModel.PoolID).To(Equal(core.StringPtr("testString")))
+				Expect(deletePoolOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
 			})
 			It(`Invoke NewDeleteSMTPConfigurationOptions successfully`, func() {
 				// Construct an instance of the DeleteSMTPConfigurationOptions model
@@ -16501,6 +18095,26 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				Expect(listIntegrationsOptionsModel.Search).To(Equal(core.StringPtr("testString")))
 				Expect(listIntegrationsOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
 			})
+			It(`Invoke NewListIpsOptions successfully`, func() {
+				// Construct an instance of the ListIpsOptions model
+				instanceID := "testString"
+				listIpsOptionsModel := eventNotificationsService.NewListIpsOptions(instanceID)
+				listIpsOptionsModel.SetInstanceID("testString")
+				listIpsOptionsModel.SetHeaders(map[string]string{"foo": "bar"})
+				Expect(listIpsOptionsModel).ToNot(BeNil())
+				Expect(listIpsOptionsModel.InstanceID).To(Equal(core.StringPtr("testString")))
+				Expect(listIpsOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
+			})
+			It(`Invoke NewListPoolsOptions successfully`, func() {
+				// Construct an instance of the ListPoolsOptions model
+				instanceID := "testString"
+				listPoolsOptionsModel := eventNotificationsService.NewListPoolsOptions(instanceID)
+				listPoolsOptionsModel.SetInstanceID("testString")
+				listPoolsOptionsModel.SetHeaders(map[string]string{"foo": "bar"})
+				Expect(listPoolsOptionsModel).ToNot(BeNil())
+				Expect(listPoolsOptionsModel.InstanceID).To(Equal(core.StringPtr("testString")))
+				Expect(listPoolsOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
+			})
 			It(`Invoke NewListPreDefinedTemplatesOptions successfully`, func() {
 				// Construct an instance of the ListPreDefinedTemplatesOptions model
 				instanceID := "testString"
@@ -16952,6 +18566,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				updateDestinationOptionsModel.SetIcon128x128ContentType("testString")
 				updateDestinationOptionsModel.SetIcon128x1282x(CreateMockReader("This is a mock file."))
 				updateDestinationOptionsModel.SetIcon128x1282xContentType("testString")
+				updateDestinationOptionsModel.SetPoolID("testString")
 				updateDestinationOptionsModel.SetHeaders(map[string]string{"foo": "bar"})
 				Expect(updateDestinationOptionsModel).ToNot(BeNil())
 				Expect(updateDestinationOptionsModel.InstanceID).To(Equal(core.StringPtr("testString")))
@@ -16974,6 +18589,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				Expect(updateDestinationOptionsModel.Icon128x128ContentType).To(Equal(core.StringPtr("testString")))
 				Expect(updateDestinationOptionsModel.Icon128x1282x).To(Equal(CreateMockReader("This is a mock file.")))
 				Expect(updateDestinationOptionsModel.Icon128x1282xContentType).To(Equal(core.StringPtr("testString")))
+				Expect(updateDestinationOptionsModel.PoolID).To(Equal(core.StringPtr("testString")))
 				Expect(updateDestinationOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
 			})
 			It(`Invoke NewUpdateDomainOptions successfully`, func() {
@@ -16985,11 +18601,13 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				updateDomainOptionsModel.SetInstanceID("testString")
 				updateDomainOptionsModel.SetID("testString")
 				updateDomainOptionsModel.SetDescription("testString")
+				updateDomainOptionsModel.SetPoolID("testString")
 				updateDomainOptionsModel.SetHeaders(map[string]string{"foo": "bar"})
 				Expect(updateDomainOptionsModel).ToNot(BeNil())
 				Expect(updateDomainOptionsModel.InstanceID).To(Equal(core.StringPtr("testString")))
 				Expect(updateDomainOptionsModel.ID).To(Equal(core.StringPtr("testString")))
 				Expect(updateDomainOptionsModel.Description).To(Equal(core.StringPtr("testString")))
+				Expect(updateDomainOptionsModel.PoolID).To(Equal(core.StringPtr("testString")))
 				Expect(updateDomainOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
 			})
 			It(`Invoke NewUpdateEmailSandboxDestinationOptions successfully`, func() {
@@ -17008,6 +18626,44 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				Expect(updateEmailSandboxDestinationOptionsModel.Domain).To(Equal(core.StringPtr("testString")))
 				Expect(updateEmailSandboxDestinationOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
 			})
+			It(`Invoke NewUpdateIPOptions successfully`, func() {
+				// Construct an instance of the UpdateIPOptions model
+				instanceID := "testString"
+				ip := "testString"
+				updateIPOptionsPoolID := "testString"
+				updateIPOptionsModel := eventNotificationsService.NewUpdateIPOptions(instanceID, ip, updateIPOptionsPoolID)
+				updateIPOptionsModel.SetInstanceID("testString")
+				updateIPOptionsModel.SetIP("testString")
+				updateIPOptionsModel.SetPoolID("testString")
+				updateIPOptionsModel.SetHeaders(map[string]string{"foo": "bar"})
+				Expect(updateIPOptionsModel).ToNot(BeNil())
+				Expect(updateIPOptionsModel.InstanceID).To(Equal(core.StringPtr("testString")))
+				Expect(updateIPOptionsModel.IP).To(Equal(core.StringPtr("testString")))
+				Expect(updateIPOptionsModel.PoolID).To(Equal(core.StringPtr("testString")))
+				Expect(updateIPOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
+			})
+			It(`Invoke NewUpdatePoolOptions successfully`, func() {
+				// Construct an instance of the UpdatePoolOptions model
+				instanceID := "testString"
+				poolID := "testString"
+				updatePoolOptionsIps := []string{"testString"}
+				updatePoolOptionsModel := eventNotificationsService.NewUpdatePoolOptions(instanceID, poolID, updatePoolOptionsIps)
+				updatePoolOptionsModel.SetInstanceID("testString")
+				updatePoolOptionsModel.SetPoolID("testString")
+				updatePoolOptionsModel.SetName("testString")
+				updatePoolOptionsModel.SetDescription("testString")
+				updatePoolOptionsModel.SetTags([]string{"testString"})
+				updatePoolOptionsModel.SetIps([]string{"testString"})
+				updatePoolOptionsModel.SetHeaders(map[string]string{"foo": "bar"})
+				Expect(updatePoolOptionsModel).ToNot(BeNil())
+				Expect(updatePoolOptionsModel.InstanceID).To(Equal(core.StringPtr("testString")))
+				Expect(updatePoolOptionsModel.PoolID).To(Equal(core.StringPtr("testString")))
+				Expect(updatePoolOptionsModel.Name).To(Equal(core.StringPtr("testString")))
+				Expect(updatePoolOptionsModel.Description).To(Equal(core.StringPtr("testString")))
+				Expect(updatePoolOptionsModel.Tags).To(Equal([]string{"testString"}))
+				Expect(updatePoolOptionsModel.Ips).To(Equal([]string{"testString"}))
+				Expect(updatePoolOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
+			})
 			It(`Invoke NewUpdateSMTPConfigurationOptions successfully`, func() {
 				// Construct an instance of the UpdateSMTPConfigurationOptions model
 				instanceID := "testString"
@@ -17017,12 +18673,14 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				updateSMTPConfigurationOptionsModel.SetID("testString")
 				updateSMTPConfigurationOptionsModel.SetName("testString")
 				updateSMTPConfigurationOptionsModel.SetDescription("testString")
+				updateSMTPConfigurationOptionsModel.SetPoolID("testString")
 				updateSMTPConfigurationOptionsModel.SetHeaders(map[string]string{"foo": "bar"})
 				Expect(updateSMTPConfigurationOptionsModel).ToNot(BeNil())
 				Expect(updateSMTPConfigurationOptionsModel.InstanceID).To(Equal(core.StringPtr("testString")))
 				Expect(updateSMTPConfigurationOptionsModel.ID).To(Equal(core.StringPtr("testString")))
 				Expect(updateSMTPConfigurationOptionsModel.Name).To(Equal(core.StringPtr("testString")))
 				Expect(updateSMTPConfigurationOptionsModel.Description).To(Equal(core.StringPtr("testString")))
+				Expect(updateSMTPConfigurationOptionsModel.PoolID).To(Equal(core.StringPtr("testString")))
 				Expect(updateSMTPConfigurationOptionsModel.Headers).To(Equal(map[string]string{"foo": "bar"}))
 			})
 			It(`Invoke NewUpdateSMTPUserOptions successfully`, func() {
