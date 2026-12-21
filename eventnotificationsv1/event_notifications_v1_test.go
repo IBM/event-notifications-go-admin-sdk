@@ -5985,7 +5985,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(201)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "domain_id": "DomainID", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "created_at": "2019-01-01T12:00:00.000Z"}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "created_at": "2019-01-01T12:00:00.000Z"}`)
 				}))
 			})
 			It(`Invoke CreateDestination successfully with retries`, func() {
@@ -6081,7 +6081,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(201)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "domain_id": "DomainID", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "created_at": "2019-01-01T12:00:00.000Z"}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "domain_id": "DomainID", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}`)
 				}))
 			})
 			It(`Invoke CreateDestination successfully`, func() {
@@ -6715,7 +6715,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "domain_id": "DomainID", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "domain_id": "DomainID", "pool_id": "PoolID", "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["SubscriptionNames"]}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "domain_id": "DomainID", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["SubscriptionNames"]}`)
 				}))
 			})
 			It(`Invoke GetDestination successfully with retries`, func() {
@@ -6770,7 +6770,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "domain_id": "DomainID", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "domain_id": "DomainID", "pool_id": "PoolID", "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["SubscriptionNames"]}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "domain_id": "DomainID", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["SubscriptionNames"]}`)
 				}))
 			})
 			It(`Invoke GetDestination successfully`, func() {
@@ -6974,7 +6974,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "domain_id": "DomainID", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "domain_id": "DomainID", "pool_id": "PoolID", "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["SubscriptionNames"]}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "domain_id": "DomainID", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["SubscriptionNames"]}`)
 				}))
 			})
 			It(`Invoke UpdateDestination successfully with retries`, func() {
@@ -7071,7 +7071,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "domain_id": "DomainID", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "domain_id": "DomainID", "pool_id": "PoolID", "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["SubscriptionNames"]}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "domain_id": "DomainID", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z", "subscription_count": 0, "subscription_names": ["SubscriptionNames"]}`)
 				}))
 			})
 			It(`Invoke UpdateDestination successfully`, func() {
@@ -7968,7 +7968,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "domain_id": "DomainID", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "type": "webhook", "collect_failed_events": false, "config": {"params": {"domain": "Domain", "domain_id": "DomainID", "dkim": {"public_key": "PublicKey", "selector": "Selector", "verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}}, "created_at": "2019-01-01T12:00:00.000Z"}`)
 				}))
 			})
 			It(`Invoke UpdateEmailSandboxDestination successfully`, func() {
@@ -11471,8 +11471,9 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				createSMTPConfigurationOptionsModel := new(eventnotificationsv1.CreateSMTPConfigurationOptions)
 				createSMTPConfigurationOptionsModel.InstanceID = core.StringPtr("testString")
 				createSMTPConfigurationOptionsModel.Name = core.StringPtr("testString")
-				createSMTPConfigurationOptionsModel.Domain = core.StringPtr("testString")
 				createSMTPConfigurationOptionsModel.Description = core.StringPtr("testString")
+				createSMTPConfigurationOptionsModel.Domain = core.StringPtr("testString")
+				createSMTPConfigurationOptionsModel.DomainID = core.StringPtr("testString")
 				createSMTPConfigurationOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 				// Expect response parsing to fail since we are receiving a text/plain response
 				result, response, operationErr := eventNotificationsService.CreateSMTPConfiguration(createSMTPConfigurationOptionsModel)
@@ -11525,7 +11526,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(201)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "domain": "Domain", "config": {"dkim": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}, "en_authorization": {"verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}, "created_at": "2019-01-01T12:00:00.000Z"}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "domain": "Domain", "domain_id": "DomainID", "config": {"dkim": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}, "en_authorization": {"verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}, "created_at": "2019-01-01T12:00:00.000Z"}`)
 				}))
 			})
 			It(`Invoke CreateSMTPConfiguration successfully with retries`, func() {
@@ -11541,8 +11542,9 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				createSMTPConfigurationOptionsModel := new(eventnotificationsv1.CreateSMTPConfigurationOptions)
 				createSMTPConfigurationOptionsModel.InstanceID = core.StringPtr("testString")
 				createSMTPConfigurationOptionsModel.Name = core.StringPtr("testString")
-				createSMTPConfigurationOptionsModel.Domain = core.StringPtr("testString")
 				createSMTPConfigurationOptionsModel.Description = core.StringPtr("testString")
+				createSMTPConfigurationOptionsModel.Domain = core.StringPtr("testString")
+				createSMTPConfigurationOptionsModel.DomainID = core.StringPtr("testString")
 				createSMTPConfigurationOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation with a Context to test a timeout error
@@ -11619,8 +11621,9 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				createSMTPConfigurationOptionsModel := new(eventnotificationsv1.CreateSMTPConfigurationOptions)
 				createSMTPConfigurationOptionsModel.InstanceID = core.StringPtr("testString")
 				createSMTPConfigurationOptionsModel.Name = core.StringPtr("testString")
-				createSMTPConfigurationOptionsModel.Domain = core.StringPtr("testString")
 				createSMTPConfigurationOptionsModel.Description = core.StringPtr("testString")
+				createSMTPConfigurationOptionsModel.Domain = core.StringPtr("testString")
+				createSMTPConfigurationOptionsModel.DomainID = core.StringPtr("testString")
 				createSMTPConfigurationOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation with valid options model (positive test)
@@ -11687,8 +11690,9 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				createSMTPConfigurationOptionsModel := new(eventnotificationsv1.CreateSMTPConfigurationOptions)
 				createSMTPConfigurationOptionsModel.InstanceID = core.StringPtr("testString")
 				createSMTPConfigurationOptionsModel.Name = core.StringPtr("testString")
-				createSMTPConfigurationOptionsModel.Domain = core.StringPtr("testString")
 				createSMTPConfigurationOptionsModel.Description = core.StringPtr("testString")
+				createSMTPConfigurationOptionsModel.Domain = core.StringPtr("testString")
+				createSMTPConfigurationOptionsModel.DomainID = core.StringPtr("testString")
 				createSMTPConfigurationOptionsModel.Headers = map[string]string{"x-custom-header": "x-custom-value"}
 
 				// Invoke operation
@@ -11993,9 +11997,9 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					res.WriteHeader(200)
 					requestNumber++
 					if requestNumber == 1 {
-						fmt.Fprintf(res, "%s", `{"next":{"href":"https://myhost.com/somePath?offset=1"},"total_count":2,"limit":1,"smtp_configurations":[{"id":"ID","name":"Name","description":"Description","domain":"Domain","config":{"dkim":{"txt_name":"TxtName","txt_value":"TxtValue","verification":"Verification"},"en_authorization":{"verification":"Verification"},"spf":{"txt_name":"TxtName","txt_value":"TxtValue","verification":"Verification"}},"updated_at":"2019-01-01T12:00:00.000Z"}]}`)
+						fmt.Fprintf(res, "%s", `{"next":{"href":"https://myhost.com/somePath?offset=1"},"total_count":2,"limit":1,"smtp_configurations":[{"id":"ID","name":"Name","description":"Description","domain":"Domain","domain_id":"DomainID","config":{"dkim":{"txt_name":"TxtName","txt_value":"TxtValue","verification":"Verification"},"en_authorization":{"verification":"Verification"},"spf":{"txt_name":"TxtName","txt_value":"TxtValue","verification":"Verification"}},"pool_id":"PoolID","updated_at":"2019-01-01T12:00:00.000Z"}]}`)
 					} else if requestNumber == 2 {
-						fmt.Fprintf(res, "%s", `{"total_count":2,"limit":1,"smtp_configurations":[{"id":"ID","name":"Name","description":"Description","domain":"Domain","config":{"dkim":{"txt_name":"TxtName","txt_value":"TxtValue","verification":"Verification"},"en_authorization":{"verification":"Verification"},"spf":{"txt_name":"TxtName","txt_value":"TxtValue","verification":"Verification"}},"updated_at":"2019-01-01T12:00:00.000Z"}]}`)
+						fmt.Fprintf(res, "%s", `{"total_count":2,"limit":1,"smtp_configurations":[{"id":"ID","name":"Name","description":"Description","domain":"Domain","domain_id":"DomainID","config":{"dkim":{"txt_name":"TxtName","txt_value":"TxtValue","verification":"Verification"},"en_authorization":{"verification":"Verification"},"spf":{"txt_name":"TxtName","txt_value":"TxtValue","verification":"Verification"}},"pool_id":"PoolID","updated_at":"2019-01-01T12:00:00.000Z"}]}`)
 					} else {
 						res.WriteHeader(400)
 					}
@@ -13044,7 +13048,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "domain": "Domain", "domain_id": "DomainID", "config": {"dkim": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}, "en_authorization": {"verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}, "pool_id": "PoolID", "updated_at": "2019-01-01T12:00:00.000Z"}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "name": "Name", "description": "Description", "domain": "Domain", "domain_id": "DomainID", "config": {"dkim": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}, "en_authorization": {"verification": "Verification"}, "spf": {"txt_name": "TxtName", "txt_value": "TxtValue", "verification": "Verification"}}, "updated_at": "2019-01-01T12:00:00.000Z"}`)
 				}))
 			})
 			It(`Invoke UpdateSMTPConfiguration successfully`, func() {
@@ -14586,7 +14590,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(201)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "domain": "Domain", "description": "Description", "dkim_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "dkim_verification": "DkimVerification", "spf_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "spf_verification": "SpfVerification", "cname_dkim_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "cname_dkim_verification": "CnameDkimVerification", "cname_spf_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "cname_spf_verification": "CnameSpfVerification", "return_path": "ReturnPath", "instance_id": "InstanceID", "pool_id": "PoolID", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "domain": "Domain", "description": "Description", "dkim_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "dkim_verification": "DkimVerification", "spf_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "spf_verification": "SpfVerification", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}`)
 				}))
 			})
 			It(`Invoke CreateDomain successfully`, func() {
@@ -14987,7 +14991,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "domain": "Domain", "description": "Description", "dkim_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "dkim_verification": "DkimVerification", "spf_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "spf_verification": "SpfVerification", "cname_dkim_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "cname_dkim_verification": "CnameDkimVerification", "cname_spf_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "cname_spf_verification": "CnameSpfVerification", "return_path": "ReturnPath", "instance_id": "InstanceID", "pool_id": "PoolID", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "domain": "Domain", "description": "Description", "dkim_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "dkim_verification": "DkimVerification", "spf_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "spf_verification": "SpfVerification", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}`)
 				}))
 			})
 			It(`Invoke GetDomain successfully with retries`, func() {
@@ -15292,7 +15296,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 					// Set mock response
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
-					fmt.Fprintf(res, "%s", `{"id": "ID", "domain": "Domain", "description": "Description", "dkim_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "dkim_verification": "DkimVerification", "spf_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "spf_verification": "SpfVerification", "cname_dkim_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "cname_dkim_verification": "CnameDkimVerification", "cname_spf_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "cname_spf_verification": "CnameSpfVerification", "return_path": "ReturnPath", "instance_id": "InstanceID", "pool_id": "PoolID", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}`)
+					fmt.Fprintf(res, "%s", `{"id": "ID", "domain": "Domain", "description": "Description", "dkim_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "dkim_verification": "DkimVerification", "spf_config": {"txt_name": "TxtName", "txt_value": "TxtValue"}, "spf_verification": "SpfVerification", "en_auth_verification": true, "created_at": "2019-01-01T12:00:00.000Z", "updated_at": "2019-01-01T12:00:00.000Z"}`)
 				}))
 			})
 			It(`Invoke UpdateDomain successfully with retries`, func() {
@@ -16887,7 +16891,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 
 					// Verify the contents of the request
 					Expect(req.URL.EscapedPath()).To(Equal(updatePoolPath))
-					Expect(req.Method).To(Equal("PUT"))
+					Expect(req.Method).To(Equal("PATCH"))
 					res.Header().Set("Content-type", "application/json")
 					res.WriteHeader(200)
 					fmt.Fprint(res, `} this is not valid json {`)
@@ -16937,7 +16941,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 
 					// Verify the contents of the request
 					Expect(req.URL.EscapedPath()).To(Equal(updatePoolPath))
-					Expect(req.Method).To(Equal("PUT"))
+					Expect(req.Method).To(Equal("PATCH"))
 
 					// For gzip-disabled operation, verify Content-Encoding is not set.
 					Expect(req.Header.Get("Content-Encoding")).To(BeEmpty())
@@ -17015,7 +17019,7 @@ var _ = Describe(`EventNotificationsV1`, func() {
 
 					// Verify the contents of the request
 					Expect(req.URL.EscapedPath()).To(Equal(updatePoolPath))
-					Expect(req.Method).To(Equal("PUT"))
+					Expect(req.Method).To(Equal("PATCH"))
 
 					// For gzip-disabled operation, verify Content-Encoding is not set.
 					Expect(req.Header.Get("Content-Encoding")).To(BeEmpty())
@@ -18388,7 +18392,6 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				Expect(emailAttachmentModel.Filename).To(Equal(core.StringPtr("testString")))
 				Expect(emailAttachmentModel.ContentType).To(Equal(core.StringPtr("testString")))
 				Expect(emailAttachmentModel.Disposition).To(Equal(core.StringPtr("attachment")))
-
 				// Construct an instance of the NotificationCreate model
 				notificationCreateModel := new(eventnotificationsv1.NotificationCreate)
 				Expect(notificationCreateModel).ToNot(BeNil())
@@ -18593,7 +18596,8 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				// Construct an instance of the UpdateDomainOptions model
 				instanceID := "testString"
 				id := "testString"
-				updateDomainOptionsModel := eventNotificationsService.NewUpdateDomainOptions(instanceID, id)
+				updateDomainOptionsDescription := "testString"
+				updateDomainOptionsModel := eventNotificationsService.NewUpdateDomainOptions(instanceID, id, updateDomainOptionsDescription)
 				updateDomainOptionsModel.SetInstanceID("testString")
 				updateDomainOptionsModel.SetID("testString")
 				updateDomainOptionsModel.SetDescription("testString")
@@ -18642,7 +18646,8 @@ var _ = Describe(`EventNotificationsV1`, func() {
 				// Construct an instance of the UpdatePoolOptions model
 				instanceID := "testString"
 				poolID := "testString"
-				updatePoolOptionsModel := eventNotificationsService.NewUpdatePoolOptions(instanceID, poolID)
+				updatePoolOptionsIps := []string{"testString"}
+				updatePoolOptionsModel := eventNotificationsService.NewUpdatePoolOptions(instanceID, poolID, updatePoolOptionsIps)
 				updatePoolOptionsModel.SetInstanceID("testString")
 				updatePoolOptionsModel.SetPoolID("testString")
 				updatePoolOptionsModel.SetName("testString")
@@ -20280,7 +20285,6 @@ var _ = Describe(`EventNotificationsV1`, func() {
 	})
 })
 
-//
 // Utility functions used by the generated test code
 //
 

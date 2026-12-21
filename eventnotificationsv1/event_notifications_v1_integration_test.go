@@ -134,6 +134,8 @@ var _ = Describe(`EventNotificationsV1 Integration Tests`, func() {
 		cosIntegrationID          string
 		domainID                  string
 		domain                    string
+		poolID                    string
+		ipAddress                 string
 
 		smtpConfigID          string
 		smtpUserID            string
@@ -161,8 +163,6 @@ var _ = Describe(`EventNotificationsV1 Integration Tests`, func() {
 		acTemplateID          string
 		smtpUserToClone       string
 		clonesmtpUserID       string
-		poolID                string
-		ipAddress             string
 	)
 
 	var shouldSkipTest = func() {
@@ -4484,6 +4484,172 @@ var _ = Describe(`EventNotificationsV1 Integration Tests`, func() {
 			Expect(domainResponse.Description).To(Equal(core.StringPtr(description)))
 		})
 	})
+	Describe(`CreatePool - Create an IP pool`, func() {
+		BeforeEach(func() {
+			shouldSkipTest()
+		})
+		It(`CreatePool(createPoolOptions *CreatePoolOptions)`, func() {
+
+			name := "go-sdk-ip-pool"
+			description := "IP pool description"
+
+			createPoolOptions := &eventnotificationsv1.CreatePoolOptions{
+				InstanceID:  core.StringPtr(instanceID),
+				Name:        core.StringPtr(name),
+				Description: core.StringPtr(description),
+				Tags:        []string{"go-sdk", "integration-test"},
+			}
+
+			poolResponse, response, err := eventNotificationsService.CreatePool(createPoolOptions)
+
+			Expect(err).To(BeNil())
+			Expect(response.StatusCode).To(Equal(201))
+			Expect(poolResponse).ToNot(BeNil())
+			Expect(poolResponse.ID).ToNot(BeNil())
+			Expect(poolResponse.Name).To(Equal(core.StringPtr(name)))
+			Expect(poolResponse.Description).To(Equal(core.StringPtr(description)))
+			Expect(poolResponse.CreatedAt).ToNot(BeNil())
+			poolID = *poolResponse.ID
+		})
+	})
+
+	Describe(`CreateIps - Create dedicated IPs`, func() {
+		BeforeEach(func() {
+			shouldSkipTest()
+		})
+		It(`CreateIps(createIpsOptions *CreateIpsOptions)`, func() {
+
+			createIpsOptions := &eventnotificationsv1.CreateIpsOptions{
+				InstanceID: core.StringPtr(instanceID),
+				Count:      core.Int64Ptr(int64(1)),
+			}
+
+			ipList, response, err := eventNotificationsService.CreateIps(createIpsOptions)
+
+			Expect(err).To(BeNil())
+			Expect(response.StatusCode).To(Equal(201))
+			Expect(ipList).ToNot(BeNil())
+			Expect(ipList.Ips).ToNot(BeEmpty())
+			Expect(ipList.Ips[0].IP).ToNot(BeNil())
+			Expect(ipList.Ips[0].Region).ToNot(BeNil())
+			Expect(ipList.Ips[0].CreatedAt).ToNot(BeNil())
+			ipAddress = *ipList.Ips[0].IP
+		})
+	})
+
+	Describe(`ListIps - List dedicated IPs`, func() {
+		BeforeEach(func() {
+			shouldSkipTest()
+		})
+		It(`ListIps(listIpsOptions *ListIpsOptions)`, func() {
+
+			listIpsOptions := &eventnotificationsv1.ListIpsOptions{
+				InstanceID: core.StringPtr(instanceID),
+			}
+
+			ipList, response, err := eventNotificationsService.ListIps(listIpsOptions)
+
+			Expect(err).To(BeNil())
+			Expect(response.StatusCode).To(Equal(200))
+			Expect(ipList).ToNot(BeNil())
+			Expect(ipList.TotalCount).ToNot(BeNil())
+			Expect(ipList.Offset).ToNot(BeNil())
+			Expect(ipList.Limit).ToNot(BeNil())
+
+			found := false
+			for _, item := range ipList.Ips {
+				if item.IP != nil && *item.IP == ipAddress {
+					found = true
+					break
+				}
+			}
+			Expect(found).To(BeTrue())
+		})
+	})
+
+	Describe(`UpdateIP - Update a dedicated IP`, func() {
+		BeforeEach(func() {
+			shouldSkipTest()
+		})
+		It(`UpdateIP(updateIPOptions *UpdateIPOptions)`, func() {
+
+			updateIPOptions := &eventnotificationsv1.UpdateIPOptions{
+				InstanceID: core.StringPtr(instanceID),
+				IP:         core.StringPtr(ipAddress),
+				PoolID:     core.StringPtr(poolID),
+			}
+
+			ipResponse, response, err := eventNotificationsService.UpdateIP(updateIPOptions)
+
+			Expect(err).To(BeNil())
+			Expect(response.StatusCode).To(Equal(200))
+			Expect(ipResponse).ToNot(BeNil())
+			Expect(ipResponse.IP).To(Equal(core.StringPtr(ipAddress)))
+			Expect(ipResponse.PoolID).To(Equal(core.StringPtr(poolID)))
+			Expect(ipResponse.UpdatedAt).ToNot(BeNil())
+		})
+	})
+
+	Describe(`ListPools - List IP pools`, func() {
+		BeforeEach(func() {
+			shouldSkipTest()
+		})
+		It(`ListPools(listPoolsOptions *ListPoolsOptions)`, func() {
+
+			listPoolsOptions := &eventnotificationsv1.ListPoolsOptions{
+				InstanceID: core.StringPtr(instanceID),
+			}
+
+			poolList, response, err := eventNotificationsService.ListPools(listPoolsOptions)
+
+			Expect(err).To(BeNil())
+			Expect(response.StatusCode).To(Equal(200))
+			Expect(poolList).ToNot(BeNil())
+			Expect(poolList.TotalCount).ToNot(BeNil())
+			Expect(poolList.Offset).ToNot(BeNil())
+			Expect(poolList.Limit).ToNot(BeNil())
+
+			found := false
+			for _, item := range poolList.Pools {
+				if item.ID != nil && *item.ID == poolID {
+					found = true
+					break
+				}
+			}
+			Expect(found).To(BeTrue())
+		})
+	})
+
+	Describe(`UpdatePool - Update an IP pool`, func() {
+		BeforeEach(func() {
+			shouldSkipTest()
+		})
+		It(`UpdatePool(updatePoolOptions *UpdatePoolOptions)`, func() {
+
+			name := "go-sdk-ip-pool-updated"
+			description := "IP pool description updated"
+
+			updatePoolOptions := &eventnotificationsv1.UpdatePoolOptions{
+				InstanceID:  core.StringPtr(instanceID),
+				PoolID:      core.StringPtr(poolID),
+				Name:        core.StringPtr(name),
+				Description: core.StringPtr(description),
+				Tags:        []string{"go-sdk", "updated"},
+				Ips:         []string{ipAddress},
+			}
+
+			poolUpdateResponse, response, err := eventNotificationsService.UpdatePool(updatePoolOptions)
+
+			Expect(err).To(BeNil())
+			Expect(response.StatusCode).To(Equal(200))
+			Expect(poolUpdateResponse).ToNot(BeNil())
+			Expect(poolUpdateResponse.ID).To(Equal(core.StringPtr(poolID)))
+			Expect(poolUpdateResponse.Name).To(Equal(core.StringPtr(name)))
+			Expect(poolUpdateResponse.Description).To(Equal(core.StringPtr(description)))
+			Expect(poolUpdateResponse.Ips).To(ContainElement(ipAddress))
+			Expect(poolUpdateResponse.UpdatedAt).ToNot(BeNil())
+		})
+	})
 
 	Describe(`VerifySMTP - Verify SMTP`, func() {
 		BeforeEach(func() {
@@ -4704,219 +4870,6 @@ var _ = Describe(`EventNotificationsV1 Integration Tests`, func() {
 		})
 	})
 
-	Describe(`CreatePool - Create a Pool`, func() {
-		BeforeEach(func() {
-			shouldSkipTest()
-		})
-		It(`CreatePool(createPoolOptions *CreatePoolOptions)`, func() {
-
-			name := "Go SDK IP pool"
-			description := "Go SDK IP pool description"
-
-			createPoolOptions := &eventnotificationsv1.CreatePoolOptions{
-				InstanceID:  core.StringPtr(instanceID),
-				Name:        core.StringPtr(name),
-				Description: core.StringPtr(description),
-				Tags:        []string{"go-sdk", "integration-test"},
-			}
-
-			poolResponse, response, err := eventNotificationsService.CreatePool(createPoolOptions)
-
-			Expect(err).To(BeNil())
-			Expect(response.StatusCode).To(Equal(201))
-			Expect(poolResponse).ToNot(BeNil())
-			Expect(poolResponse.ID).ToNot(BeNil())
-			Expect(poolResponse.Name).To(Equal(core.StringPtr(name)))
-			Expect(poolResponse.Description).To(Equal(core.StringPtr(description)))
-			Expect(poolResponse.CreatedAt).ToNot(BeNil())
-			Expect(poolResponse.UpdatedAt).ToNot(BeNil())
-			poolID = *poolResponse.ID
-		})
-	})
-
-	Describe(`ListPools - List Pools`, func() {
-		BeforeEach(func() {
-			shouldSkipTest()
-		})
-		It(`ListPools(listPoolsOptions *ListPoolsOptions)`, func() {
-
-			listPoolsOptions := &eventnotificationsv1.ListPoolsOptions{
-				InstanceID: core.StringPtr(instanceID),
-			}
-
-			poolList, response, err := eventNotificationsService.ListPools(listPoolsOptions)
-
-			Expect(err).To(BeNil())
-			Expect(response.StatusCode).To(Equal(200))
-			Expect(poolList).ToNot(BeNil())
-			Expect(poolList.TotalCount).ToNot(BeNil())
-			Expect(poolList.Offset).ToNot(BeNil())
-			Expect(poolList.Limit).ToNot(BeNil())
-			Expect(poolList.Pools).ToNot(BeNil())
-		})
-	})
-
-	Describe(`UpdatePool - Update a Pool`, func() {
-		BeforeEach(func() {
-			shouldSkipTest()
-		})
-		It(`UpdatePool(updatePoolOptions *UpdatePoolOptions)`, func() {
-
-			name := "Go SDK IP pool updated"
-			description := "Go SDK IP pool description updated"
-
-			updatePoolOptions := &eventnotificationsv1.UpdatePoolOptions{
-				InstanceID:  core.StringPtr(instanceID),
-				PoolID:      core.StringPtr(poolID),
-				Name:        core.StringPtr(name),
-				Description: core.StringPtr(description),
-				Tags:        []string{"go-sdk", "integration-test", "updated"},
-			}
-
-			poolUpdateResponse, response, err := eventNotificationsService.UpdatePool(updatePoolOptions)
-
-			Expect(err).To(BeNil())
-			Expect(response.StatusCode).To(Equal(200))
-			Expect(poolUpdateResponse).ToNot(BeNil())
-			Expect(poolUpdateResponse.ID).To(Equal(core.StringPtr(poolID)))
-			Expect(poolUpdateResponse.Name).To(Equal(core.StringPtr(name)))
-			Expect(poolUpdateResponse.Description).To(Equal(core.StringPtr(description)))
-			Expect(poolUpdateResponse.UpdatedAt).ToNot(BeNil())
-		})
-	})
-
-	Describe(`CreateIps - Create dedicated IPs`, func() {
-		BeforeEach(func() {
-			shouldSkipTest()
-		})
-		It(`CreateIps(createIpsOptions *CreateIpsOptions)`, func() {
-
-			createIpsOptions := &eventnotificationsv1.CreateIpsOptions{
-				InstanceID: core.StringPtr(instanceID),
-				Count:      core.Int64Ptr(int64(1)),
-				PoolID:     core.StringPtr(poolID),
-			}
-
-			ipList, response, err := eventNotificationsService.CreateIps(createIpsOptions)
-
-			Expect(err).To(BeNil())
-			Expect(response.StatusCode).To(Equal(202))
-			Expect(ipList).ToNot(BeNil())
-			Expect(ipList.Ips).ToNot(BeEmpty())
-			Expect(ipList.Ips[0].IP).ToNot(BeNil())
-			Expect(ipList.Ips[0].Region).ToNot(BeNil())
-			ipAddress = *ipList.Ips[0].IP
-		})
-	})
-
-	Describe(`ListIps - List dedicated IPs`, func() {
-		BeforeEach(func() {
-			shouldSkipTest()
-		})
-		It(`ListIps(listIpsOptions *ListIpsOptions)`, func() {
-
-			listIpsOptions := &eventnotificationsv1.ListIpsOptions{
-				InstanceID: core.StringPtr(instanceID),
-			}
-
-			ipList, response, err := eventNotificationsService.ListIps(listIpsOptions)
-
-			Expect(err).To(BeNil())
-			Expect(response.StatusCode).To(Equal(200))
-			Expect(ipList).ToNot(BeNil())
-			Expect(ipList.TotalCount).ToNot(BeNil())
-			Expect(ipList.Offset).ToNot(BeNil())
-			Expect(ipList.Limit).ToNot(BeNil())
-			Expect(ipList.Ips).ToNot(BeNil())
-		})
-	})
-
-	Describe(`UpdateIP - Assign a dedicated IP to a pool`, func() {
-		BeforeEach(func() {
-			shouldSkipTest()
-		})
-		It(`UpdateIP(updateIPOptions *UpdateIPOptions)`, func() {
-
-			updateIPOptions := &eventnotificationsv1.UpdateIPOptions{
-				InstanceID: core.StringPtr(instanceID),
-				IP:         core.StringPtr(ipAddress),
-				PoolID:     core.StringPtr(poolID),
-			}
-
-			ipResponse, response, err := eventNotificationsService.UpdateIP(updateIPOptions)
-
-			Expect(err).To(BeNil())
-			Expect(response.StatusCode).To(Equal(200))
-			Expect(ipResponse).ToNot(BeNil())
-			Expect(ipResponse.IP).To(Equal(core.StringPtr(ipAddress)))
-			Expect(ipResponse.PoolID).To(Equal(core.StringPtr(poolID)))
-			Expect(ipResponse.UpdatedAt).ToNot(BeNil())
-		})
-	})
-	Describe(`UpdateDestination - Update custom domain email Destination with PoolID`, func() {
-		BeforeEach(func() {
-			shouldSkipTest()
-		})
-		It(`UpdateDestination(updateDestinationOptions *UpdateDestinationOptions) with PoolID`, func() {
-
-			updateDestinationOptions := &eventnotificationsv1.UpdateDestinationOptions{
-				InstanceID: core.StringPtr(instanceID),
-				ID:         core.StringPtr(destinationID16),
-				PoolID:     core.StringPtr(poolID),
-			}
-
-			destination, response, err := eventNotificationsService.UpdateDestination(updateDestinationOptions)
-
-			Expect(err).To(BeNil())
-			Expect(response.StatusCode).To(Equal(200))
-			Expect(destination).ToNot(BeNil())
-			Expect(destination.ID).To(Equal(core.StringPtr(destinationID16)))
-			Expect(destination.PoolID).To(Equal(core.StringPtr(poolID)))
-		})
-	})
-
-	Describe(`UpdateDomain - Update Domain with PoolID`, func() {
-		BeforeEach(func() {
-			shouldSkipTest()
-		})
-		It(`UpdateDomain(updateDomainOptions *UpdateDomainOptions) with PoolID`, func() {
-
-			updateDomainOptions := &eventnotificationsv1.UpdateDomainOptions{
-				InstanceID: core.StringPtr(instanceID),
-				ID:         core.StringPtr(domainID),
-				PoolID:     core.StringPtr(poolID),
-			}
-
-			domainResponse, response, err := eventNotificationsService.UpdateDomain(updateDomainOptions)
-
-			Expect(err).To(BeNil())
-			Expect(response.StatusCode).To(Equal(200))
-			Expect(domainResponse).ToNot(BeNil())
-			Expect(domainResponse.PoolID).To(Equal(core.StringPtr(poolID)))
-		})
-	})
-
-	Describe(`UpdateSMTPConfiguration - Update SMTP Configuration with PoolID`, func() {
-		BeforeEach(func() {
-			shouldSkipTest()
-		})
-		It(`UpdateSMTPConfiguration(updateSMTPConfigurationOptions *UpdateSMTPConfigurationOptions) with PoolID`, func() {
-
-			updateSMTPConfigurationOptions := &eventnotificationsv1.UpdateSMTPConfigurationOptions{
-				InstanceID: core.StringPtr(instanceID),
-				ID:         core.StringPtr(smtpConfigID),
-				PoolID:     core.StringPtr(poolID),
-			}
-
-			updateSMTPConfiguration, response, err := eventNotificationsService.UpdateSMTPConfiguration(updateSMTPConfigurationOptions)
-
-			Expect(err).To(BeNil())
-			Expect(response.StatusCode).To(Equal(200))
-			Expect(updateSMTPConfiguration).ToNot(BeNil())
-			Expect(updateSMTPConfiguration.PoolID).To(Equal(core.StringPtr(poolID)))
-		})
-	})
-
 	Describe(`DeleteSubscription - Delete a Subscription`, func() {
 		BeforeEach(func() {
 			shouldSkipTest()
@@ -5006,6 +4959,24 @@ var _ = Describe(`EventNotificationsV1 Integration Tests`, func() {
 			Expect(response.StatusCode).To(Equal(204))
 		})
 	})
+	Describe(`DeletePool - Delete an IP pool`, func() {
+		BeforeEach(func() {
+			shouldSkipTest()
+		})
+		It(`DeletePool(deletePoolOptions *DeletePoolOptions)`, func() {
+
+			deletePoolOptions := &eventnotificationsv1.DeletePoolOptions{
+				InstanceID: core.StringPtr(instanceID),
+				PoolID:     core.StringPtr(poolID),
+			}
+
+			response, err := eventNotificationsService.DeletePool(deletePoolOptions)
+
+			Expect(err).To(BeNil())
+			Expect(response.StatusCode).To(Equal(204))
+		})
+	})
+
 	Describe(`DeleteTemplate - Delete a Template`, func() {
 		BeforeEach(func() {
 			shouldSkipTest()
@@ -5090,24 +5061,6 @@ var _ = Describe(`EventNotificationsV1 Integration Tests`, func() {
 			// 404
 			// 500
 			//
-		})
-	})
-
-	Describe(`DeletePool - Delete a Pool`, func() {
-		BeforeEach(func() {
-			shouldSkipTest()
-		})
-		It(`DeletePool(deletePoolOptions *DeletePoolOptions)`, func() {
-
-			deletePoolOptions := &eventnotificationsv1.DeletePoolOptions{
-				InstanceID: core.StringPtr(instanceID),
-				PoolID:     core.StringPtr(poolID),
-			}
-
-			response, err := eventNotificationsService.DeletePool(deletePoolOptions)
-
-			Expect(err).To(BeNil())
-			Expect(response.StatusCode).To(Equal(204))
 		})
 	})
 

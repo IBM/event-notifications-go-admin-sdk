@@ -2181,8 +2181,8 @@ func (eventNotifications *EventNotificationsV1) UpdateDestinationWithContext(ctx
 		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
 		return
 	}
-	if (updateDestinationOptions.Name == nil) && (updateDestinationOptions.Description == nil) && (updateDestinationOptions.CollectFailedEvents == nil) && (updateDestinationOptions.Config == nil) && (updateDestinationOptions.Certificate == nil) && (updateDestinationOptions.Icon16x16 == nil) && (updateDestinationOptions.Icon16x162x == nil) && (updateDestinationOptions.Icon32x32 == nil) && (updateDestinationOptions.Icon32x322x == nil) && (updateDestinationOptions.Icon128x128 == nil) && (updateDestinationOptions.Icon128x1282x == nil) && (updateDestinationOptions.PoolID == nil) {
-		err = core.SDKErrorf(nil, "at least one of name, description, collectFailedEvents, config, certificate, icon16x16, icon16x162x, icon32x32, icon32x322x, icon128x128, icon128x1282x, or poolID must be supplied", "condition-not-met", common.GetComponentInfo())
+	if (updateDestinationOptions.Name == nil) && (updateDestinationOptions.Description == nil) && (updateDestinationOptions.CollectFailedEvents == nil) && (updateDestinationOptions.Config == nil) && (updateDestinationOptions.Certificate == nil) && (updateDestinationOptions.Icon16x16 == nil) && (updateDestinationOptions.Icon16x162x == nil) && (updateDestinationOptions.Icon32x32 == nil) && (updateDestinationOptions.Icon32x322x == nil) && (updateDestinationOptions.Icon128x128 == nil) && (updateDestinationOptions.Icon128x1282x == nil) {
+		err = core.SDKErrorf(nil, "at least one of name, description, collectFailedEvents, config, certificate, icon16x16, icon16x162x, icon32x32, icon32x322x, icon128x128, or icon128x1282x must be supplied", "condition-not-met", common.GetComponentInfo())
 		return
 	}
 
@@ -2223,31 +2223,31 @@ func (eventNotifications *EventNotificationsV1) UpdateDestinationWithContext(ctx
 		builder.AddFormData("config", "", "application/json", updateDestinationOptions.Config)
 	}
 	if updateDestinationOptions.Certificate != nil {
-		builder.AddFormData("certificate", "filename",
+		builder.AddFormData("certificate", "",
 			core.StringNilMapper(updateDestinationOptions.CertificateContentType), updateDestinationOptions.Certificate)
 	}
 	if updateDestinationOptions.Icon16x16 != nil {
-		builder.AddFormData("icon_16x16", "filename",
+		builder.AddFormData("icon_16x16", "",
 			core.StringNilMapper(updateDestinationOptions.Icon16x16ContentType), updateDestinationOptions.Icon16x16)
 	}
 	if updateDestinationOptions.Icon16x162x != nil {
-		builder.AddFormData("icon_16x16_2x", "filename",
+		builder.AddFormData("icon_16x16_2x", "",
 			core.StringNilMapper(updateDestinationOptions.Icon16x162xContentType), updateDestinationOptions.Icon16x162x)
 	}
 	if updateDestinationOptions.Icon32x32 != nil {
-		builder.AddFormData("icon_32x32", "filename",
+		builder.AddFormData("icon_32x32", "",
 			core.StringNilMapper(updateDestinationOptions.Icon32x32ContentType), updateDestinationOptions.Icon32x32)
 	}
 	if updateDestinationOptions.Icon32x322x != nil {
-		builder.AddFormData("icon_32x32_2x", "filename",
+		builder.AddFormData("icon_32x32_2x", "",
 			core.StringNilMapper(updateDestinationOptions.Icon32x322xContentType), updateDestinationOptions.Icon32x322x)
 	}
 	if updateDestinationOptions.Icon128x128 != nil {
-		builder.AddFormData("icon_128x128", "filename",
+		builder.AddFormData("icon_128x128", "",
 			core.StringNilMapper(updateDestinationOptions.Icon128x128ContentType), updateDestinationOptions.Icon128x128)
 	}
 	if updateDestinationOptions.Icon128x1282x != nil {
-		builder.AddFormData("icon_128x128_2x", "filename",
+		builder.AddFormData("icon_128x128_2x", "",
 			core.StringNilMapper(updateDestinationOptions.Icon128x1282xContentType), updateDestinationOptions.Icon128x1282x)
 	}
 	if updateDestinationOptions.PoolID != nil {
@@ -5387,7 +5387,7 @@ func (eventNotifications *EventNotificationsV1) ListPoolsWithContext(ctx context
 }
 
 // UpdatePool : Update an IP pool
-// Update an IP pool.
+// Update the IPs of an IP pool.
 func (eventNotifications *EventNotificationsV1) UpdatePool(updatePoolOptions *UpdatePoolOptions) (result *PoolUpdateResponse, response *core.DetailedResponse, err error) {
 	result, response, err = eventNotifications.UpdatePoolWithContext(context.Background(), updatePoolOptions)
 	err = core.RepurposeSDKProblem(err, "")
@@ -5412,7 +5412,7 @@ func (eventNotifications *EventNotificationsV1) UpdatePoolWithContext(ctx contex
 		"pool_id":     *updatePoolOptions.PoolID,
 	}
 
-	builder := core.NewRequestBuilder(core.PUT)
+	builder := core.NewRequestBuilder(core.PATCH)
 	builder = builder.WithContext(ctx)
 	builder.EnableGzipCompression = eventNotifications.GetEnableGzipCompression()
 	_, err = builder.ResolveRequestURL(eventNotifications.Service.Options.URL, `/v1/instances/{instance_id}/pools/{pool_id}`, pathParamsMap)
@@ -5537,70 +5537,6 @@ func (eventNotifications *EventNotificationsV1) DeletePoolWithContext(ctx contex
 }
 func getServiceComponentInfo() *core.ProblemComponent {
 	return core.NewProblemComponent(DefaultServiceName, "1.0")
-}
-
-// ApNsBody : Payload describing a notification APNs body. Value should be stringified.
-type ApNsBody struct {
-
-	// Allows users to set arbitrary properties
-	additionalProperties map[string]interface{}
-}
-
-// SetProperty allows the user to set an arbitrary property on an instance of ApNsBody
-func (o *ApNsBody) SetProperty(key string, value interface{}) {
-	if o.additionalProperties == nil {
-		o.additionalProperties = make(map[string]interface{})
-	}
-	o.additionalProperties[key] = value
-}
-
-// SetProperties allows the user to set a map of arbitrary properties on an instance of ApNsBody
-func (o *ApNsBody) SetProperties(m map[string]interface{}) {
-	o.additionalProperties = make(map[string]interface{})
-	for k, v := range m {
-		o.additionalProperties[k] = v
-	}
-}
-
-// GetProperty allows the user to retrieve an arbitrary property from an instance of ApNsBody
-func (o *ApNsBody) GetProperty(key string) interface{} {
-	return o.additionalProperties[key]
-}
-
-// GetProperties allows the user to retrieve the map of arbitrary properties from an instance of ApNsBody
-func (o *ApNsBody) GetProperties() map[string]interface{} {
-	return o.additionalProperties
-}
-
-// MarshalJSON performs custom serialization for instances of ApNsBody
-func (o *ApNsBody) MarshalJSON() (buffer []byte, err error) {
-	m := make(map[string]interface{})
-	if len(o.additionalProperties) > 0 {
-		for k, v := range o.additionalProperties {
-			m[k] = v
-		}
-	}
-	buffer, err = json.Marshal(m)
-	if err != nil {
-		err = core.SDKErrorf(err, "", "model-marshal", common.GetComponentInfo())
-	}
-	return
-}
-
-// UnmarshalApNsBody unmarshals an instance of ApNsBody from the specified map of raw messages.
-func UnmarshalApNsBody(m map[string]json.RawMessage, result interface{}) (err error) {
-	obj := new(ApNsBody)
-	for k := range m {
-		var v interface{}
-		e := core.UnmarshalPrimitive(m, k, &v)
-		if e != nil {
-			err = core.SDKErrorf(e, "", "additional-properties-error", common.GetComponentInfo())
-			return
-		}
-		obj.SetProperty(k, v)
-	}
-	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
-	return
 }
 
 // BounceMetricItem : Bounce metric object.
@@ -7143,7 +7079,6 @@ type Destination struct {
 
 	// ID of the IP pool assigned to the destination. Returned for custom domain email destinations.
 	PoolID *string `json:"pool_id,omitempty"`
-
 	// Created time.
 	CreatedAt *strfmt.DateTime `json:"created_at,omitempty"`
 
@@ -7303,7 +7238,6 @@ type DestinationConfigOneOf struct {
 
 	// Domain ID. In a request, pass either domain_id or domain, but not both.
 	DomainID *string `json:"domain_id,omitempty"`
-
 	// The DKIM attributes.
 	Dkim *DkimAttributes `json:"dkim,omitempty"`
 
@@ -10941,9 +10875,10 @@ type Metric struct {
 }
 
 // Constants associated with the Metric.Key property.
-// key.
+// Delivery status of an email metric.
 const (
 	MetricKeyBouncedConst   = "bounced"
+	MetricKeyClickedConst   = "clicked"
 	MetricKeyDeferredConst  = "deferred"
 	MetricKeyOpenedConst    = "opened"
 	MetricKeySubmittedConst = "submitted"
@@ -12586,6 +12521,9 @@ type SMTPConfiguration struct {
 
 	// ID of the IP pool assigned to the SMTP configuration.
 	PoolID *string `json:"pool_id,omitempty"`
+
+	// Recipient limit of the SMTP configuration.
+	RecipientLimit *int64 `json:"recipient_limit,omitempty"`
 
 	// Created time.
 	UpdatedAt *strfmt.DateTime `json:"updated_at" validate:"required"`
@@ -15670,13 +15608,12 @@ type UpdateDomainOptions struct {
 
 	// ID of the IP pool to assign to the Domain.
 	PoolID *string `json:"pool_id,omitempty"`
-
 	// Allows users to set headers on API requests
 	Headers map[string]string
 }
 
 // NewUpdateDomainOptions : Instantiate UpdateDomainOptions
-func (*EventNotificationsV1) NewUpdateDomainOptions(instanceID string, id string) *UpdateDomainOptions {
+func (*EventNotificationsV1) NewUpdateDomainOptions(instanceID string, id string, description string) *UpdateDomainOptions {
 	return &UpdateDomainOptions{
 		InstanceID: core.StringPtr(instanceID),
 		ID:         core.StringPtr(id),
@@ -15834,7 +15771,7 @@ type UpdatePoolOptions struct {
 }
 
 // NewUpdatePoolOptions : Instantiate UpdatePoolOptions
-func (*EventNotificationsV1) NewUpdatePoolOptions(instanceID string, poolID string) *UpdatePoolOptions {
+func (*EventNotificationsV1) NewUpdatePoolOptions(instanceID string, poolID string, ips []string) *UpdatePoolOptions {
 	return &UpdatePoolOptions{
 		InstanceID: core.StringPtr(instanceID),
 		PoolID:     core.StringPtr(poolID),
